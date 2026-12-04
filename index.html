@@ -94,9 +94,9 @@
     }
 
     .brand-logo-img {
-      height: 52px;
+      height: 66px;
       width: auto;
-      max-height: 56px;
+      max-height: 70px;
       object-fit: contain;
       display: block;
     }
@@ -964,13 +964,18 @@
     }
 
     .partners-header-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
       text-align: left;
       margin-bottom: clamp(44px, 6.8vh, 74px);
     }
 
     .partners-header-wrap .section-lined-header {
       justify-content: flex-start;
-      margin-bottom: 10px;
+      margin-bottom: 0;
     }
 
     .partners-header-wrap .header-title {
@@ -986,8 +991,9 @@
       font-size: 15.5px;
       font-weight: 500;
       color: #5e5245;
-      max-width: 560px;
-      margin: 0;
+      max-width: 480px;
+      margin: 0 0 0 auto;
+      text-align: right;
       line-height: 1.55;
       opacity: 0;
       transform: translate3d(0, 10px, 0);
@@ -1793,6 +1799,7 @@
       width: 100%;
       height: clamp(170px, 24vh, 230px);
       margin-bottom: 18px;
+      padding: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1804,7 +1811,7 @@
     .impact-card-logo img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
       mix-blend-mode: multiply;
     }
@@ -1898,431 +1905,282 @@
        ------------------------------------------- */
     .services-section {
       position: relative;
-      height: 280vh;
-      margin-top: -100vh;
+      margin-top: -210vh;
       padding: 0;
       background: #fbfaf6;
       overflow: clip;
       z-index: 2;
     }
 
-    .services-sticky-viewport {
+    /* Stage 1: Sticky Zoom-Through Intro (Video-inspired, White Ink Theme) */
+    .services-intro-track {
+      position: relative;
+      height: 315vh;
+      background: #fbfaf6;
+    }
+
+    .services-intro-sticky {
       position: sticky;
       top: 0;
       height: 100vh;
-      min-height: 620px;
+      min-height: 580px;
       width: 100%;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 24px 0;
+      padding: 0 24px;
       overflow: hidden;
       background-color: #fbfaf6;
       will-change: background-color;
     }
 
-    .services-sticky-viewport > .container {
-      position: relative;
-      z-index: 2;
-    }
-
-    .services-smoke-bg {
+    .services-bg-blur-layer {
       position: absolute;
-      inset: 0;
+      inset: -15%;
       pointer-events: none;
+      z-index: 1;
       overflow: hidden;
-      z-index: 0;
     }
 
-    .services-ambient-wash {
+    .services-bg-orb {
       position: absolute;
-      inset: -12%;
-      pointer-events: none;
+      border-radius: 50%;
       opacity: 0;
-      filter: blur(85px);
-      will-change: opacity;
-    }
-
-    .services-ambient-wash.wash-1 {
-      background: radial-gradient(circle at 28% 36%, rgba(235, 206, 138, 0.56) 0%, rgba(246, 232, 198, 0.28) 42%, transparent 72%);
-    }
-
-    .services-ambient-wash.wash-2 {
-      background: radial-gradient(circle at 72% 40%, rgba(242, 214, 155, 0.55) 0%, rgba(249, 237, 208, 0.28) 42%, transparent 72%);
-    }
-
-    .services-ambient-wash.wash-3 {
-      background: radial-gradient(circle at 46% 68%, rgba(226, 205, 168, 0.58) 0%, rgba(242, 232, 210, 0.28) 42%, transparent 72%);
-    }
-
-    .services-ambient-wash.wash-4 {
-      background: radial-gradient(circle at 60% 30%, rgba(244, 224, 178, 0.56) 0%, rgba(250, 241, 218, 0.26) 42%, transparent 72%);
-    }
-
-    .services-bg-arcs {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0.85;
-    }
-
-    .services-smoke-side {
-      position: absolute;
-      top: -6%;
-      bottom: -6%;
-      width: clamp(300px, 38vw, 620px);
-      will-change: transform, opacity;
-      opacity: 0;
-    }
-
-    .services-smoke-left {
-      left: -60px;
-    }
-
-    .services-smoke-right {
-      right: -60px;
-    }
-
-    .smoke-wisp {
-      position: absolute;
-      border-radius: 48% 52% 55% 45% / 44% 56% 42% 58%;
-      filter: blur(48px);
-      will-change: transform, opacity;
-    }
-
-    .services-smoke-left .wisp-1 {
-      width: 480px;
-      height: 210px;
-      top: -2%;
-      left: -120px;
-      background: linear-gradient(125deg, rgba(194, 148, 56, 0.44) 0%, rgba(214, 175, 92, 0.24) 52%, transparent 100%);
-      animation: smokeBillowLeftA 8.5s ease-in-out infinite alternate;
-    }
-
-    .services-smoke-left .wisp-2 {
-      width: 540px;
-      height: 235px;
-      top: 25%;
-      left: -140px;
-      background: linear-gradient(130deg, rgba(173, 128, 39, 0.46) 0%, rgba(194, 148, 56, 0.26) 54%, transparent 100%);
-      animation: smokeBillowLeftB 10.5s ease-in-out infinite alternate;
-      animation-delay: -2.5s;
-    }
-
-    .services-smoke-left .wisp-3 {
-      width: 500px;
-      height: 240px;
-      top: 52%;
-      left: -115px;
-      background: linear-gradient(135deg, rgba(194, 148, 56, 0.42) 0%, rgba(145, 100, 32, 0.22) 56%, transparent 100%);
-      animation: smokeBillowLeftA 9.5s ease-in-out infinite alternate;
-      animation-delay: -5s;
-    }
-
-    .services-smoke-left .wisp-4 {
-      width: 520px;
-      height: 250px;
-      bottom: -4%;
-      left: -130px;
-      background: linear-gradient(140deg, rgba(194, 148, 56, 0.48) 0%, rgba(36, 24, 15, 0.14) 58%, transparent 100%);
-      animation: smokeBillowLeftB 11.5s ease-in-out infinite alternate;
-      animation-delay: -7s;
-    }
-
-    .services-smoke-right .wisp-1 {
-      width: 480px;
-      height: 210px;
-      top: -2%;
-      right: -120px;
-      background: linear-gradient(235deg, rgba(194, 148, 56, 0.44) 0%, rgba(214, 175, 92, 0.24) 52%, transparent 100%);
-      animation: smokeBillowRightA 8.5s ease-in-out infinite alternate;
-      animation-delay: -1s;
-    }
-
-    .services-smoke-right .wisp-2 {
-      width: 540px;
-      height: 235px;
-      top: 25%;
-      right: -140px;
-      background: linear-gradient(230deg, rgba(173, 128, 39, 0.46) 0%, rgba(194, 148, 56, 0.26) 54%, transparent 100%);
-      animation: smokeBillowRightB 10.5s ease-in-out infinite alternate;
-      animation-delay: -3.8s;
-    }
-
-    .services-smoke-right .wisp-3 {
-      width: 500px;
-      height: 240px;
-      top: 52%;
-      right: -115px;
-      background: linear-gradient(225deg, rgba(194, 148, 56, 0.42) 0%, rgba(145, 100, 32, 0.22) 56%, transparent 100%);
-      animation: smokeBillowRightA 9.5s ease-in-out infinite alternate;
-      animation-delay: -6.2s;
-    }
-
-    .services-smoke-right .wisp-4 {
-      width: 520px;
-      height: 250px;
-      bottom: -4%;
-      right: -130px;
-      background: linear-gradient(220deg, rgba(194, 148, 56, 0.48) 0%, rgba(36, 24, 15, 0.14) 58%, transparent 100%);
-      animation: smokeBillowRightB 11.5s ease-in-out infinite alternate;
-      animation-delay: -8.5s;
-    }
-
-    @keyframes smokeBillowLeftA {
-      0% {
-        transform: translate3d(-18px, 14px, 0) rotate(22deg) scale(0.95);
-        opacity: 0.78;
-      }
-      50% {
-        transform: translate3d(42px, -16px, 0) rotate(28deg) scale(1.08);
-        opacity: 1;
-      }
-      100% {
-        transform: translate3d(16px, -38px, 0) rotate(19deg) scale(1.02);
-        opacity: 0.86;
-      }
-    }
-
-    @keyframes smokeBillowLeftB {
-      0% {
-        transform: translate3d(8px, -22px, 0) rotate(30deg) scale(1.04);
-        opacity: 0.88;
-      }
-      50% {
-        transform: translate3d(56px, 10px, 0) rotate(24deg) scale(1.12);
-        opacity: 1;
-      }
-      100% {
-        transform: translate3d(-12px, 28px, 0) rotate(33deg) scale(0.96);
-        opacity: 0.76;
-      }
-    }
-
-    @keyframes smokeBillowRightA {
-      0% {
-        transform: translate3d(18px, 14px, 0) rotate(-22deg) scale(0.95);
-        opacity: 0.78;
-      }
-      50% {
-        transform: translate3d(-42px, -16px, 0) rotate(-28deg) scale(1.08);
-        opacity: 1;
-      }
-      100% {
-        transform: translate3d(-16px, -38px, 0) rotate(-19deg) scale(1.02);
-        opacity: 0.86;
-      }
-    }
-
-    @keyframes smokeBillowRightB {
-      0% {
-        transform: translate3d(-8px, -22px, 0) rotate(-30deg) scale(1.04);
-        opacity: 0.88;
-      }
-      50% {
-        transform: translate3d(-56px, 10px, 0) rotate(-24deg) scale(1.12);
-        opacity: 1;
-      }
-      100% {
-        transform: translate3d(12px, 28px, 0) rotate(-33deg) scale(0.96);
-        opacity: 0.76;
-      }
-    }
-
-    .services-orbit-stage {
-      --orbit-radius: 232px;
-      position: relative;
-      width: 100%;
-      max-width: 780px;
-      height: 540px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .services-orbit-center {
-      position: relative;
-      z-index: 10;
-      text-align: center;
-      max-width: 310px;
-      padding: 20px 16px;
-      background: transparent;
-      pointer-events: none;
-    }
-
-    .services-orbit-headline {
-      font-size: clamp(21px, 2.4vw, 30px);
-      font-weight: 600;
-      line-height: 1.24;
-      letter-spacing: -0.4px;
-      color: #11141a;
-      margin: 0;
-    }
-
-    .services-word {
-      display: inline-block;
       will-change: transform, opacity, filter;
     }
 
-    .services-orbit-ring {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 4;
+    .services-bg-orb.orb-gold {
+      width: 62vw;
+      height: 62vw;
+      max-width: 780px;
+      max-height: 780px;
+      top: -10%;
+      left: -8%;
+      background: radial-gradient(circle, rgba(218, 175, 92, 0.58) 0%, rgba(194, 148, 56, 0.22) 48%, transparent 74%);
+      filter: blur(85px);
     }
 
-    .service-orbit-slot {
-      position: absolute;
+    .services-bg-orb.orb-bronze {
+      width: 68vw;
+      height: 68vw;
+      max-width: 840px;
+      max-height: 840px;
+      bottom: -14%;
+      right: -10%;
+      background: radial-gradient(circle, rgba(145, 92, 38, 0.56) 0%, rgba(88, 52, 22, 0.28) 50%, transparent 75%);
+      filter: blur(95px);
+    }
+
+    .services-bg-orb.orb-espresso {
+      width: 78vw;
+      height: 78vw;
+      max-width: 960px;
+      max-height: 960px;
       top: 50%;
       left: 50%;
-      width: 0;
-      height: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      transform: translate(-50%, -50%) scale(0.75);
+      background: radial-gradient(circle, rgba(38, 24, 15, 0.92) 0%, rgba(26, 18, 12, 0.65) 52%, transparent 76%);
+      filter: blur(90px);
+    }
+
+    .services-intro-curtain {
+      position: absolute;
+      inset: 0;
+      background: #fbfaf6;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 3;
+      will-change: opacity;
+    }
+
+    .services-zoom-headline {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      text-align: center;
+      font-size: clamp(42px, 7vw, 104px);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #f4eee2;
       will-change: transform, opacity;
+      transform-origin: 50% 50%;
+      user-select: none;
+    }
+
+    .services-zoom-line {
+      display: block;
+      opacity: 0;
+      filter: blur(14px);
+      transform: translate3d(0, 26px, 0);
+      will-change: transform, opacity, filter;
+    }
+
+    .services-zoom-headline span {
+      color: #dfb96d;
+    }
+
+    /* Stage 2: Editorial Numbered Services List */
+    .services-list-stage {
+      position: relative;
       z-index: 4;
+      margin-top: -12vh;
+      background: #fbfaf6;
+      padding: 40px 0 108px;
     }
 
-    .service-card-upright {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .service-card {
-      pointer-events: auto;
-      width: 128px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-radius: 14px;
-      padding: 16px 12px 14px;
+    .services-editorial-list {
       display: flex;
       flex-direction: column;
+      border-bottom: 1px solid #e6dfd3;
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 96px minmax(260px, 1.35fr) minmax(260px, 1fr);
       align-items: center;
-      text-align: center;
-      box-shadow: 0 8px 24px rgba(17, 20, 26, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-      border: 1px solid rgba(0, 0, 0, 0.055);
-      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-      cursor: pointer;
+      gap: 32px;
+      padding: 38px 12px;
+      border-top: 1px solid #e6dfd3;
+      opacity: 0;
+      filter: blur(8px);
+      transform: translate3d(0, 22px, 0);
+      will-change: opacity, filter, transform;
+      transition: background-color 0.3s ease;
     }
 
-    .service-card:hover,
-    .service-card.is-highlighted {
-      transform: translateY(-4px) scale(1.06);
-      box-shadow: 0 14px 30px rgba(194, 148, 56, 0.18), 0 4px 12px rgba(36, 24, 15, 0.06);
-      border-color: rgba(194, 148, 56, 0.55);
+    .service-row:hover {
+      background-color: rgba(194, 148, 56, 0.045);
     }
 
-    .services-orbit-stage.has-selection .service-card:not(.is-highlighted) {
-      opacity: 0.48;
+    .service-row-num {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #8c7b68;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.3s ease;
     }
 
-    .service-icon-box {
-      width: 50px;
-      height: 46px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
+    .service-row:hover .service-row-num {
       color: #c29438;
     }
 
-    .service-icon-box img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
+    .service-row-main {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .service-row-icon {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(36, 24, 15, 0.08), inset 0 0 0 1px rgba(36, 24, 15, 0.06);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+    }
+
+    .service-row:hover .service-row-icon {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 10px 22px rgba(194, 148, 56, 0.18), inset 0 0 0 1px rgba(194, 148, 56, 0.3);
+    }
+
+    .service-row-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
 
-    .service-title {
-      font-size: 12.5px;
+    .service-row-title {
+      font-size: clamp(24px, 3vw, 40px);
       font-weight: 700;
-      line-height: 1.3;
-      color: #11141a;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: #181410;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
     }
 
-    @keyframes servicesOrbitSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    .service-row:hover .service-row-title {
+      transform: translateX(6px);
+      color: #24180f;
     }
 
-    @keyframes servicesOrbitCounterSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(-360deg); }
+    .service-row-desc {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #5e5245;
+      max-width: 440px;
+      margin: 0;
     }
 
     @media (max-width: 900px) {
-      .services-orbit-stage {
-        --orbit-radius: 185px;
-        height: 460px;
+      .services-intro-track {
+        height: 295vh;
       }
-      .service-card {
-        width: 112px;
-        padding: 13px 10px 11px;
+      .services-list-stage {
+        margin-top: -10vh;
+        padding: 32px 0 84px;
       }
-      .service-icon-box {
-        width: 42px;
-        height: 38px;
-        margin-bottom: 8px;
+      .service-row {
+        grid-template-columns: 64px 1fr;
+        gap: 14px 20px;
+        padding: 30px 6px;
       }
-      .service-title {
-        font-size: 11.5px;
+      .service-row-desc {
+        grid-column: 2;
+        max-width: 100%;
+      }
+      .service-row-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .services-section {
+        margin-top: -170vh;
+      }
+      .services-intro-track {
+        height: 265vh;
       }
     }
 
     @media (max-width: 580px) {
-      .services-section {
-        height: 240vh;
+      .services-intro-sticky {
+        min-height: 480px;
       }
-      .services-sticky-viewport {
-        min-height: 520px;
-        padding: 16px 0;
+      .services-list-stage {
+        margin-top: -8vh;
+        padding: 24px 0 64px;
       }
-      .services-orbit-stage {
-        --orbit-radius: 132px;
-        height: 360px;
-        margin-bottom: 0;
+      .service-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 26px 4px;
       }
-      .services-smoke-side {
-        width: 240px;
+      .service-row-desc {
+        grid-column: 1;
+        font-size: 14px;
       }
-      .smoke-wisp {
-        filter: blur(36px);
+      .service-row-main {
+        gap: 14px;
       }
-      .services-orbit-center {
-        max-width: 168px;
-        padding: 10px 8px;
-      }
-      .services-orbit-headline {
-        font-size: 15.5px;
-        line-height: 1.25;
-      }
-      .service-card {
-        width: 88px;
-        padding: 10px 6px 9px;
-        border-radius: 11px;
-      }
-      .service-icon-box {
-        width: 32px;
-        height: 30px;
-        margin-bottom: 6px;
-      }
-      .service-title {
-        font-size: 10px;
+      .service-row-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .services-orbit-ring,
-      .service-card-upright,
-      .smoke-wisp {
-        animation: none !important;
+      .service-row {
+        opacity: 1;
+        transform: none;
+        transition: none;
       }
     }
 
@@ -3459,8 +3317,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 8px 10px;
+      gap: 10px;
+      padding: 8px 12px;
       background: transparent;
       border: none;
       border-radius: 10px;
@@ -3471,8 +3329,8 @@
     }
 
     .tech-item svg {
-      width: 24px;
-      height: 24px;
+      width: 34px;
+      height: 34px;
       flex-shrink: 0;
     }
 
@@ -3482,7 +3340,7 @@
     }
 
     .tech-name {
-      font-size: 15px;
+      font-size: 16.5px;
       font-weight: 700;
       color: #181410;
       white-space: nowrap;
@@ -3502,12 +3360,12 @@
     }
 
     /* -------------------------------------------
-       SECTION 9: INDUSTRIES WE BUILD FOR
+       SECTION 9: INDUSTRIES WE BUILD FOR (STACKED GROWTH CARDS)
        ------------------------------------------- */
     .industries-section {
       position: relative;
       width: 100%;
-      height: 290vh;
+      height: 460vh;
       padding: 0;
       background: #fbfaf6;
       overflow: clip;
@@ -3523,179 +3381,266 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 36px 0;
+      padding: 28px 0;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 18% 28%, rgba(217, 178, 95, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 82% 72%, rgba(194, 148, 56, 0.18) 0%, transparent 48%),
-        #fbfaf6;
+      background-color: #fbfaf6;
+    }
+
+    .industries-dot-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.42;
+      background-image: radial-gradient(rgba(194, 148, 56, 0.28) 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+      -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 34%, transparent 66%, #000 100%);
+      mask-image: linear-gradient(to right, #000 0%, transparent 34%, transparent 66%, #000 100%);
+    }
+
+    .industries-ambient-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 720px;
+      height: 480px;
+      background: rgba(194, 148, 56, 0.10);
+      border-radius: 50%;
+      filter: blur(140px);
+      pointer-events: none;
     }
 
     .industries-sticky-viewport > .container {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      max-width: 100%;
-      padding: 0 clamp(24px, 4.5vw, 72px);
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(18px, 3.5vw, 48px);
     }
 
     .industries-header-wrap {
       text-align: center;
-      margin-bottom: clamp(46px, 7vh, 76px);
-    }
-
-    .industries-word {
-      display: inline-block;
-      opacity: 0;
-      clip-path: inset(-12% 100% -12% 0%);
-      filter: blur(10px);
-      will-change: opacity, filter, clip-path;
+      margin-bottom: clamp(18px, 2.8vh, 28px);
     }
 
     .industries-sub {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 15.5px;
+      font-size: 14.5px;
       font-weight: 500;
       color: #5e5245;
       max-width: 580px;
       margin: 0 auto;
       line-height: 1.55;
-      opacity: 0;
-      transform: translate3d(0, 10px, 0);
-      will-change: opacity, transform;
     }
 
-    .industries-glass-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(16px, 1.8vw, 24px);
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      perspective: 1100px;
-    }
-
-    .industry-glass-card {
+    /* Unified Stacked Card Stage */
+    .industries-stack-stage {
       position: relative;
-      border-radius: 20px;
-      padding: clamp(22px, 2.4vh, 30px) clamp(18px, 1.8vw, 26px);
-      min-height: clamp(185px, 23vh, 220px);
+      width: 100%;
+      height: clamp(370px, 54vh, 470px);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid #e6dfd3;
+      box-shadow: 0 22px 64px rgba(194, 148, 56, 0.09), 0 4px 16px rgba(36, 24, 15, 0.04);
+      background: #fbfaf6;
+    }
+
+    .industry-stack-card {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      padding: clamp(20px, 3vh, 34px) clamp(20px, 3.5vw, 44px);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      text-align: left;
-      background: rgba(255, 255, 255, 0.56);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      box-shadow:
-        0 12px 32px rgba(17, 20, 26, 0.05),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        inset 0 -1px 0 rgba(194, 148, 56, 0.12);
+      justify-content: space-between;
+      background: linear-gradient(180deg, #fbfaf6 0%, #f8f3ea 52%, #f4ede0 100%);
+      border: 1px solid #e6dfd3;
       overflow: hidden;
-      opacity: 0;
-      transform: scale(0.95);
-      will-change: transform, opacity, filter;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform, opacity;
+      transform-origin: center center;
     }
 
-    .industry-glass-card:hover {
-      border-color: rgba(194, 148, 56, 0.45);
-      box-shadow:
-        0 18px 40px rgba(194, 148, 56, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.98);
-    }
-
-    .liquid-glass-sheen {
+    .industry-stack-card::before {
+      content: '';
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(
-        260px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 255, 255, 0.72) 0%,
-        rgba(217, 178, 95, 0.18) 38%,
-        transparent 72%
-      );
-      transition: opacity 0.3s ease;
+      background: radial-gradient(ellipse 78% 62% at 50% 58%, rgba(194, 148, 56, 0.13) 0%, rgba(244, 237, 224, 0.45) 48%, rgba(251, 250, 246, 0.92) 100%);
+    }
+
+    .industry-card-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .industry-card-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #181410;
+    }
+
+    .industry-card-eyebrow span {
+      color: #c29438;
+    }
+
+    .industry-explore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 5px 5px 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #e6dfd3;
+      color: #181410;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 2px 10px rgba(36, 24, 15, 0.05);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .industry-explore-btn:hover {
+      background: #fbfaf6;
+      border-color: #c29438;
+      transform: translateY(-1px);
+    }
+
+    .industry-explore-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #c29438;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .industry-explore-btn:hover .industry-explore-circle {
+      transform: scale(1.06) rotate(8deg);
+    }
+
+    .industry-card-middle {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: auto 0;
+      padding: 8px 0;
+    }
+
+    .industry-card-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+      font-size: clamp(46px, 8.2vw, 118px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: rgba(230, 223, 211, 0.58);
+      white-space: nowrap;
       z-index: 0;
     }
 
-    .industry-glass-card:hover .liquid-glass-sheen,
-    .industries-glass-grid.is-pointer-active .liquid-glass-sheen {
-      opacity: 1;
+    .industry-stack-heading {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 16px;
+      font-size: clamp(28px, 4.2vw, 54px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      background: linear-gradient(90deg, #9e7234 0%, #c29438 52%, #b07d2b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .industry-glass-inner {
+    .industry-links-wrap {
       position: relative;
       z-index: 1;
       display: flex;
       flex-direction: column;
-      height: 100%;
-    }
-
-    .industry-card-num {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: #c29438;
-      margin-bottom: 12px;
-    }
-
-    .industry-card-title {
-      font-size: clamp(16px, 1.35vw, 19px);
-      font-weight: 700;
-      color: #11141a;
-      line-height: 1.3;
-      margin-bottom: 8px;
-      letter-spacing: -0.2px;
-    }
-
-    .industry-card-desc {
-      font-size: 13px;
-      font-weight: 500;
-      color: #5e5245;
-      line-height: 1.52;
-      margin: 0;
-    }
-
-    /* 8th Accent CTA Card matching reference layout in WhiteInk Gold */
-    .industry-glass-card--cta {
-      background: linear-gradient(135deg, rgba(194, 148, 56, 0.92) 0%, rgba(152, 110, 28, 0.95) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 16px 38px rgba(194, 148, 56, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      justify-content: space-between;
-    }
-
-    .industry-glass-card--cta .industry-card-title {
-      color: #ffffff;
-      font-size: clamp(18px, 1.5vw, 22px);
-      margin-bottom: 14px;
-    }
-
-    .industry-cta-btn {
-      display: inline-flex;
       align-items: center;
       gap: 8px;
-      align-self: flex-start;
-      padding: 10px 18px;
+      max-width: 780px;
+    }
+
+    .industry-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .industry-site-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: #ffffff;
-      color: #11141a;
-      font-size: 13px;
-      font-weight: 700;
+      border: 1px solid #e6dfd3;
+      color: #181410;
+      font-size: 12.5px;
+      font-weight: 600;
       text-decoration: none;
-      box-shadow: 0 4px 14px rgba(17, 20, 26, 0.14);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 2px 8px rgba(36, 24, 15, 0.04);
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
     }
 
-    .industry-cta-btn:hover {
+    .industry-site-pill:hover {
+      background: #fdfaf3;
+      border-color: #c29438;
+      color: #9e7234;
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(17, 20, 26, 0.20);
     }
 
-    @media (max-width: 1024px) {
-      .industries-glass-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .industry-card-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .industry-card-subdesc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #5e5245;
+      max-width: 580px;
+    }
+
+    .industry-bottom-glow-bar {
+      width: 120px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, #c29438 50%, transparent 100%);
+      box-shadow: 0 0 14px 2px rgba(194, 148, 56, 0.28);
     }
 
     @media (max-width: 820px) {
@@ -3707,31 +3652,33 @@
         position: relative;
         height: auto;
         min-height: 0;
-        padding: 48px 0;
+        padding: 56px 0;
       }
-      .industries-sticky-viewport > .container {
-        padding: 0 20px;
+      .industries-stack-stage {
+        height: auto;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        overflow: visible;
       }
-      .industries-word {
-        opacity: 1;
-        clip-path: none;
-        filter: none;
-      }
-      .industries-sub {
-        opacity: 1;
-        transform: none;
-      }
-      .industry-glass-card {
-        opacity: 1 !important;
-        filter: none !important;
+      .industry-stack-card {
+        position: relative;
+        inset: auto;
+        height: auto;
+        min-height: 290px;
         transform: none !important;
-        min-height: 160px;
+        opacity: 1 !important;
+        border-radius: 22px;
       }
-    }
-
-    @media (max-width: 540px) {
-      .industries-glass-grid {
-        grid-template-columns: 1fr;
+      .industry-explore-btn span.explore-text {
+        display: none;
+      }
+      .industry-explore-btn {
+        padding: 4px;
       }
     }
 
@@ -3935,16 +3882,16 @@
 
     .trusted-nav-pill:hover:not(.active) {
       background: #f4efe4;
-      border-color: rgba(21, 50, 37, 0.22);
-      color: #153225;
+      border-color: rgba(194, 148, 56, 0.42);
+      color: #24180f;
       transform: translateX(2px);
     }
 
     .trusted-nav-pill.active {
-      background: #153225 !important;
-      border-color: #153225 !important;
-      color: #ffffff !important;
-      box-shadow: 0 4px 16px rgba(21, 50, 37, 0.2);
+      background: #24180f !important;
+      border-color: #c29438 !important;
+      color: #fbfaf6 !important;
+      box-shadow: 0 4px 16px rgba(36, 24, 15, 0.22);
     }
 
     .trusted-nav-pill-icon {
@@ -5017,11 +4964,12 @@
     .reviews-section {
       position: relative;
       width: 100%;
-      height: 290vh;
+      height: 190vh;
       padding: 0;
       background: #fbfaf6;
       overflow: clip;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
     }
 
     .reviews-sticky-viewport {
@@ -5029,117 +4977,184 @@
       top: 0;
       width: 100%;
       height: 100vh;
-      min-height: 640px;
+      min-height: 620px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 28px 0;
+      padding: 32px 0;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 20% 25%, rgba(217, 178, 95, 0.20) 0%, transparent 45%),
-        radial-gradient(circle at 80% 78%, rgba(194, 148, 56, 0.16) 0%, transparent 48%),
-        #fbfaf6;
+      background: #fbfaf6;
     }
 
-    .reviews-sticky-viewport > .container {
-      width: 100%;
-      max-width: 100%;
-      padding: 0 clamp(24px, 4.5vw, 72px);
+    .reviews-dot-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.36;
+      background-image: radial-gradient(rgba(194, 148, 56, 0.25) 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+      -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 34%, transparent 66%, #000 100%);
+      mask-image: linear-gradient(to right, #000 0%, transparent 34%, transparent 66%, #000 100%);
     }
 
-    .reviews-header-wrap {
-      text-align: center;
-      margin-bottom: clamp(22px, 3vh, 36px);
-    }
-
-    .reviews-word {
-      display: inline-block;
-      opacity: 0;
-      clip-path: inset(-12% 100% -12% 0%);
-      filter: blur(10px);
-      will-change: opacity, filter, clip-path;
-    }
-
-    .reviews-badge-wrap {
-      display: flex;
-      justify-content: center;
-      margin-top: 12px;
-      opacity: 0;
-      transform: translate3d(0, 10px, 0);
-      will-change: opacity, transform;
-    }
-
-    .reviews-masonry-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(14px, 1.5vw, 22px);
-      width: 100%;
-      max-width: 1380px;
-      margin: 0 auto;
-      perspective: 1100px;
-      align-items: start;
-    }
-
-    .reviews-col {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(14px, 1.5vw, 22px);
-    }
-
-    .review-glass-card {
+    .reviews-top-container {
       position: relative;
-      border-radius: 20px;
-      padding: clamp(18px, 2.2vh, 24px);
-      background: rgba(255, 255, 255, 0.58);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      box-shadow:
-        0 12px 32px rgba(17, 20, 26, 0.05),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        inset 0 -1px 0 rgba(194, 148, 56, 0.12);
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto 52px;
+      padding: 0 clamp(20px, 4vw, 48px);
+    }
+
+    .reviews-split-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 36px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e6dfd3;
+    }
+
+    .reviews-main-heading {
+      margin: 0;
+      font-size: clamp(32px, 4.2vw, 54px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: #181410;
+    }
+
+    .reviews-main-heading span {
+      color: #181410;
+    }
+
+    .reviews-header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .reviews-header-copy {
+      margin: 0;
+      max-width: 360px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #5e5245;
+    }
+
+    .reviews-google-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid #e6dfd3;
+      box-shadow: 0 4px 16px rgba(36, 24, 15, 0.05);
+    }
+
+    .reviews-google-pill-score {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #181410;
+      line-height: 1.1;
+    }
+
+    .reviews-google-pill-stars {
+      color: #c29438;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .reviews-google-pill-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #77716a;
+      margin-top: 2px;
+    }
+
+    /* 3D Perspective Horizontal Carousel Stage */
+    .reviews-carousel-stage {
+      position: relative;
+      width: 100%;
+      padding: 24px 0 28px;
       overflow: hidden;
-      opacity: 0;
-      transform: scale(0.95);
-      will-change: transform, opacity, filter;
+      perspective: 1200px;
+    }
+
+    .reviews-edge-fade {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: clamp(48px, 8vw, 140px);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .reviews-edge-fade.left {
+      left: 0;
+      background: linear-gradient(to right, #fbfaf6 0%, transparent 100%);
+    }
+
+    .reviews-edge-fade.right {
+      right: 0;
+      background: linear-gradient(to left, #fbfaf6 0%, transparent 100%);
+    }
+
+    .reviews-marquee-track {
+      display: flex;
+      align-items: stretch;
+      gap: 28px;
+      width: max-content;
+      will-change: transform;
+      transform-style: preserve-3d;
+    }
+
+    .review-3d-card {
+      width: clamp(295px, 27vw, 370px);
+      min-height: 245px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 26px;
+      border: 1px solid #e6dfd3;
+      box-shadow: 0 10px 35px rgba(194, 148, 56, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .review-glass-card:hover {
-      border-color: rgba(194, 148, 56, 0.45);
-      box-shadow:
-        0 18px 40px rgba(194, 148, 56, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.98);
-    }
-
-    .review-glass-card:hover .liquid-glass-sheen,
-    .reviews-masonry-grid.is-pointer-active .liquid-glass-sheen {
-      opacity: 1;
-    }
-
-    .review-glass-inner {
-      position: relative;
-      z-index: 1;
+    .review-3d-card:hover {
+      border-color: rgba(194, 148, 56, 0.6);
+      box-shadow: 0 16px 44px rgba(194, 148, 56, 0.13);
     }
 
     .review-card-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .review-card-user {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       min-width: 0;
     }
 
     .review-card-avatar {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: linear-gradient(135deg, #c29438 0%, #8c6216 100%);
       color: #ffffff;
@@ -5149,85 +5164,129 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(194, 148, 56, 0.22);
+    }
+
+    .review-card-avatar.dark {
+      background: #181410;
+      color: #fbfaf6;
     }
 
     .review-card-name {
       font-size: 14.5px;
       font-weight: 700;
-      color: #11141a;
+      color: #181410;
       line-height: 1.25;
+      transition: color 0.25s ease;
+    }
+
+    .review-3d-card:hover .review-card-name {
+      color: #c29438;
     }
 
     .review-card-role {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
-      color: #6b7280;
+      color: #77716a;
       line-height: 1.3;
+      margin-top: 2px;
     }
 
     .review-card-source {
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: #ffffff;
-      border: 1px solid rgba(17, 20, 26, 0.08);
+      background: #fbfaf6;
+      border: 1px solid #e6dfd3;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(17, 20, 26, 0.05);
     }
 
-    .review-card-quote {
-      font-size: 13px;
-      font-weight: 500;
-      color: #374151;
-      line-height: 1.52;
-      margin: 0 0 10px;
+    .review-card-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
     .review-card-stars {
-      font-size: 13px;
+      font-size: 14px;
       color: #c29438;
       letter-spacing: 2px;
+      line-height: 1;
     }
 
-    @media (max-width: 1024px) {
-      .reviews-masonry-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .review-card-score {
+      font-size: 11px;
+      font-weight: 700;
+      color: #c29438;
+      letter-spacing: 0.05em;
+    }
+
+    .review-card-quote {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: #5e5245;
+      line-height: 1.6;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .review-card-footer {
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid #efe9de;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #77716a;
+    }
+
+    .review-verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      color: #181410;
+    }
+
+    .review-verified-badge svg {
+      color: #16a34a;
+    }
+
+    .review-source-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8c7b68;
     }
 
     @media (max-width: 820px) {
       .reviews-section {
         height: auto;
+        padding: 56px 0 64px;
         overflow: visible;
       }
       .reviews-sticky-viewport {
         position: relative;
         height: auto;
         min-height: 0;
-        padding: 48px 0;
+        padding: 0;
       }
-      .reviews-sticky-viewport > .container {
-        padding: 0 20px;
+      .reviews-marquee-track {
+        gap: 18px;
       }
-      .reviews-word {
-        opacity: 1;
-        clip-path: none;
-        filter: none;
-      }
-      .reviews-badge-wrap {
-        opacity: 1;
-        transform: none;
-      }
-      .reviews-masonry-grid {
-        grid-template-columns: 1fr;
-      }
-      .review-glass-card {
-        opacity: 1 !important;
-        filter: none !important;
-        transform: none !important;
+      .review-3d-card {
+        width: 285px;
+        min-height: 225px;
+        padding: 20px;
       }
     }
 
@@ -7585,7 +7644,7 @@
       #work { z-index: 9; margin-top: -100vh; background: transparent; }
       #about { z-index: 10; margin-top: -100vh; background: transparent; }
       #partners { z-index: 12; margin-top: -100vh; background: transparent; }
-      #reviews { z-index: 13; margin-top: -100vh; background: transparent; }
+      #reviews { z-index: 13; margin-top: -100vh; background: #fbfaf6; }
       #team { position: relative; z-index: 14; margin-top: -100vh; background: transparent; }
       #faq { position: relative; z-index: 15; margin-top: -100vh; background: transparent; }
 
@@ -7696,126 +7755,113 @@
        SECTION 4: EXPLORE THE DIGITAL SERVICES WE OFFER
        ------------------------------------------- -->
   <section class="services-section" id="services">
-    <div class="services-sticky-viewport">
-      <!-- Movable Theme Smoke Background (Left & Right Edges) -->
-      <div class="services-smoke-bg" aria-hidden="true">
-        <div class="services-ambient-wash wash-1" id="servicesWash1"></div>
-        <div class="services-ambient-wash wash-2" id="servicesWash2"></div>
-        <div class="services-ambient-wash wash-3" id="servicesWash3"></div>
-        <div class="services-ambient-wash wash-4" id="servicesWash4"></div>
-        <svg class="services-bg-arcs" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none">
-          <path d="M-80 20 Q 720 210 1520 20" stroke="rgba(36, 24, 15, 0.045)" stroke-width="1.2"/>
-          <path d="M-80 780 Q 720 490 1520 780" stroke="rgba(36, 24, 15, 0.045)" stroke-width="1.2"/>
-        </svg>
-        <div class="services-smoke-side services-smoke-left" id="servicesSmokeLeft">
-          <span class="smoke-wisp wisp-1"></span>
-          <span class="smoke-wisp wisp-2"></span>
-          <span class="smoke-wisp wisp-3"></span>
-          <span class="smoke-wisp wisp-4"></span>
+    <!-- Stage 1: Sticky Zoom-Through Intro -->
+    <div class="services-intro-track" id="servicesIntroTrack">
+      <div class="services-intro-sticky" id="servicesIntroSticky">
+        <div class="services-bg-blur-layer" aria-hidden="true">
+          <div class="services-bg-orb orb-gold" id="servicesOrbGold"></div>
+          <div class="services-bg-orb orb-bronze" id="servicesOrbBronze"></div>
+          <div class="services-bg-orb orb-espresso" id="servicesOrbEspresso"></div>
         </div>
-        <div class="services-smoke-side services-smoke-right" id="servicesSmokeRight">
-          <span class="smoke-wisp wisp-1"></span>
-          <span class="smoke-wisp wisp-2"></span>
-          <span class="smoke-wisp wisp-3"></span>
-          <span class="smoke-wisp wisp-4"></span>
-        </div>
+        <div class="services-intro-curtain" id="servicesIntroCurtain" aria-hidden="true"></div>
+        <h2 class="services-zoom-headline" id="servicesZoomHeadline">
+          <span class="services-zoom-line">What services</span>
+          <span class="services-zoom-line"><span>we provide you</span></span>
+          <span class="services-zoom-line">actually</span>
+        </h2>
       </div>
+    </div>
 
+    <!-- Stage 2: Editorial Numbered Services Showcase -->
+    <div class="services-list-stage" id="servicesListStage">
       <div class="container">
+        <div class="services-editorial-list">
 
-        <!-- Orbital Showcase Stage -->
-        <div class="services-orbit-stage" id="servicesOrbitStage">
-
-          <!-- Centered Headline -->
-          <div class="services-orbit-center">
-            <h2 class="services-orbit-headline" id="servicesHeadline">
-              <span class="services-word">Explore</span>
-              <span class="services-word">the</span>
-              <span class="services-word">Digital</span>
-              <span class="services-word">Services</span>
-              <span class="services-word">We</span>
-              <span class="services-word">Offer</span>
-            </h2>
+          <!-- 001. Business Website -->
+          <div class="service-row" data-service="business">
+            <div class="service-row-num">001</div>
+            <div class="service-row-main">
+              <div class="service-row-icon">
+                <img src="./assets/services/business-website.webp" alt="Business Website" loading="lazy">
+              </div>
+              <h3 class="service-row-title">Business Website</h3>
+            </div>
+            <p class="service-row-desc">
+              Custom corporate and brand websites engineered for authority, fast performance, and consistent lead generation.
+            </p>
           </div>
 
-          <!-- Scroll-Driven Orbit Ring with Upright Cards -->
-          <div class="services-orbit-ring">
-
-            <!-- 1. Business Website -->
-            <div class="service-orbit-slot" data-base-angle="-90">
-              <div class="service-card-upright">
-                <div class="service-card" data-service="business">
-                  <div class="service-icon-box">
-                    <img src="./assets/services/business-website.webp" alt="Business Website" loading="lazy">
-                  </div>
-                  <div class="service-title">Business<br>Website</div>
-                </div>
+          <!-- 002. E-commerce Website -->
+          <div class="service-row" data-service="ecommerce">
+            <div class="service-row-num">002</div>
+            <div class="service-row-main">
+              <div class="service-row-icon">
+                <img src="./assets/services/ecommerce-website.webp" alt="E-commerce Website" loading="lazy">
               </div>
+              <h3 class="service-row-title">E-commerce Website</h3>
             </div>
-
-            <!-- 2. E-commerce Website -->
-            <div class="service-orbit-slot" data-base-angle="-30">
-              <div class="service-card-upright">
-                <div class="service-card" data-service="ecommerce">
-                  <div class="service-icon-box">
-                    <img src="./assets/services/ecommerce-website.webp" alt="E-commerce Website" loading="lazy">
-                  </div>
-                  <div class="service-title">E-commerce<br>Website</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 3. Landing Page -->
-            <div class="service-orbit-slot" data-base-angle="30">
-              <div class="service-card-upright">
-                <div class="service-card" data-service="landing">
-                  <div class="service-icon-box">
-                    <img src="./assets/services/landing-page.webp" alt="Landing Page" loading="lazy">
-                  </div>
-                  <div class="service-title">Landing<br>Page</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 4. UI/UX Design -->
-            <div class="service-orbit-slot" data-base-angle="90">
-              <div class="service-card-upright">
-                <div class="service-card" data-service="uiux">
-                  <div class="service-icon-box">
-                    <img src="./assets/services/ui-ux-design.webp" alt="UI/UX Design" loading="lazy">
-                  </div>
-                  <div class="service-title">UI/UX<br>Design</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 5. Website Redesign -->
-            <div class="service-orbit-slot" data-base-angle="150">
-              <div class="service-card-upright">
-                <div class="service-card" data-service="redesign">
-                  <div class="service-icon-box">
-                    <img src="./assets/services/website-redesign.webp" alt="Website Redesign" loading="lazy">
-                  </div>
-                  <div class="service-title">Website<br>Redesign</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- 6. SEO & Ranking -->
-            <div class="service-orbit-slot" data-base-angle="210">
-              <div class="service-card-upright">
-                <div class="service-card" data-service="seo">
-                  <div class="service-icon-box">
-                    <img src="./assets/services/seo-ranking.webp" alt="SEO &amp; Ranking" loading="lazy">
-                  </div>
-                  <div class="service-title">SEO &amp;<br>Ranking</div>
-                </div>
-              </div>
-            </div>
-
+            <p class="service-row-desc">
+              High-converting Shopify and custom online storefronts with seamless product discovery, cart flows, and checkout.
+            </p>
           </div>
+
+          <!-- 003. Landing Page -->
+          <div class="service-row" data-service="landing">
+            <div class="service-row-num">003</div>
+            <div class="service-row-main">
+              <div class="service-row-icon">
+                <img src="./assets/services/landing-page.webp" alt="Landing Page" loading="lazy">
+              </div>
+              <h3 class="service-row-title">Landing Page</h3>
+            </div>
+            <p class="service-row-desc">
+              Focused campaign and product launch pages crafted to turn paid ads and organic traffic into qualified inquiries.
+            </p>
+          </div>
+
+          <!-- 004. UI/UX Design -->
+          <div class="service-row" data-service="uiux">
+            <div class="service-row-num">004</div>
+            <div class="service-row-main">
+              <div class="service-row-icon">
+                <img src="./assets/services/ui-ux-design.webp" alt="UI/UX Design" loading="lazy">
+              </div>
+              <h3 class="service-row-title">UI/UX Design</h3>
+            </div>
+            <p class="service-row-desc">
+              Human-centered interfaces, scalable design systems, and interactive prototypes built for clarity and delight.
+            </p>
+          </div>
+
+          <!-- 005. Website Redesign -->
+          <div class="service-row" data-service="redesign">
+            <div class="service-row-num">005</div>
+            <div class="service-row-main">
+              <div class="service-row-icon">
+                <img src="./assets/services/website-redesign.webp" alt="Website Redesign" loading="lazy">
+              </div>
+              <h3 class="service-row-title">Website Redesign</h3>
+            </div>
+            <p class="service-row-desc">
+              Transforming outdated websites with elevated visual direction, responsive layouts, and modern web performance.
+            </p>
+          </div>
+
+          <!-- 006. SEO & Ranking -->
+          <div class="service-row" data-service="seo">
+            <div class="service-row-num">006</div>
+            <div class="service-row-main">
+              <div class="service-row-icon">
+                <img src="./assets/services/seo-ranking.webp" alt="SEO &amp; Ranking" loading="lazy">
+              </div>
+              <h3 class="service-row-title">SEO &amp; Ranking</h3>
+            </div>
+            <p class="service-row-desc">
+              Technical SEO, Core Web Vitals optimization, and clean semantic architecture designed to help your brand rank higher.
+            </p>
+          </div>
+
         </div>
-
       </div>
     </div>
   </section>
@@ -8220,81 +8266,162 @@
        ------------------------------------------- -->
   <section class="industries-section" id="industries">
     <div class="industries-sticky-viewport">
-      <div class="container">
+      <div class="industries-dot-bg" aria-hidden="true"></div>
+      <div class="industries-ambient-glow" aria-hidden="true"></div>
 
+      <div class="container">
         <!-- Centered Header & Subheading -->
         <div class="industries-header-wrap">
-          <div class="section-lined-header" style="margin-bottom: 12px;">
-            <span class="header-title" id="industriesHeadingTitle">
-              <span class="industries-word">Industries</span>
-              <span class="industries-word">We</span>
-              <span class="industries-word">Build</span>
-              <span class="industries-word">For</span>
-            </span>
+          <div class="section-lined-header" style="margin-bottom: 10px;">
+            <span class="header-title" id="industriesHeadingTitle">Industries We Build For</span>
           </div>
           <p class="industries-sub" id="industriesSubText">Tailored digital experiences engineered for high-trust, fast-growing sectors.</p>
         </div>
 
-        <!-- 3x2 Liquid Glass Cards Grid (6 Core Industries) -->
-        <div class="industries-glass-grid" id="industriesGlassGrid">
+        <!-- Unified Stacked Cards Stage -->
+        <div class="industries-stack-stage" id="industriesStackStage">
 
           <!-- 01. Healthcare & Homeopathy -->
-          <div class="industry-glass-card">
-            <span class="liquid-glass-sheen" aria-hidden="true"></span>
-            <div class="industry-glass-inner">
-              <span class="industry-card-num">01</span>
-              <h3 class="industry-card-title">Healthcare &amp; Homeopathy</h3>
-              <p class="industry-card-desc">Patient-first clinic portals, appointment flows, and trusted medical &amp; homeopathy brands built for clarity.</p>
+          <div class="industry-stack-card" data-stack-index="0" style="z-index: 10;">
+            <div class="industry-card-top">
+              <div class="industry-card-eyebrow"><span>01</span></div>
+            </div>
+            <div class="industry-card-middle">
+              <div class="industry-card-watermark" aria-hidden="true">Healthcare</div>
+              <h3 class="industry-stack-heading">Healthcare &amp; Homeopathy</h3>
+              <div class="industry-links-wrap">
+                <div class="industry-links-row">
+                  <a href="https://www.reckeweg-india.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Dr. Reckeweg</a>
+                  <a href="https://zydushospitals.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Zydus Hospitals</a>
+                  <a href="https://specialityhomeopathy.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Speciality Homeopathy</a>
+                  <a href="https://drharshilshah.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Dr. Harshil Shah</a>
+                </div>
+                <div class="industry-links-row">
+                  <a href="https://hevertindia.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Hevert India</a>
+                  <a href="https://felkeremedies.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Felke Remedies</a>
+                  <a href="https://www.dishantayurvedic.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Dishant Ayurvedic</a>
+                  <a href="https://www.setucdc.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Setu CDC</a>
+                </div>
+              </div>
+            </div>
+            <div class="industry-card-bottom">
+              <p class="industry-card-subdesc">Patient-first clinic portals, appointment flows, and trusted medical &amp; homeopathy brands built for clarity.</p>
+              <div class="industry-bottom-glow-bar" aria-hidden="true"></div>
             </div>
           </div>
 
           <!-- 02. D2C, Food & E-commerce -->
-          <div class="industry-glass-card">
-            <span class="liquid-glass-sheen" aria-hidden="true"></span>
-            <div class="industry-glass-inner">
-              <span class="industry-card-num">02</span>
-              <h3 class="industry-card-title">D2C, Food &amp; E-commerce</h3>
-              <p class="industry-card-desc">Lightning-fast storefronts, frictionless checkouts, and retention-focused online retail experiences.</p>
+          <div class="industry-stack-card" data-stack-index="1" style="z-index: 11;">
+            <div class="industry-card-top">
+              <div class="industry-card-eyebrow"><span>02</span></div>
+            </div>
+            <div class="industry-card-middle">
+              <div class="industry-card-watermark" aria-hidden="true">E-commerce</div>
+              <h3 class="industry-stack-heading">D2C, Food &amp; E-commerce</h3>
+              <div class="industry-links-wrap">
+                <div class="industry-links-row">
+                  <a href="https://wandfragrance.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Wand Fragrance</a>
+                  <a href="https://devikrupakidswear.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Devikrupa Kidswear</a>
+                  <a href="https://wellscience.co.uk" target="_blank" rel="noopener noreferrer" class="industry-site-pill">WellScience</a>
+                  <a href="https://guttoogood.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Gut Too Good</a>
+                </div>
+                <div class="industry-links-row">
+                  <a href="https://vioniq.in" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Vioniq</a>
+                  <a href="https://mandapethnics.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Mandap Ethnics</a>
+                  <a href="https://www.celvionglobal.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Celvion</a>
+                </div>
+              </div>
+            </div>
+            <div class="industry-card-bottom">
+              <p class="industry-card-subdesc">Lightning-fast storefronts, frictionless checkouts, and retention-focused online retail experiences.</p>
+              <div class="industry-bottom-glow-bar" aria-hidden="true"></div>
             </div>
           </div>
 
           <!-- 03. Jewellery & Luxury -->
-          <div class="industry-glass-card">
-            <span class="liquid-glass-sheen" aria-hidden="true"></span>
-            <div class="industry-glass-inner">
-              <span class="industry-card-num">03</span>
-              <h3 class="industry-card-title">Jewellery &amp; Luxury</h3>
-              <p class="industry-card-desc">Editorial lookbooks, refined product galleries, and bespoke digital flagships that elevate craft.</p>
+          <div class="industry-stack-card" data-stack-index="2" style="z-index: 12;">
+            <div class="industry-card-top">
+              <div class="industry-card-eyebrow"><span>03</span></div>
+            </div>
+            <div class="industry-card-middle">
+              <div class="industry-card-watermark" aria-hidden="true">Jewellery</div>
+              <h3 class="industry-stack-heading">Jewellery &amp; Luxury</h3>
+              <div class="industry-links-wrap">
+                <div class="industry-links-row">
+                  <a href="https://houseofpushpam.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Pushpam Jewels</a>
+                  <a href="https://pmaurajewels.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">PM Aura Jewels</a>
+                  <a href="https://misajewels.in/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Misa Jewels</a>
+                </div>
+              </div>
+            </div>
+            <div class="industry-card-bottom">
+              <p class="industry-card-subdesc">Editorial lookbooks, refined product galleries, and bespoke digital flagships that elevate craft.</p>
+              <div class="industry-bottom-glow-bar" aria-hidden="true"></div>
             </div>
           </div>
 
           <!-- 04. Education & Services -->
-          <div class="industry-glass-card">
-            <span class="liquid-glass-sheen" aria-hidden="true"></span>
-            <div class="industry-glass-inner">
-              <span class="industry-card-num">04</span>
-              <h3 class="industry-card-title">Education &amp; Services</h3>
-              <p class="industry-card-desc">Authority-driven academy platforms, course funnels, and service portals built to convert leads.</p>
+          <div class="industry-stack-card" data-stack-index="3" style="z-index: 13;">
+            <div class="industry-card-top">
+              <div class="industry-card-eyebrow"><span>04</span></div>
+            </div>
+            <div class="industry-card-middle">
+              <div class="industry-card-watermark" aria-hidden="true">Education</div>
+              <h3 class="industry-stack-heading">Education &amp; Services</h3>
+              <div class="industry-links-wrap">
+                <div class="industry-links-row">
+                  <a href="https://mysterymentor.in" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Mystery Mentor</a>
+                  <a href="https://www.learnandturnvsp.org/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Learn and Turn</a>
+                  <a href="https://koreeximacademy.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Kore Exim Academy</a>
+                </div>
+              </div>
+            </div>
+            <div class="industry-card-bottom">
+              <p class="industry-card-subdesc">Authority-driven academy platforms, course funnels, and service portals built to convert leads.</p>
+              <div class="industry-bottom-glow-bar" aria-hidden="true"></div>
             </div>
           </div>
 
           <!-- 05. Industrial & Corporate -->
-          <div class="industry-glass-card">
-            <span class="liquid-glass-sheen" aria-hidden="true"></span>
-            <div class="industry-glass-inner">
-              <span class="industry-card-num">05</span>
-              <h3 class="industry-card-title">Industrial &amp; Corporate</h3>
-              <p class="industry-card-desc">Enterprise-grade B2B websites engineered for credibility, scale, and global partner inquiries.</p>
+          <div class="industry-stack-card" data-stack-index="4" style="z-index: 14;">
+            <div class="industry-card-top">
+              <div class="industry-card-eyebrow"><span>05</span></div>
+            </div>
+            <div class="industry-card-middle">
+              <div class="industry-card-watermark" aria-hidden="true">Corporate</div>
+              <h3 class="industry-stack-heading">Industrial &amp; Corporate</h3>
+              <div class="industry-links-wrap">
+                <div class="industry-links-row">
+                  <a href="https://airvionengineers.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Airvion Engineers</a>
+                  <a href="https://sealwellpackaging.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Sealwell Packaging</a>
+                  <a href="https://sngecoindia.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">SNG Eco India</a>
+                </div>
+              </div>
+            </div>
+            <div class="industry-card-bottom">
+              <p class="industry-card-subdesc">Enterprise-grade B2B websites engineered for credibility, scale, and global partner inquiries.</p>
+              <div class="industry-bottom-glow-bar" aria-hidden="true"></div>
             </div>
           </div>
 
           <!-- 06. Events & Entertainment -->
-          <div class="industry-glass-card">
-            <span class="liquid-glass-sheen" aria-hidden="true"></span>
-            <div class="industry-glass-inner">
-              <span class="industry-card-num">06</span>
-              <h3 class="industry-card-title">Events &amp; Entertainment</h3>
-              <p class="industry-card-desc">High-energy event showcases, seamless ticketing flows, and memorable digital brand experiences.</p>
+          <div class="industry-stack-card" data-stack-index="5" style="z-index: 15;">
+            <div class="industry-card-top">
+              <div class="industry-card-eyebrow"><span>06</span></div>
+            </div>
+            <div class="industry-card-middle">
+              <div class="industry-card-watermark" aria-hidden="true">Events</div>
+              <h3 class="industry-stack-heading">Events &amp; Entertainment</h3>
+              <div class="industry-links-wrap">
+                <div class="industry-links-row">
+                  <a href="https://genzatri.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">GENZATRI</a>
+                  <a href="https://www.gplusevents.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">G Plus (OTT)</a>
+                </div>
+              </div>
+            </div>
+            <div class="industry-card-bottom">
+              <p class="industry-card-subdesc">High-energy event showcases, seamless ticketing flows, and memorable digital brand experiences.</p>
+              <div class="industry-bottom-glow-bar" aria-hidden="true"></div>
             </div>
           </div>
 
@@ -8784,164 +8911,44 @@
        ------------------------------------------- -->
   <section class="reviews-section" id="reviews">
     <div class="reviews-sticky-viewport">
-      <div class="container">
+      <div class="reviews-dot-bg" aria-hidden="true"></div>
 
-        <!-- Header & Rating Pill -->
-        <div class="reviews-header-wrap">
-          <div class="section-lined-header" style="margin-bottom: 10px;">
-            <span class="header-title" id="reviewsHeadingTitle">
-              <span class="reviews-word">Client</span>
-              <span class="reviews-word">Reviews</span>
-            </span>
-          </div>
-          <div class="reviews-badge-wrap" id="reviewsSubWrap">
-            <div class="google-rating-summary">
-              <div class="google-g">
-                <svg width="18" height="18" viewBox="0 0 24 24">
-                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/>
-                  <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-                </svg>
+      <!-- Editorial Split Header + Google Rating Pill -->
+      <div class="reviews-top-container">
+        <div class="reviews-split-header">
+          <h2 class="reviews-main-heading" id="reviewsHeadingTitle">
+            Client<br><span>Reviews</span>
+          </h2>
+
+          <div class="reviews-header-right">
+            <p class="reviews-header-copy">
+              Real experiences and genuine feedback from founders, clinics, and D2C brands we've partnered with.
+            </p>
+            <div class="reviews-google-pill">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+              </svg>
+              <div>
+                <div class="reviews-google-pill-score">
+                  <span>5.0</span>
+                  <span class="reviews-google-pill-stars">★★★★★</span>
+                </div>
+                <div class="reviews-google-pill-sub">5.0 Rating on Google Reviews</div>
               </div>
-              <div class="rating-stars">★ ★ ★ ★ ★</div>
-              <div class="rating-info">5.0 Rating on Google Reviews</div>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- 3-Column Masonry Liquid Glass Grid -->
-        <div class="reviews-masonry-grid" id="reviewsMasonryGrid">
-
-          <!-- Column 1 -->
-          <div class="reviews-col">
-            <div class="review-glass-card">
-              <span class="liquid-glass-sheen" aria-hidden="true"></span>
-              <div class="review-glass-inner">
-                <div class="review-card-top">
-                  <div class="review-card-user">
-                    <div class="review-card-avatar">HM</div>
-                    <div>
-                      <div class="review-card-name">Hiral Master</div>
-                      <div class="review-card-role">Dishant Ayurvedic</div>
-                    </div>
-                  </div>
-                  <div class="review-card-source" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-                  </div>
-                </div>
-                <p class="review-card-quote">Working with White Ink was transformative for Dishant Ayurvedic. They evolved our brand from a B2B manufacturer into a vibrant B2C e-commerce store with seamless checkout. Their dedication is exceptional!</p>
-                <div class="review-card-stars">★★★★★</div>
-              </div>
-            </div>
-
-            <div class="review-glass-card">
-              <span class="liquid-glass-sheen" aria-hidden="true"></span>
-              <div class="review-glass-inner">
-                <div class="review-card-top">
-                  <div class="review-card-user">
-                    <div class="review-card-avatar">DK</div>
-                    <div>
-                      <div class="review-card-name">Devikrupa Kidswear</div>
-                      <div class="review-card-role">Kidswear Brand</div>
-                    </div>
-                  </div>
-                  <div class="review-card-source" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-                  </div>
-                </div>
-                <p class="review-card-quote">Delivered a vibrant, super-fast e-commerce store with zero hassle and great mobile UX.</p>
-                <div class="review-card-stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Column 2 -->
-          <div class="reviews-col">
-            <div class="review-glass-card">
-              <span class="liquid-glass-sheen" aria-hidden="true"></span>
-              <div class="review-glass-inner">
-                <div class="review-card-top">
-                  <div class="review-card-user">
-                    <div class="review-card-avatar">KG</div>
-                    <div>
-                      <div class="review-card-name">Karan Goswami</div>
-                      <div class="review-card-role">Web Developer</div>
-                    </div>
-                  </div>
-                  <div class="review-card-source" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-                  </div>
-                </div>
-                <p class="review-card-quote">Creative strategy, clean frontend aesthetics, and sharp attention to detail. Consistently produces fast-loading websites.</p>
-                <div class="review-card-stars">★★★★★</div>
-              </div>
-            </div>
-
-            <div class="review-glass-card">
-              <span class="liquid-glass-sheen" aria-hidden="true"></span>
-              <div class="review-glass-inner">
-                <div class="review-card-top">
-                  <div class="review-card-user">
-                    <div class="review-card-avatar">HS</div>
-                    <div>
-                      <div class="review-card-name">Dr. Harshil Shah</div>
-                      <div class="review-card-role">Orthopaedic Surgeon</div>
-                    </div>
-                  </div>
-                  <div class="review-card-source" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-                  </div>
-                </div>
-                <p class="review-card-quote">Clean, patient-friendly interface and flawless appointment booking integration. Delivered on schedule with great care.</p>
-                <div class="review-card-stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Column 3 -->
-          <div class="reviews-col">
-            <div class="review-glass-card">
-              <span class="liquid-glass-sheen" aria-hidden="true"></span>
-              <div class="review-glass-inner">
-                <div class="review-card-top">
-                  <div class="review-card-user">
-                    <div class="review-card-avatar">HP</div>
-                    <div>
-                      <div class="review-card-name">House of Pushpam</div>
-                      <div class="review-card-role">Luxury Jewellery Store</div>
-                    </div>
-                  </div>
-                  <div class="review-card-source" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-                  </div>
-                </div>
-                <p class="review-card-quote">Built our luxury e-commerce website with sheer elegance, fast load times, and custom collection filtering.</p>
-                <div class="review-card-stars">★★★★★</div>
-              </div>
-            </div>
-
-            <div class="review-glass-card">
-              <span class="liquid-glass-sheen" aria-hidden="true"></span>
-              <div class="review-glass-inner">
-                <div class="review-card-top">
-                  <div class="review-card-user">
-                    <div class="review-card-avatar">VQ</div>
-                    <div>
-                      <div class="review-card-name">Vioniq Skincare</div>
-                      <div class="review-card-role">D2C Beauty Brand</div>
-                    </div>
-                  </div>
-                  <div class="review-card-source" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-                  </div>
-                </div>
-                <p class="review-card-quote">From mobile design to a frictionless cart and checkout flow, our conversion rate jumped right after launch. Top-tier work!</p>
-                <div class="review-card-stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-
+      <!-- 3D Perspective Infinite Carousel Stage -->
+      <div class="reviews-carousel-stage" id="reviewsCarouselStage">
+        <div class="reviews-edge-fade left" aria-hidden="true"></div>
+        <div class="reviews-edge-fade right" aria-hidden="true"></div>
+        <div class="reviews-marquee-track" id="reviewsMarqueeTrack">
+          <!-- Populated seamlessly by JS using our real client reviews -->
         </div>
       </div>
     </div>
@@ -9967,251 +9974,171 @@ Could you please share pricing and project details? Thank you!`;
     }
 
     // -------------------------------------------
-    // 2B. SERVICES SCROLL-PINNED WORD ZOOM-OUT + EMERGE -> 1 ROUND -> VANISH
+    // 2B. SERVICES ZOOM-THROUGH INTRO + EDITORIAL NUMBERED LIST
     // -------------------------------------------
-    const servicesSection = document.getElementById('services');
-    const servicesOrbitStage = document.getElementById('servicesOrbitStage');
-    const servicesSmokeLeft = document.getElementById('servicesSmokeLeft');
-    const servicesSmokeRight = document.getElementById('servicesSmokeRight');
-    const servicesHeadlineEl = document.getElementById('servicesHeadline');
-    const servicesWords = Array.from(document.querySelectorAll('#servicesHeadline .services-word'));
-    if (servicesSection && servicesOrbitStage) {
-      const orbitSlots = Array.from(servicesOrbitStage.querySelectorAll('.service-orbit-slot'));
+    const servicesIntroTrack = document.getElementById('servicesIntroTrack');
+    const servicesIntroSticky = document.getElementById('servicesIntroSticky');
+    const servicesOrbGold = document.getElementById('servicesOrbGold');
+    const servicesOrbBronze = document.getElementById('servicesOrbBronze');
+    const servicesOrbEspresso = document.getElementById('servicesOrbEspresso');
+    const servicesZoomHeadline = document.getElementById('servicesZoomHeadline');
+    const servicesZoomLines = Array.from(document.querySelectorAll('#servicesZoomHeadline .services-zoom-line'));
+    const servicesIntroCurtain = document.getElementById('servicesIntroCurtain');
+    const serviceRows = Array.from(document.querySelectorAll('.services-editorial-list .service-row'));
+    const heroTrackForServices = document.getElementById('heroScrollTrack');
+
+    if (servicesIntroTrack && servicesZoomHeadline) {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const EMERGE_END = 0.26;      // Cards emerge out from under heading (0% -> 26%)
-      const ORBIT_END = 0.68;       // 1 full 360deg round completes (26% -> 68%)
-      const COLLECT_END = 0.96;     // All cards tucked back under heading & vanished (68% -> 96%)
+      const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
-      const getOrbitRadius = () => {
-        const raw = getComputedStyle(servicesOrbitStage).getPropertyValue('--orbit-radius');
-        const parsed = parseFloat(raw);
-        return Number.isFinite(parsed) && parsed > 0 ? parsed : 232;
-      };
+      const bgColorStops = [
+        { t: 0.00, r: 251, g: 250, b: 246 }, // #fbfaf6 (Hero Off-White)
+        { t: 0.28, r: 239, g: 224, b: 194 }, // Warm Champagne Cream
+        { t: 0.56, r: 122, g: 84,  b: 46  }, // Warm Amber Bronze
+        { t: 0.86, r: 26,  g: 18,  b: 12  }, // #1a120c (Deep Espresso)
+        { t: 1.00, r: 26,  g: 18,  b: 12  }
+      ];
 
-      const getScrollState = () => {
-        const rect = servicesSection.getBoundingClientRect();
+      const renderServicesIntro = () => {
         const vh = window.innerHeight || 800;
-        const maxScroll = Math.max(1, servicesSection.offsetHeight - vh);
-        const progress = Math.min(1, Math.max(0, -rect.top / maxScroll));
-        const enterRaw = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.85)));
-        const enterEase = 1 - Math.pow(1 - enterRaw, 3);
-        return { progress, enterEase };
-      };
 
-      const renderOrbit = () => {
-        const radius = getOrbitRadius();
-        const { progress, enterEase } = getScrollState();
-        const p = prefersReducedMotion ? 0.4 : progress;
-        const count = orbitSlots.length;
-
-        // Word-by-word zoom-out into place for the Services headline
-        if (servicesWords.length) {
-          if (prefersReducedMotion) {
-            servicesWords.forEach((word) => {
-              word.style.opacity = '1';
-              word.style.transform = 'none';
-              word.style.filter = 'none';
-            });
-          } else {
-            const wordProgress = Math.min(1, Math.max(0, enterEase * 0.85 + (p / 0.12) * 0.2));
-            servicesWords.forEach((word, idx) => {
-              const start = idx * 0.09;
-              const dur = 0.48;
-              const wt = Math.min(1, Math.max(0, (wordProgress - start) / dur));
-              const wEase = 1 - Math.pow(1 - wt, 3);
-              const wScale = 1.72 - 0.72 * wEase;
-              const wBlur = (1 - wEase) * 8;
-              const wY = (1 - wEase) * -10;
-
-              word.style.opacity = wEase.toFixed(3);
-              word.style.transform = `translate3d(0, ${wY.toFixed(1)}px, 0) scale(${wScale.toFixed(3)})`;
-              word.style.filter = wBlur > 0.15 ? `blur(${wBlur.toFixed(1)}px)` : 'none';
-            });
-          }
+        if (prefersReducedMotion) {
+          if (servicesIntroSticky) servicesIntroSticky.style.backgroundColor = '#1a120c';
+          servicesZoomHeadline.style.transform = 'scale(1)';
+          servicesZoomHeadline.style.opacity = '1';
+          servicesZoomLines.forEach((line) => {
+            line.style.opacity = '1';
+            line.style.filter = 'none';
+            line.style.transform = 'none';
+          });
+          if (servicesIntroCurtain) servicesIntroCurtain.style.opacity = '0';
+          return;
         }
 
-        if (servicesSmokeLeft && servicesSmokeRight) {
-          if (prefersReducedMotion) {
-            servicesSmokeLeft.style.transform = 'translate3d(0, 0, 0)';
-            servicesSmokeRight.style.transform = 'translate3d(0, 0, 0)';
-            servicesSmokeLeft.style.opacity = '1';
-            servicesSmokeRight.style.opacity = '1';
-          } else {
-            const slideOffset = (1 - enterEase) * 140;
-            const driftX = Math.sin(p * Math.PI) * 22;
-            const driftY = (p - 0.5) * -32;
-            const exitFade = p > 0.88 ? Math.max(0.25, 1 - (p - 0.88) / 0.12) : 1;
-            const smokeOpacity = (enterEase * exitFade).toFixed(3);
-            const leftX = (-slideOffset + driftX).toFixed(1);
-            const rightX = (slideOffset - driftX).toFixed(1);
+        const rect = servicesIntroTrack.getBoundingClientRect();
+        const scrolledFromTop = Math.max(0, -rect.top);
+        const heroTrackH = heroTrackForServices ? heroTrackForServices.offsetHeight : vh * 2.1;
+        const heroMaxScroll = Math.max(1, heroTrackH - vh);
 
-            servicesSmokeLeft.style.transform = `translate3d(${leftX}px, ${driftY.toFixed(1)}px, 0) scale(${(0.92 + 0.08 * enterEase).toFixed(3)})`;
-            servicesSmokeRight.style.transform = `translate3d(${rightX}px, ${(-driftY).toFixed(1)}px, 0) scale(${(0.92 + 0.08 * enterEase).toFixed(3)})`;
-            servicesSmokeLeft.style.opacity = smokeOpacity;
-            servicesSmokeRight.style.opacity = smokeOpacity;
-          }
-        }
+        // Wait until Hero's ending animation is in its final fade (heroP >= 0.74)
+        const afterHero = Math.max(0, scrolledFromTop - heroMaxScroll * 0.74);
 
-        // Scroll-driven soft blurred light theme background colors (returns to #fbfaf6 at end)
-        const stickyViewport = servicesSection.querySelector('.services-sticky-viewport');
-        const colorStops = [
-          { t: 0.00, r: 251, g: 250, b: 246 }, // #fbfaf6 (Original)
-          { t: 0.22, r: 247, g: 234, b: 204 }, // Soft Champagne Gold
-          { t: 0.44, r: 243, g: 226, b: 209 }, // Soft Warm Blush-Sand
-          { t: 0.66, r: 236, g: 229, b: 210 }, // Soft Warm Linen
-          { t: 0.82, r: 246, g: 238, b: 214 }, // Soft Sunlit Cream
-          { t: 0.94, r: 251, g: 250, b: 246 }  // #fbfaf6 (Original)
-        ];
-        if (stickyViewport && !prefersReducedMotion) {
-          let c0 = colorStops[0];
-          let c1 = colorStops[colorStops.length - 1];
-          for (let i = 0; i < colorStops.length - 1; i++) {
-            if (p >= colorStops[i].t && p <= colorStops[i + 1].t) {
-              c0 = colorStops[i];
-              c1 = colorStops[i + 1];
+        // 1. Medium-speed brown background blur-in/out transition (0 -> 0.52 * vh after Hero ends)
+        const bgT = clamp01(afterHero / (vh * 0.52));
+
+        if (servicesIntroSticky) {
+          let c0 = bgColorStops[0];
+          let c1 = bgColorStops[bgColorStops.length - 1];
+          for (let i = 0; i < bgColorStops.length - 1; i++) {
+            if (bgT >= bgColorStops[i].t && bgT <= bgColorStops[i + 1].t) {
+              c0 = bgColorStops[i];
+              c1 = bgColorStops[i + 1];
               break;
             }
           }
           const span = Math.max(0.001, c1.t - c0.t);
-          const lt = Math.min(1, Math.max(0, (p - c0.t) / span));
-          const r = Math.round(c0.r + (c1.r - c0.r) * lt);
-          const g = Math.round(c0.g + (c1.g - c0.g) * lt);
-          const b = Math.round(c0.b + (c1.b - c0.b) * lt);
-          stickyViewport.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+          const lt = clamp01((bgT - c0.t) / span);
+          const easeLt = lt * lt * (3 - 2 * lt);
+          const r = Math.round(c0.r + (c1.r - c0.r) * easeLt);
+          const g = Math.round(c0.g + (c1.g - c0.g) * easeLt);
+          const b = Math.round(c0.b + (c1.b - c0.b) * easeLt);
+          servicesIntroSticky.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
         }
 
-        const washes = [
-          document.getElementById('servicesWash1'),
-          document.getElementById('servicesWash2'),
-          document.getElementById('servicesWash3'),
-          document.getElementById('servicesWash4')
-        ];
-        if (!prefersReducedMotion) {
-          const washWindow = Math.min(1, Math.max(0, (p - 0.04) / 0.84));
-          washes.forEach((washEl, idx) => {
-            if (!washEl) return;
-            const start = idx * 0.20;
-            const span = 0.42;
-            const localT = Math.min(1, Math.max(0, (washWindow - start) / span));
-            const bell = localT <= 0 || localT >= 1 ? 0 : Math.sin(localT * Math.PI);
-            const endFade = p > 0.82 ? Math.max(0, 1 - (p - 0.82) / 0.12) : 1;
-            washEl.style.opacity = (bell * endFade).toFixed(3);
+        // Blurred ambient color washes: blur-in during light->dark, blur-out once dark settles
+        const orbBell = Math.sin(bgT * Math.PI);
+        const orbAfterFade = clamp01(1 - Math.max(0, afterHero - vh * 0.45) / (vh * 0.45));
+        const orbStrength = orbBell * orbAfterFade + (bgT > 0.4 ? Math.sin(clamp01((afterHero - vh * 0.25) / (vh * 0.65)) * Math.PI) * 0.55 : 0);
+
+        if (servicesOrbGold) {
+          const goldOpacity = clamp01(orbStrength * 0.95).toFixed(3);
+          const goldScale = (0.76 + bgT * 0.42).toFixed(3);
+          const goldBlur = (112 - clamp01(orbStrength) * 38 + (1 - orbAfterFade) * 40).toFixed(1);
+          servicesOrbGold.style.opacity = goldOpacity;
+          servicesOrbGold.style.transform = `translate3d(${(bgT * 42).toFixed(1)}px, ${(bgT * 24).toFixed(1)}px, 0) scale(${goldScale})`;
+          servicesOrbGold.style.filter = `blur(${goldBlur}px)`;
+        }
+
+        if (servicesOrbBronze) {
+          const bronzeOpacity = clamp01(orbStrength * 0.9).toFixed(3);
+          const bronzeScale = (0.74 + bgT * 0.45).toFixed(3);
+          const bronzeBlur = (118 - clamp01(orbStrength) * 36 + (1 - orbAfterFade) * 40).toFixed(1);
+          servicesOrbBronze.style.opacity = bronzeOpacity;
+          servicesOrbBronze.style.transform = `translate3d(${(-bgT * 46).toFixed(1)}px, ${(-bgT * 28).toFixed(1)}px, 0) scale(${bronzeScale})`;
+          servicesOrbBronze.style.filter = `blur(${bronzeBlur}px)`;
+        }
+
+        if (servicesOrbEspresso) {
+          const espIn = clamp01((bgT - 0.16) / 0.55);
+          servicesOrbEspresso.style.opacity = (espIn * 0.88 * orbAfterFade).toFixed(3);
+          servicesOrbEspresso.style.transform = `translate(-50%, -50%) scale(${(0.65 + espIn * 0.68).toFixed(3)})`;
+        }
+
+        // 2. Line-by-line heading fade-in + unblur (0.40 * vh -> 0.86 * vh after Hero ends)
+        const headInT = clamp01((afterHero - vh * 0.40) / (vh * 0.46));
+        const lineCount = servicesZoomLines.length || 3;
+        servicesZoomLines.forEach((line, idx) => {
+          const start = (idx / lineCount) * 0.48;
+          const dur = 0.52;
+          const lt = clamp01((headInT - start) / dur);
+          const lEase = 1 - Math.pow(1 - lt, 3);
+          const blurPx = (1 - lEase) * 14;
+          line.style.opacity = lEase.toFixed(3);
+          line.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(1)}px)` : 'none';
+          line.style.transform = `translate3d(0, ${((1 - lEase) * 26).toFixed(1)}px, 0)`;
+        });
+
+        // 3. Right after last heading line finishes, zoom-through into #fbfaf6 & reveal services immediately
+        const zoomT = clamp01((afterHero - vh * 0.90) / (vh * 0.58));
+        const scaleVal = 1 + Math.pow(zoomT, 2.25) * 24;
+        const textOpacity = zoomT < 0.68 ? 1 : Math.max(0, 1 - (zoomT - 0.68) / 0.32);
+
+        servicesZoomHeadline.style.transform = `scale(${scaleVal.toFixed(3)})`;
+        servicesZoomHeadline.style.opacity = textOpacity.toFixed(3);
+
+        if (servicesIntroCurtain) {
+          const curtainT = clamp01((afterHero - vh * 1.12) / (vh * 0.34));
+          const curtainEase = curtainT * curtainT * (3 - 2 * curtainT);
+          servicesIntroCurtain.style.opacity = curtainEase.toFixed(3);
+        }
+
+        // 4. FAQ-style continuous scroll fade-in + unblur for each service row
+        if (serviceRows.length) {
+          const startY = vh * 0.96;
+          const endY = vh * 0.60;
+          const span = Math.max(1, startY - endY);
+          serviceRows.forEach((row) => {
+            const rowRect = row.getBoundingClientRect();
+            const t = clamp01((startY - rowRect.top) / span);
+            const ease = 1 - Math.pow(1 - t, 3);
+            const blurPx = (1 - ease) * 8;
+            row.style.opacity = ease.toFixed(3);
+            row.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(1)}px)` : 'none';
+            row.style.transform = `translate3d(0, ${((1 - ease) * 22).toFixed(1)}px, 0)`;
           });
         }
-
-        orbitSlots.forEach((slot, idx) => {
-          const baseAngle = parseFloat(slot.getAttribute('data-base-angle')) || (idx * 60 - 90);
-          let angleDeg = baseAngle;
-          let r = radius;
-          let scale = 1;
-          let opacity = 1;
-          let zIdx = 4;
-
-          if (p <= EMERGE_END) {
-            // Phase 1: Emerge outward from under heading (reverse of tuck-in)
-            const emergeT = p / EMERGE_END;
-            const staggerSpan = 0.50;
-            const cardDur = 0.50;
-            const start = count > 1 ? (idx / (count - 1)) * staggerSpan : 0;
-            const localT = Math.min(1, Math.max(0, (emergeT - start) / cardDur));
-            const ease = localT < 0.5
-              ? 2 * localT * localT
-              : 1 - Math.pow(-2 * localT + 2, 2) / 2;
-
-            angleDeg = baseAngle - (1 - ease) * 40 + emergeT * 30;
-            r = radius * ease;
-            scale = 0.35 + 0.65 * ease;
-            opacity = localT <= 0.02 ? 0 : Math.min(1, localT / 0.55);
-            zIdx = localT < 0.25 ? 2 : 4;
-          } else if (p <= ORBIT_END) {
-            // Phase 2: 1 full 360deg round around the heading
-            const orbitT = (p - EMERGE_END) / (ORBIT_END - EMERGE_END);
-            angleDeg = baseAngle + 30 + orbitT * 360;
-          } else {
-            // Phase 3: Tuck back under heading & vanish
-            const collectT = Math.min(1, (p - ORBIT_END) / (COLLECT_END - ORBIT_END));
-            const extraOrbitDeg = collectT * 60;
-            const staggerSpan = 0.55;
-            const cardDur = 0.45;
-            const start = count > 1 ? (idx / (count - 1)) * staggerSpan : 0;
-            const localT = Math.min(1, Math.max(0, (collectT - start) / cardDur));
-
-            if (localT <= 0) {
-              angleDeg = baseAngle + 390 + extraOrbitDeg;
-            } else {
-              const ease = localT < 0.5
-                ? 2 * localT * localT
-                : 1 - Math.pow(-2 * localT + 2, 2) / 2;
-              angleDeg = baseAngle + 390 + extraOrbitDeg + ease * 35;
-              r = radius * (1 - ease);
-              scale = 1 - 0.65 * ease;
-              opacity = localT < 0.2 ? 1 : Math.max(0, 1 - (localT - 0.2) / 0.7);
-              zIdx = localT > 0.15 ? 2 : 4;
-            }
-          }
-
-          const rad = (angleDeg * Math.PI) / 180;
-          const x = Math.cos(rad) * r;
-          const y = Math.sin(rad) * r;
-
-          slot.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
-          slot.style.opacity = opacity.toFixed(3);
-          slot.style.zIndex = String(zIdx);
-          slot.style.pointerEvents = opacity < 0.08 ? 'none' : '';
-        });
-
-        // Slow blur-out of Services headline at end (0.76 -> 0.94), then seamless cross-fade to Section 3
-        if (servicesHeadlineEl) {
-          if (prefersReducedMotion || p <= 0.76) {
-            servicesHeadlineEl.style.opacity = '';
-            servicesHeadlineEl.style.filter = '';
-            servicesHeadlineEl.style.transform = '';
-          } else {
-            const ht = Math.min(1, Math.max(0, (p - 0.76) / 0.18));
-            const hEase = ht * ht * (3 - 2 * ht);
-            servicesHeadlineEl.style.opacity = (1 - hEase).toFixed(3);
-            servicesHeadlineEl.style.filter = `blur(${(hEase * 14).toFixed(1)}px)`;
-            servicesHeadlineEl.style.transform = `scale(${(1 - hEase * 0.06).toFixed(3)})`;
-          }
-        }
-
-        if (!prefersReducedMotion) {
-          const secFade = p > 0.86 ? Math.max(0, 1 - (p - 0.86) / 0.13) : 1;
-          servicesSection.style.opacity = secFade.toFixed(3);
-          servicesSection.style.pointerEvents = p >= 0.94 ? 'none' : '';
-        }
       };
 
-      let orbitRafPending = false;
-      const scheduleOrbitRender = () => {
-        if (orbitRafPending) return;
-        orbitRafPending = true;
+      let servicesRafPending = false;
+      const scheduleServicesRender = () => {
+        if (servicesRafPending) return;
+        servicesRafPending = true;
         requestAnimationFrame(() => {
-          orbitRafPending = false;
-          renderOrbit();
+          servicesRafPending = false;
+          renderServicesIntro();
         });
       };
 
-      window.addEventListener('scroll', scheduleOrbitRender, { passive: true });
-      window.addEventListener('resize', scheduleOrbitRender, { passive: true });
-      renderOrbit();
+      window.addEventListener('scroll', scheduleServicesRender, { passive: true });
+      window.addEventListener('resize', scheduleServicesRender, { passive: true });
+      renderServicesIntro();
+    }
 
-      const orbitCards = servicesOrbitStage.querySelectorAll('.service-card');
-      const selectService = (key) => {
-        const isAll = !key || key === 'all';
-        servicesOrbitStage.classList.toggle('has-selection', !isAll);
-
-        orbitCards.forEach((card) => {
-          card.classList.toggle('is-highlighted', !isAll && card.getAttribute('data-service') === key);
-        });
-      };
-
-      orbitCards.forEach((card) => {
-        card.addEventListener('click', () => {
-          const key = card.getAttribute('data-service');
-          const alreadyActive = card.classList.contains('is-highlighted');
-          selectService(alreadyActive ? 'all' : key);
-        });
+    if (serviceRows.length && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      serviceRows.forEach((row) => {
+        row.style.opacity = '1';
+        row.style.filter = 'none';
+        row.style.transform = 'none';
       });
     }
 
@@ -11208,13 +11135,77 @@ Could you please share pricing and project details? Thank you!`;
     };
 
     const initIndustriesSection = () => {
-      initLiquidGlassSection({
-        sectionId: 'industries',
-        gridId: 'industriesGlassGrid',
-        wordSelector: '#industriesHeadingTitle .industries-word',
-        subId: 'industriesSubText',
-        cardSelector: '.industry-glass-card'
-      });
+      const indSection = document.getElementById('industries');
+      const stackStage = document.getElementById('industriesStackStage');
+      if (indSection && stackStage) {
+        const cards = Array.from(stackStage.querySelectorAll('.industry-stack-card'));
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+        const renderIndustriesStack = () => {
+          const isMobile = (window.innerWidth || 1200) <= 820;
+          if (prefersReducedMotion || isMobile) {
+            cards.forEach((card) => {
+              card.style.transform = '';
+              card.style.opacity = '1';
+            });
+            return;
+          }
+
+          const rect = indSection.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          const maxScroll = Math.max(1, indSection.offsetHeight - vh);
+          const p = clamp01(-rect.top / maxScroll);
+
+          const count = cards.length;
+          const transitions = Math.max(1, count - 1);
+          // Leave brief hold at start (0.06) and end (0.94)
+          const usableStart = 0.06;
+          const usableSpan = 0.88;
+          const segLen = usableSpan / transitions;
+
+          cards.forEach((card, idx) => {
+            let yPct = 0;
+            let scale = 1;
+            let opacity = 1;
+
+            // Slide IN over previous card during transition (idx - 1 -> idx)
+            if (idx > 0) {
+              const inStart = usableStart + (idx - 1) * segLen;
+              const inEnd = inStart + segLen * 0.78;
+              const inT = clamp01((p - inStart) / Math.max(0.001, inEnd - inStart));
+              yPct = (1 - inT) * 105;
+            }
+
+            // Scale down & dim as next card (idx + 1) slides over this card
+            if (idx < count - 1) {
+              const outStart = usableStart + idx * segLen;
+              const outEnd = outStart + segLen * 0.78;
+              const outT = clamp01((p - outStart) / Math.max(0.001, outEnd - outStart));
+              scale = 1 - outT * 0.06;
+              opacity = 1 - outT * 0.75;
+            }
+
+            card.style.transform = `translate3d(0, ${yPct.toFixed(2)}%, 0) scale(${scale.toFixed(4)})`;
+            card.style.opacity = opacity.toFixed(3);
+          });
+        };
+
+        let indRafPending = false;
+        const scheduleIndRender = () => {
+          if (indRafPending) return;
+          indRafPending = true;
+          requestAnimationFrame(() => {
+            indRafPending = false;
+            renderIndustriesStack();
+          });
+        };
+
+        window.addEventListener('scroll', scheduleIndRender, { passive: true });
+        window.addEventListener('resize', scheduleIndRender, { passive: true });
+        renderIndustriesStack();
+      }
+
       initLiquidGlassSection({
         sectionId: 'about',
         gridId: 'whyGlassGrid',
@@ -11222,13 +11213,133 @@ Could you please share pricing and project details? Thank you!`;
         subId: 'whySubText',
         cardSelector: '.why-card'
       });
-      initLiquidGlassSection({
-        sectionId: 'reviews',
-        gridId: 'reviewsMasonryGrid',
-        wordSelector: '#reviewsHeadingTitle .reviews-word',
-        subId: 'reviewsSubWrap',
-        cardSelector: '.review-glass-card'
-      });
+
+      // 3D Perspective Infinite Reviews Marquee (using White Ink's own client reviews)
+      const reviewsStage = document.getElementById('reviewsCarouselStage');
+      const reviewsTrack = document.getElementById('reviewsMarqueeTrack');
+      if (reviewsStage && reviewsTrack) {
+        const CLIENT_REVIEWS = [
+          {
+            initials: 'HM',
+            dark: false,
+            name: 'Hiral Master',
+            role: 'Dishant Ayurvedic',
+            quote: 'Working with White Ink was transformative for Dishant Ayurvedic. They evolved our brand from a B2B manufacturer into a vibrant B2C e-commerce store with seamless checkout. Their dedication is exceptional!'
+          },
+          {
+            initials: 'DK',
+            dark: true,
+            name: 'Devikrupa Kidswear',
+            role: 'Kidswear Brand',
+            quote: 'Delivered a vibrant, super-fast e-commerce store with zero hassle and great mobile UX.'
+          },
+          {
+            initials: 'KG',
+            dark: false,
+            name: 'Karan Goswami',
+            role: 'Web Developer',
+            quote: 'Creative strategy, clean frontend aesthetics, and sharp attention to detail. Consistently produces fast-loading websites.'
+          },
+          {
+            initials: 'HS',
+            dark: true,
+            name: 'Dr. Harshil Shah',
+            role: 'Orthopaedic Surgeon',
+            quote: 'Clean, patient-friendly interface and flawless appointment booking integration. Delivered on schedule with great care.'
+          },
+          {
+            initials: 'HP',
+            dark: false,
+            name: 'House of Pushpam',
+            role: 'Luxury Jewellery Store',
+            quote: 'Built our luxury e-commerce website with sheer elegance, fast load times, and custom collection filtering.'
+          },
+          {
+            initials: 'VQ',
+            dark: true,
+            name: 'Vioniq Skincare',
+            role: 'D2C Beauty Brand',
+            quote: 'From mobile design to a frictionless cart and checkout flow, our conversion rate jumped right after launch. Top-tier work!'
+          }
+        ];
+
+        const googleIconSvg = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>';
+        const checkSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>';
+
+        const tripled = [...CLIENT_REVIEWS, ...CLIENT_REVIEWS, ...CLIENT_REVIEWS];
+        reviewsTrack.innerHTML = tripled.map((rev) => `
+          <article class="review-3d-card">
+            <div>
+              <div class="review-card-top">
+                <div class="review-card-user">
+                  <div class="review-card-avatar${rev.dark ? ' dark' : ''}">${rev.initials}</div>
+                  <div>
+                    <div class="review-card-name">${rev.name}</div>
+                    <div class="review-card-role">${rev.role}</div>
+                  </div>
+                </div>
+                <div class="review-card-source">${googleIconSvg}</div>
+              </div>
+              <div class="review-card-rating-row">
+                <span class="review-card-stars">★★★★★</span>
+                <span class="review-card-score">5.0</span>
+              </div>
+              <p class="review-card-quote">&ldquo;${rev.quote}&rdquo;</p>
+            </div>
+            <div class="review-card-footer">
+              <span class="review-verified-badge">${checkSvg}<span>Verified Client</span></span>
+              <span class="review-source-label">Google Review</span>
+            </div>
+          </article>
+        `).join('');
+
+        let isHovered = false;
+        let currentOffset = 0;
+        const speed = 0.75;
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        reviewsStage.addEventListener('mouseenter', () => { isHovered = true; });
+        reviewsStage.addEventListener('mouseleave', () => { isHovered = false; });
+
+        const cardNodes = Array.from(reviewsTrack.children);
+        const updateReviewsCarousel = () => {
+          const stageRect = reviewsStage.getBoundingClientRect();
+          const centerX = stageRect.left + stageRect.width / 2;
+          const halfTrackW = reviewsTrack.scrollWidth / 3;
+
+          if (!prefersReducedMotion && !isHovered && halfTrackW > 0) {
+            currentOffset += speed;
+            if (currentOffset >= halfTrackW) {
+              currentOffset = currentOffset % halfTrackW;
+            }
+          }
+
+          reviewsTrack.style.transform = `translate3d(-${currentOffset.toFixed(2)}px, 0, 0)`;
+
+          const halfStage = Math.max(1, stageRect.width / 2);
+          cardNodes.forEach((card) => {
+            const cardRect = card.getBoundingClientRect();
+            const cardCenterX = cardRect.left + cardRect.width / 2;
+            const dist = (cardCenterX - centerX) / halfStage;
+            const clampedDist = Math.max(-1.4, Math.min(1.4, dist));
+
+            const rotateY = -clampedDist * 20;
+            const translateZ = -Math.abs(clampedDist) * 45;
+            const scale = Math.max(0.9, 1 - Math.abs(clampedDist) * 0.07);
+            const edgeFade = 1 - Math.max(0, (Math.abs(clampedDist) - 0.85) * 2);
+            const opacity = Math.max(0.22, Math.min(1, edgeFade));
+
+            card.style.transform = `perspective(1100px) rotateY(${rotateY.toFixed(2)}deg) translateZ(${translateZ.toFixed(1)}px) scale(${scale.toFixed(4)})`;
+            card.style.opacity = opacity.toFixed(3);
+          });
+
+          if (!prefersReducedMotion) {
+            requestAnimationFrame(updateReviewsCarousel);
+          }
+        };
+
+        requestAnimationFrame(updateReviewsCarousel);
+      }
     };
 
     // -------------------------------------------
@@ -11277,23 +11388,23 @@ Could you please share pricing and project details? Thank you!`;
           fl.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
         });
 
-        // Part 1 (0.00 -> 0.26): Split Editorial Intro fades in, then exits upward with same 3D tilt as reel
-        const introIn = clamp01(clampedP / 0.10);
+        // Part 1 (0.00 -> 0.17): Only Heading + Subheading first, then fade out fast on scroll
+        const introIn = clamp01(clampedP / 0.05);
         const introInEase = 1 - Math.pow(1 - introIn, 3);
-        const introOut = clamp01((clampedP - 0.16) / 0.10);
+        const introOut = clamp01((clampedP - 0.08) / 0.09);
         const introOutEase = introOut * introOut;
 
         const introOpacity = introInEase * (1 - introOutEase);
-        const introYVh = -introOutEase * 46;
-        const introRotX = introOutEase * 16;
-        const introRotZ = -introOutEase * 2.4;
-        const introScale = 1 - introOutEase * 0.14;
+        const introYVh = -introOutEase * 42;
+        const introRotX = introOutEase * 14;
+        const introRotZ = -introOutEase * 2.0;
+        const introScale = 1 - introOutEase * 0.12;
 
         introPanel.style.opacity = introOpacity.toFixed(3);
         introPanel.style.filter = 'none';
         introPanel.style.transform = `perspective(1100px) translate3d(0, ${introYVh.toFixed(2)}vh, 0) rotateX(${introRotX.toFixed(1)}deg) rotateZ(${introRotZ.toFixed(2)}deg) scale(${introScale.toFixed(4)})`;
 
-        // Part 2 (0.22 -> 0.96): Vertical 3D-tilted step reel (bottom -> center -> top)
+        // Part 2 (0.18 -> 0.96): Discovery & Strategy starts cleanly right after intro fades out
         const count = items.length || 6;
         const reelTrack = clamp01((clampedP - 0.20) / 0.74) * (count - 1);
         const enterLead = clamp01((clampedP - 0.18) / 0.08);

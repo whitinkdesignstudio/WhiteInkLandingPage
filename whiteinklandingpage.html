@@ -1927,6 +1927,21 @@
       z-index: 2;
     }
 
+    .services-3d-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+
+    .services-3d-canvas.is-ready {
+      opacity: 1;
+    }
+
     .services-smoke-bg {
       position: absolute;
       inset: 0;
@@ -2141,6 +2156,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      perspective: 1200px;
+      transform-style: preserve-3d;
     }
 
     .services-orbit-center {
@@ -2172,6 +2189,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 4;
+      transform-style: preserve-3d;
     }
 
     .service-orbit-slot {
@@ -2184,6 +2202,7 @@
       align-items: center;
       justify-content: center;
       will-change: transform, opacity;
+      transform-style: preserve-3d;
       z-index: 4;
     }
 
@@ -2191,6 +2210,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      transform-style: preserve-3d;
     }
 
     .service-card {
@@ -2222,21 +2242,21 @@
     }
 
     .service-icon-box {
-      width: 50px;
-      height: 46px;
+      width: 56px;
+      height: 56px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 10px;
-      color: #c29438;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(36, 24, 15, 0.08), inset 0 0 0 1px rgba(36, 24, 15, 0.06);
     }
 
     .service-icon-box img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
 
@@ -2267,9 +2287,10 @@
         padding: 13px 10px 11px;
       }
       .service-icon-box {
-        width: 42px;
-        height: 38px;
+        width: 46px;
+        height: 46px;
         margin-bottom: 8px;
+        border-radius: 10px;
       }
       .service-title {
         font-size: 11.5px;
@@ -2309,9 +2330,10 @@
         border-radius: 11px;
       }
       .service-icon-box {
-        width: 32px;
-        height: 30px;
+        width: 36px;
+        height: 36px;
         margin-bottom: 6px;
+        border-radius: 8px;
       }
       .service-title {
         font-size: 10px;
@@ -7721,6 +7743,9 @@
         </div>
       </div>
 
+      <!-- Three.js 3D WebGL Stage -->
+      <canvas class="services-3d-canvas" id="services3dCanvas" aria-hidden="true"></canvas>
+
       <div class="container">
 
         <!-- Orbital Showcase Stage -->
@@ -9607,6 +9632,9 @@
 
   </div>
 
+  <!-- Three.js for Section 4 3D WebGL Experience -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+
   <!-- Interactive Scripts: FAQ Toggle, Floating Quote Box, Number Counter & Full-Page Animations -->
   <script>
     // -------------------------------------------
@@ -10152,13 +10180,26 @@ Could you please share pricing and project details? Thank you!`;
 
           const rad = (angleDeg * Math.PI) / 180;
           const x = Math.cos(rad) * r;
-          const y = Math.sin(rad) * r;
+          const y = Math.sin(rad) * r * 0.86;
+          const depthNorm = Math.sin(rad); // -1 (back/top) to +1 (front/bottom)
+          const z = depthNorm * 95;
+          const depthScale = 0.88 + (depthNorm + 1) * 0.08;
+          const tiltY = Math.cos(rad) * -12;
+          const tiltX = depthNorm * 7;
 
-          slot.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) scale(${scale.toFixed(3)})`;
-          slot.style.opacity = opacity.toFixed(3);
-          slot.style.zIndex = String(zIdx);
+          slot.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) scale(${(scale * depthScale).toFixed(3)})`;
+          const upright = slot.querySelector('.service-card-upright');
+          if (upright) {
+            upright.style.transform = `rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg)`;
+          }
+          const depthOpacity = opacity * (0.78 + (depthNorm + 1) * 0.11);
+          slot.style.opacity = Math.min(1, depthOpacity).toFixed(3);
+          slot.style.zIndex = String(depthNorm > 0 ? Math.max(zIdx, 12) : Math.min(zIdx, 6));
           slot.style.pointerEvents = opacity < 0.08 ? 'none' : '';
         });
+
+        latestScrollProgress = p;
+        latestEnterEase = enterEase;
 
         // Slow blur-out of Services headline at end (0.76 -> 0.94), then seamless cross-fade to Section 3
         if (servicesHeadlineEl) {
@@ -10182,6 +10223,8 @@ Could you please share pricing and project details? Thank you!`;
         }
       };
 
+      let latestScrollProgress = 0;
+      let latestEnterEase = 0;
       let orbitRafPending = false;
       const scheduleOrbitRender = () => {
         if (orbitRafPending) return;
@@ -10197,6 +10240,7 @@ Could you please share pricing and project details? Thank you!`;
       renderOrbit();
 
       const orbitCards = servicesOrbitStage.querySelectorAll('.service-card');
+      let pulseBoost = 0;
       const selectService = (key) => {
         const isAll = !key || key === 'all';
         servicesOrbitStage.classList.toggle('has-selection', !isAll);
@@ -10204,6 +10248,9 @@ Could you please share pricing and project details? Thank you!`;
         orbitCards.forEach((card) => {
           card.classList.toggle('is-highlighted', !isAll && card.getAttribute('data-service') === key);
         });
+        if (!isAll) {
+          pulseBoost = 1;
+        }
       };
 
       orbitCards.forEach((card) => {
@@ -10212,7 +10259,331 @@ Could you please share pricing and project details? Thank you!`;
           const alreadyActive = card.classList.contains('is-highlighted');
           selectService(alreadyActive ? 'all' : key);
         });
+
+        if (!prefersReducedMotion) {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+            card.style.transform = `translateY(-4px) scale(1.06) rotateX(${(-ny * 10).toFixed(1)}deg) rotateY(${(nx * 10).toFixed(1)}deg)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        }
       });
+
+      // -------------------------------------------
+      // 2B-3D. THREE.JS 3D WEBGL GYROSCOPE & PARTICLES
+      // -------------------------------------------
+      const canvas3d = document.getElementById('services3dCanvas');
+      if (canvas3d && typeof THREE !== 'undefined' && !prefersReducedMotion) {
+        let renderer = null;
+        let scene = null;
+        let camera = null;
+        let animFrameId = null;
+        let isSectionVisible = false;
+        let isContextLost = false;
+        const disposables = [];
+
+        const trackDisposable = (obj) => {
+          disposables.push(obj);
+          return obj;
+        };
+
+        const createGlowSpriteTexture = () => {
+          const texCanvas = document.createElement('canvas');
+          texCanvas.width = 64;
+          texCanvas.height = 64;
+          const ctx = texCanvas.getContext('2d');
+          const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+          grad.addColorStop(0, 'rgba(255, 240, 195, 1)');
+          grad.addColorStop(0.35, 'rgba(212, 168, 72, 0.75)');
+          grad.addColorStop(1, 'rgba(194, 148, 56, 0)');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 64, 64);
+          const texture = new THREE.CanvasTexture(texCanvas);
+          return trackDisposable(texture);
+        };
+
+        const init3DScene = () => {
+          try {
+            const isMobile = /iPhone|iPad|Android/i.test(navigator.userAgent) || window.innerWidth <= 768;
+            renderer = new THREE.WebGLRenderer({
+              canvas: canvas3d,
+              alpha: true,
+              antialias: !isMobile,
+              powerPreference: 'high-performance'
+            });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 2));
+            renderer.setSize(canvas3d.clientWidth || window.innerWidth, canvas3d.clientHeight || window.innerHeight, false);
+
+            scene = new THREE.Scene();
+            const aspect = (canvas3d.clientWidth || window.innerWidth) / (canvas3d.clientHeight || window.innerHeight);
+            camera = new THREE.PerspectiveCamera(42, aspect, 0.1, 100);
+            camera.position.set(0, 0.25, 7.2);
+
+            // Lighting
+            const ambient = new THREE.AmbientLight(0xfff6e5, 0.75);
+            scene.add(ambient);
+
+            const keyLight = new THREE.DirectionalLight(0xfff2d6, 1.35);
+            keyLight.position.set(5, 6, 6);
+            scene.add(keyLight);
+
+            const rimLight = new THREE.DirectionalLight(0xd9a84e, 0.95);
+            rimLight.position.set(-5, -4, 4);
+            scene.add(rimLight);
+
+            const coreLight = new THREE.PointLight(0xe6be68, 1.4, 8);
+            coreLight.position.set(0, 0, 0.6);
+            scene.add(coreLight);
+
+            // Gyroscope Rig
+            const rig = new THREE.Group();
+            scene.add(rig);
+
+            const goldMat1 = trackDisposable(new THREE.MeshStandardMaterial({
+              color: 0xc99a3e,
+              metalness: 0.85,
+              roughness: 0.24
+            }));
+            const goldMat2 = trackDisposable(new THREE.MeshStandardMaterial({
+              color: 0xe2c170,
+              metalness: 0.88,
+              roughness: 0.2
+            }));
+            const goldMat3 = trackDisposable(new THREE.MeshStandardMaterial({
+              color: 0xa87a24,
+              metalness: 0.82,
+              roughness: 0.28
+            }));
+
+            const ring1 = new THREE.Mesh(
+              trackDisposable(new THREE.TorusGeometry(2.45, 0.024, 16, 110)),
+              goldMat1
+            );
+            ring1.rotation.x = 0.42;
+            ring1.rotation.y = 0.25;
+            rig.add(ring1);
+
+            const ring2 = new THREE.Mesh(
+              trackDisposable(new THREE.TorusGeometry(1.98, 0.018, 16, 96)),
+              goldMat2
+            );
+            ring2.rotation.x = -0.65;
+            ring2.rotation.y = 0.55;
+            rig.add(ring2);
+
+            const ring3 = new THREE.Mesh(
+              trackDisposable(new THREE.TorusGeometry(1.52, 0.014, 14, 84)),
+              goldMat3
+            );
+            ring3.rotation.x = 0.85;
+            ring3.rotation.z = 0.4;
+            rig.add(ring3);
+
+            // Central 3D Wireframe + Core Crystal
+            const wireMat = trackDisposable(new THREE.MeshBasicMaterial({
+              color: 0xc29438,
+              wireframe: true,
+              transparent: true,
+              opacity: 0.24
+            }));
+            const outerCrystal = new THREE.Mesh(
+              trackDisposable(new THREE.IcosahedronGeometry(0.76, 1)),
+              wireMat
+            );
+            rig.add(outerCrystal);
+
+            const coreMat = trackDisposable(new THREE.MeshStandardMaterial({
+              color: 0xf7e3ad,
+              emissive: 0xc29438,
+              emissiveIntensity: 0.32,
+              metalness: 0.65,
+              roughness: 0.18,
+              flatShading: true
+            }));
+            const innerCrystal = new THREE.Mesh(
+              trackDisposable(new THREE.IcosahedronGeometry(0.42, 0)),
+              coreMat
+            );
+            rig.add(innerCrystal);
+
+            // 6 Orbiting 3D Nodes
+            const nodeGeo = trackDisposable(new THREE.SphereGeometry(0.068, 16, 16));
+            const nodesGroup = new THREE.Group();
+            const nodes = [];
+            for (let i = 0; i < 6; i++) {
+              const angle = (i * Math.PI * 2) / 6;
+              const node = new THREE.Mesh(nodeGeo, i % 2 === 0 ? goldMat2 : goldMat1);
+              node.position.set(Math.cos(angle) * 2.45, Math.sin(angle) * 2.45, 0);
+              nodesGroup.add(node);
+              nodes.push(node);
+            }
+            ring1.add(nodesGroup);
+
+            // Volumetric Golden Dust Particles
+            const particleCount = isMobile ? 65 : 130;
+            const particlePositions = new Float32Array(particleCount * 3);
+            for (let i = 0; i < particleCount; i++) {
+              const r = 1.6 + Math.random() * 3.6;
+              const theta = Math.random() * Math.PI * 2;
+              const phi = (Math.random() - 0.5) * Math.PI;
+              particlePositions[i * 3] = Math.cos(theta) * Math.cos(phi) * r;
+              particlePositions[i * 3 + 1] = Math.sin(phi) * r * 0.75;
+              particlePositions[i * 3 + 2] = Math.sin(theta) * Math.cos(phi) * r * 0.65;
+            }
+            const particleGeo = trackDisposable(new THREE.BufferGeometry());
+            particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+            const particleMat = trackDisposable(new THREE.PointsMaterial({
+              size: isMobile ? 0.12 : 0.1,
+              map: createGlowSpriteTexture(),
+              transparent: true,
+              opacity: 0.65,
+              depthWrite: false,
+              blending: THREE.AdditiveBlending
+            }));
+            const particles = new THREE.Points(particleGeo, particleMat);
+            scene.add(particles);
+
+            // Pointer Parallax
+            let targetMouseX = 0;
+            let targetMouseY = 0;
+            let currentMouseX = 0;
+            let currentMouseY = 0;
+
+            const onPointerMove = (e) => {
+              targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+              targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+            };
+            window.addEventListener('pointermove', onPointerMove, { passive: true });
+
+            const onResize = () => {
+              if (!renderer || !camera || isContextLost) return;
+              const w = canvas3d.clientWidth || window.innerWidth;
+              const h = canvas3d.clientHeight || window.innerHeight;
+              camera.aspect = w / Math.max(1, h);
+              camera.updateProjectionMatrix();
+              renderer.setSize(w, h, false);
+            };
+            window.addEventListener('resize', onResize, { passive: true });
+
+            canvas3d.classList.add('is-ready');
+
+            const clock = new THREE.Clock();
+            const animate3D = () => {
+              if (!isSectionVisible || isContextLost) {
+                animFrameId = null;
+                return;
+              }
+              animFrameId = requestAnimationFrame(animate3D);
+
+              const t = clock.getElapsedTime();
+              const p = latestScrollProgress;
+
+              // Smooth mouse parallax
+              currentMouseX += (targetMouseX - currentMouseX) * 0.05;
+              currentMouseY += (targetMouseY - currentMouseY) * 0.05;
+
+              // Scroll-driven scale & fade
+              const emergeScale = p < EMERGE_END
+                ? 0.42 + 0.58 * (p / EMERGE_END)
+                : (p > ORBIT_END ? Math.max(0.28, 1 - (p - ORBIT_END) / (COLLECT_END - ORBIT_END) * 0.72) : 1);
+              const finalScale = emergeScale * (isMobile ? 0.72 : 1);
+              rig.scale.setScalar(finalScale);
+
+              // Scroll-driven + continuous 3D rotation
+              const scrollSpin = p * Math.PI * 3.2;
+              rig.rotation.y = scrollSpin * 0.45 + currentMouseX * 0.32 + t * 0.08;
+              rig.rotation.x = Math.sin(p * Math.PI) * 0.28 - currentMouseY * 0.24;
+
+              ring1.rotation.z = t * 0.16 + scrollSpin * 0.3;
+              ring2.rotation.y = -t * 0.22 - scrollSpin * 0.4;
+              ring3.rotation.x = t * 0.26 + scrollSpin * 0.5;
+
+              outerCrystal.rotation.y = -t * 0.25 - scrollSpin * 0.2;
+              outerCrystal.rotation.x = t * 0.15;
+              innerCrystal.rotation.y = t * 0.45 + scrollSpin * 0.4;
+              innerCrystal.rotation.z = t * 0.3;
+
+              // Pulse boost on service card click
+              if (pulseBoost > 0.005) {
+                pulseBoost *= 0.92;
+                coreMat.emissiveIntensity = 0.32 + pulseBoost * 0.85;
+                innerCrystal.scale.setScalar(1 + pulseBoost * 0.28);
+              } else {
+                coreMat.emissiveIntensity = 0.32 + Math.sin(t * 2) * 0.06;
+                innerCrystal.scale.setScalar(1);
+              }
+
+              // Camera dolly with scroll
+              const camZ = 7.5 - Math.sin(Math.min(1, p / 0.88) * Math.PI) * 1.15;
+              camera.position.z = camZ;
+              camera.position.x = currentMouseX * 0.35;
+              camera.position.y = 0.2 - currentMouseY * 0.25;
+              camera.lookAt(0, 0, 0);
+
+              particles.rotation.y = t * 0.04 + scrollSpin * 0.12;
+              particles.rotation.x = Math.sin(t * 0.2) * 0.06;
+
+              renderer.render(scene, camera);
+            };
+
+            const startLoop = () => {
+              if (!animFrameId && isSectionVisible && !isContextLost) {
+                clock.start();
+                animate3D();
+              }
+            };
+
+            // Pause WebGL loop when section is off-screen
+            if ('IntersectionObserver' in window) {
+              const observer = new IntersectionObserver((entries) => {
+                isSectionVisible = entries.some((entry) => entry.isIntersecting);
+                if (isSectionVisible) {
+                  startLoop();
+                }
+              }, { threshold: 0.02 });
+              observer.observe(servicesSection);
+            } else {
+              isSectionVisible = true;
+              startLoop();
+            }
+
+            // WebGL context loss & restore handling
+            canvas3d.addEventListener('webglcontextlost', (e) => {
+              e.preventDefault();
+              isContextLost = true;
+              canvas3d.classList.remove('is-ready');
+              if (animFrameId) {
+                cancelAnimationFrame(animFrameId);
+                animFrameId = null;
+              }
+            });
+
+            canvas3d.addEventListener('webglcontextrestored', () => {
+              isContextLost = false;
+              canvas3d.classList.add('is-ready');
+              startLoop();
+            });
+
+            // Cleanup on unload
+            window.addEventListener('beforeunload', () => {
+              if (animFrameId) cancelAnimationFrame(animFrameId);
+              disposables.forEach((d) => {
+                if (d && typeof d.dispose === 'function') d.dispose();
+              });
+              if (renderer) renderer.dispose();
+            });
+          } catch (err) {
+            // Graceful fallback to CSS/DOM if WebGL initialization fails
+            canvas3d.style.display = 'none';
+          }
+        };
+
+        init3DScene();
+      }
     }
 
     // -------------------------------------------
