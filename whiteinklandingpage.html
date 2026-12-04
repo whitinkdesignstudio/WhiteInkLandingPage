@@ -1878,6 +1878,17 @@
         filter: none;
         transform: none;
       }
+      .impact-header-wrap {
+        align-items: center;
+        text-align: center;
+      }
+      .impact-title {
+        text-align: center;
+      }
+      .impact-sub {
+        text-align: center;
+        margin: 6px auto 0;
+      }
     }
 
     @media (max-width: 540px) {
@@ -2360,9 +2371,9 @@
         margin-bottom: 0;
       }
       .services-astronaut-wrap {
-        width: 145px;
-        left: -55px;
-        bottom: 62%;
+        width: 184px;
+        left: -66px;
+        bottom: 58%;
       }
       .services-smoke-side {
         width: 240px;
@@ -2375,7 +2386,7 @@
         padding: 0;
       }
       .services-orbit-headline {
-        font-size: 15px;
+        font-size: 18.5px;
         line-height: 1.2;
         margin: 0;
       }
@@ -3815,33 +3826,30 @@
 
     @media (max-width: 820px) {
       .industries-section {
-        height: auto;
-        overflow: visible;
+        height: 420vh;
+        overflow: clip;
+        padding: 0;
       }
       .industries-sticky-viewport {
-        position: relative;
-        height: auto;
-        min-height: 0;
-        padding: 56px 0;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        min-height: 560px;
+        padding: 24px 0;
+        justify-content: center;
       }
       .industries-stack-stage {
-        height: auto;
-        border-radius: 0;
-        border: none;
-        box-shadow: none;
-        background: transparent;
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-        overflow: visible;
+        height: clamp(380px, 58vh, 480px);
+        border-radius: 22px;
+        border: 1px solid #e6dfd3;
+        box-shadow: 0 18px 48px rgba(194, 148, 56, 0.09), 0 4px 14px rgba(36, 24, 15, 0.04);
+        background: #fbfaf6;
+        overflow: hidden;
       }
       .industry-stack-card {
-        position: relative;
-        inset: auto;
-        height: auto;
-        min-height: 290px;
-        transform: none !important;
-        opacity: 1 !important;
+        position: absolute;
+        inset: 0;
+        height: 100%;
         border-radius: 22px;
       }
       .industry-explore-btn span.explore-text {
@@ -3887,9 +3895,11 @@
       }
       .why-choose-section,
       .process-section,
-      .tech-section,
-      .industries-section {
+      .tech-section {
         padding: 40px 0;
+      }
+      .industries-section {
+        padding: 0;
       }
     }
 
@@ -5449,6 +5459,35 @@
         height: auto;
         min-height: 0;
         padding: 0;
+      }
+      .reviews-top-container {
+        margin-bottom: 28px;
+        text-align: center;
+      }
+      .reviews-split-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 12px;
+        padding-bottom: 24px;
+      }
+      .reviews-main-heading {
+        font-size: 24px;
+        white-space: nowrap;
+        text-align: center;
+        line-height: 1.2;
+      }
+      #reviewsHeadingTitle br {
+        display: none;
+      }
+      .reviews-header-right {
+        justify-content: center;
+        width: 100%;
+      }
+      .reviews-header-copy {
+        text-align: center;
+        margin: 0 auto;
+        font-size: 13px;
       }
       .reviews-marquee-track {
         gap: 18px;
@@ -7265,65 +7304,76 @@
         line-height: 1.28 !important;
       }
 
-      /* Built On The Right Technology - Phone Grid & Logos Fully Visible */
+      /* Built On The Right Technology - Clean Cardless 3x3 Mobile Layout */
       .tech-card-wrapper {
-        padding: 14px 10px !important;
-        margin: 20px auto 0 !important;
+        padding: 12px 0 !important;
+        margin: 22px auto 0 !important;
         width: 100% !important;
         box-sizing: border-box !important;
-        overflow: hidden !important;
+        overflow: visible !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
       }
       .tech-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 8px 6px !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 22px 10px !important;
         width: 100% !important;
       }
       .tech-item {
         display: flex !important;
+        flex-direction: column !important;
         align-items: center !important;
-        justify-content: flex-start !important;
-        padding: 7px 7px !important;
-        gap: 6px !important;
+        justify-content: center !important;
+        text-align: center !important;
+        padding: 6px 4px !important;
+        gap: 8px !important;
         min-width: 0 !important;
         width: 100% !important;
         box-sizing: border-box !important;
-        background: #fbfaf6 !important;
-        border-radius: 8px !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
       }
       .tech-item:last-child {
-        grid-column: span 2;
-        max-width: 200px;
-        margin: 0 auto;
-        width: 100%;
+        grid-column: auto !important;
+        max-width: none !important;
+        margin: 0 !important;
+        width: 100% !important;
         justify-content: center !important;
       }
       .tech-name {
-        font-size: 15.5px !important;
-        font-weight: 700 !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
         white-space: nowrap !important;
-        line-height: 1 !important;
+        line-height: 1.2 !important;
+        text-align: center !important;
+        max-width: 100% !important;
       }
       .tech-item svg {
         flex-shrink: 0 !important;
-        width: 19px !important;
-        height: 19px !important;
-        max-width: 22px !important;
-        max-height: 22px !important;
+        width: 28px !important;
+        height: 28px !important;
+        max-width: 34px !important;
+        max-height: 30px !important;
       }
       .tech-item svg.tech-react-logo {
-        width: 26px !important;
-        height: 24px !important;
-        max-width: 28px !important;
-        max-height: 28px !important;
+        width: 34px !important;
+        height: 30px !important;
+        max-width: 36px !important;
+        max-height: 32px !important;
       }
       .tech-item:nth-child(3) svg {
-        width: 42px !important;
-        max-width: 44px !important;
-        height: 15px !important;
+        width: 36px !important;
+        max-width: 38px !important;
+        height: 20px !important;
       }
       .tech-item:nth-child(4) svg {
-        width: 22px !important;
-        height: 14px !important;
+        width: 30px !important;
+        height: 19px !important;
       }
 
       .hero-heading {
@@ -7507,7 +7557,6 @@
        ========================================================================== */
     @media (max-width: 768px) {
       /* TIER 1: ALL CARD TITLES (15.5px) */
-      .tech-name,
       .process-name,
       .process-step-title,
       .achievement-stat-title,
@@ -7674,17 +7723,25 @@
       }
 
       /* 3. Official Partners Alignment on Phone */
+      .partners-header-wrap {
+        text-align: center !important;
+      }
+      .partners-sub {
+        text-align: center !important;
+        margin: 0 auto !important;
+      }
       .partners-grid {
         grid-template-columns: 1fr !important;
         gap: 12px !important;
       }
       .partner-card {
         display: flex !important;
+        flex-direction: column !important;
         align-items: center !important;
-        justify-content: flex-start !important;
-        padding: 16px 22px !important;
-        gap: 18px !important;
-        text-align: left !important;
+        justify-content: center !important;
+        padding: 18px 16px !important;
+        gap: 10px !important;
+        text-align: center !important;
       }
       .section-lined-header {
       display: flex;
@@ -7735,9 +7792,9 @@
       .partner-info {
         display: flex !important;
         flex-direction: column !important;
-        align-items: flex-start !important;
-        text-align: left !important;
-        flex: 1 !important;
+        align-items: center !important;
+        text-align: center !important;
+        flex: none !important;
       }
       .partner-name {
         font-size: 15.5px !important;
@@ -10789,8 +10846,7 @@ Could you please share pricing and project details? Thank you!`;
       };
 
       const computeTargetProgress = () => {
-        const isMobile = (window.innerWidth || 1200) <= 820;
-        if (prefersReducedMotion || isMobile) {
+        if (prefersReducedMotion) {
           targetP = 1;
           currentP = 1;
           renderAtProgress(1);
@@ -10798,6 +10854,11 @@ Could you please share pricing and project details? Thank you!`;
         }
         const rect = section.getBoundingClientRect();
         const vh = window.innerHeight || 800;
+        const isMobile = (window.innerWidth || 1200) <= 820;
+        if (isMobile) {
+          targetP = clamp01((vh * 0.88 - rect.top) / Math.max(260, rect.height * 0.72));
+          return;
+        }
         const maxScroll = Math.max(1, section.offsetHeight - vh);
         // Start progressing smoothly as section approaches & pins at top
         const enterAssist = clamp01((vh * 0.35 - rect.top) / (vh * 0.35)) * 0.08;
@@ -11509,8 +11570,7 @@ Could you please share pricing and project details? Thank you!`;
         const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
         const renderIndustriesStack = () => {
-          const isMobile = (window.innerWidth || 1200) <= 820;
-          if (prefersReducedMotion || isMobile) {
+          if (prefersReducedMotion) {
             cards.forEach((card) => {
               card.style.transform = '';
               card.style.opacity = '1';
