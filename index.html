@@ -310,10 +310,10 @@
       position: absolute;
       left: 50%;
       top: 60%;
-      width: clamp(124px, 12.2vw, 172px);
-      aspect-ratio: 16 / 10;
-      margin-left: calc(clamp(124px, 12.2vw, 172px) / -2);
-      margin-top: calc(clamp(124px, 12.2vw, 172px) * 10 / 16 / -2);
+      width: clamp(156px, 15.5vw, 224px);
+      aspect-ratio: 2.09 / 1;
+      margin-left: calc(clamp(156px, 15.5vw, 224px) / -2);
+      margin-top: calc(clamp(156px, 15.5vw, 224px) / 2.09 / -2);
       border-radius: 11px;
       overflow: hidden;
       background: #ffffff;
@@ -1716,9 +1716,9 @@
     }
 
     .impact-header-wrap {
-      display: grid;
-      grid-template-columns: minmax(220px, 1.1fr) minmax(240px, 1.2fr) auto;
-      align-items: start;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
       gap: 24px;
       margin-bottom: clamp(26px, 3.6vh, 42px);
       opacity: 0;
@@ -1745,23 +1745,9 @@
       font-weight: 500;
       color: #5e5245;
       margin: 4px 0 0;
-      max-width: 360px;
+      max-width: 380px;
       line-height: 1.5;
-    }
-
-    .impact-header-dots {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding-top: 8px;
-    }
-
-    .impact-header-dots span {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #11141a;
-      opacity: 0.75;
+      text-align: right;
     }
 
     .impact-cards-grid {
@@ -1776,7 +1762,7 @@
       background: #f7f4ec;
       border-radius: 20px;
       padding: clamp(22px, 2.6vh, 30px) clamp(20px, 2vw, 28px) clamp(26px, 3vh, 34px);
-      min-height: clamp(380px, 52vh, 480px);
+      min-height: clamp(340px, 46vh, 430px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1797,9 +1783,10 @@
 
     .impact-card-logo {
       width: 100%;
-      height: clamp(170px, 24vh, 230px);
+      aspect-ratio: 16 / 9;
+      height: auto;
       margin-bottom: 18px;
-      padding: 10px;
+      padding: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1811,7 +1798,8 @@
     .impact-card-logo img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
+      object-position: center;
       display: block;
       mix-blend-mode: multiply;
     }
@@ -1855,11 +1843,12 @@
 
     @media (max-width: 960px) {
       .impact-header-wrap {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: flex-start;
         gap: 10px;
       }
-      .impact-header-dots {
-        display: none;
+      .impact-sub {
+        text-align: left;
       }
       .impact-cards-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1905,282 +1894,512 @@
        ------------------------------------------- */
     .services-section {
       position: relative;
-      margin-top: -210vh;
+      height: 280vh;
+      margin-top: -100vh;
       padding: 0;
       background: #fbfaf6;
       overflow: clip;
       z-index: 2;
     }
 
-    /* Stage 1: Sticky Zoom-Through Intro (Video-inspired, White Ink Theme) */
-    .services-intro-track {
-      position: relative;
-      height: 315vh;
-      background: #fbfaf6;
-    }
-
-    .services-intro-sticky {
+    .services-sticky-viewport {
       position: sticky;
       top: 0;
       height: 100vh;
-      min-height: 580px;
+      min-height: 620px;
       width: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 0 24px;
+      padding: 24px 0;
       overflow: hidden;
       background-color: #fbfaf6;
       will-change: background-color;
     }
 
-    .services-bg-blur-layer {
-      position: absolute;
-      inset: -15%;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
+    .services-sticky-viewport > .container {
+      position: relative;
+      z-index: 2;
     }
 
-    .services-bg-orb {
-      position: absolute;
-      border-radius: 50%;
-      opacity: 0;
-      will-change: transform, opacity, filter;
-    }
-
-    .services-bg-orb.orb-gold {
-      width: 62vw;
-      height: 62vw;
-      max-width: 780px;
-      max-height: 780px;
-      top: -10%;
-      left: -8%;
-      background: radial-gradient(circle, rgba(218, 175, 92, 0.58) 0%, rgba(194, 148, 56, 0.22) 48%, transparent 74%);
-      filter: blur(85px);
-    }
-
-    .services-bg-orb.orb-bronze {
-      width: 68vw;
-      height: 68vw;
-      max-width: 840px;
-      max-height: 840px;
-      bottom: -14%;
-      right: -10%;
-      background: radial-gradient(circle, rgba(145, 92, 38, 0.56) 0%, rgba(88, 52, 22, 0.28) 50%, transparent 75%);
-      filter: blur(95px);
-    }
-
-    .services-bg-orb.orb-espresso {
-      width: 78vw;
-      height: 78vw;
-      max-width: 960px;
-      max-height: 960px;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.75);
-      background: radial-gradient(circle, rgba(38, 24, 15, 0.92) 0%, rgba(26, 18, 12, 0.65) 52%, transparent 76%);
-      filter: blur(90px);
-    }
-
-    .services-intro-curtain {
+    .services-smoke-bg {
       position: absolute;
       inset: 0;
-      background: #fbfaf6;
-      opacity: 0;
       pointer-events: none;
-      z-index: 3;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .services-ambient-wash {
+      position: absolute;
+      inset: -12%;
+      pointer-events: none;
+      opacity: 0;
+      filter: blur(85px);
       will-change: opacity;
     }
 
-    .services-zoom-headline {
-      position: relative;
-      z-index: 2;
-      margin: 0;
-      text-align: center;
-      font-size: clamp(42px, 7vw, 104px);
-      font-weight: 700;
-      line-height: 1.04;
-      letter-spacing: -0.03em;
-      color: #f4eee2;
-      will-change: transform, opacity;
-      transform-origin: 50% 50%;
-      user-select: none;
+    .services-ambient-wash.wash-1 {
+      background: radial-gradient(circle at 28% 36%, rgba(235, 206, 138, 0.56) 0%, rgba(246, 232, 198, 0.28) 42%, transparent 72%);
     }
 
-    .services-zoom-line {
-      display: block;
+    .services-ambient-wash.wash-2 {
+      background: radial-gradient(circle at 72% 40%, rgba(242, 214, 155, 0.55) 0%, rgba(249, 237, 208, 0.28) 42%, transparent 72%);
+    }
+
+    .services-ambient-wash.wash-3 {
+      background: radial-gradient(circle at 46% 68%, rgba(226, 205, 168, 0.58) 0%, rgba(242, 232, 210, 0.28) 42%, transparent 72%);
+    }
+
+    .services-ambient-wash.wash-4 {
+      background: radial-gradient(circle at 60% 30%, rgba(244, 224, 178, 0.56) 0%, rgba(250, 241, 218, 0.26) 42%, transparent 72%);
+    }
+
+    .services-bg-arcs {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.85;
+    }
+
+    .services-smoke-side {
+      position: absolute;
+      top: -6%;
+      bottom: -6%;
+      width: clamp(300px, 38vw, 620px);
+      will-change: transform, opacity;
       opacity: 0;
-      filter: blur(14px);
-      transform: translate3d(0, 26px, 0);
+    }
+
+    .services-smoke-left {
+      left: -60px;
+    }
+
+    .services-smoke-right {
+      right: -60px;
+    }
+
+    .smoke-wisp {
+      position: absolute;
+      border-radius: 48% 52% 55% 45% / 44% 56% 42% 58%;
+      filter: blur(48px);
+      will-change: transform, opacity;
+    }
+
+    .services-smoke-left .wisp-1 {
+      width: 480px;
+      height: 210px;
+      top: -2%;
+      left: -120px;
+      background: linear-gradient(125deg, rgba(194, 148, 56, 0.44) 0%, rgba(214, 175, 92, 0.24) 52%, transparent 100%);
+      animation: smokeBillowLeftA 8.5s ease-in-out infinite alternate;
+    }
+
+    .services-smoke-left .wisp-2 {
+      width: 540px;
+      height: 235px;
+      top: 25%;
+      left: -140px;
+      background: linear-gradient(130deg, rgba(173, 128, 39, 0.46) 0%, rgba(194, 148, 56, 0.26) 54%, transparent 100%);
+      animation: smokeBillowLeftB 10.5s ease-in-out infinite alternate;
+      animation-delay: -2.5s;
+    }
+
+    .services-smoke-left .wisp-3 {
+      width: 500px;
+      height: 240px;
+      top: 52%;
+      left: -115px;
+      background: linear-gradient(135deg, rgba(194, 148, 56, 0.42) 0%, rgba(145, 100, 32, 0.22) 56%, transparent 100%);
+      animation: smokeBillowLeftA 9.5s ease-in-out infinite alternate;
+      animation-delay: -5s;
+    }
+
+    .services-smoke-left .wisp-4 {
+      width: 520px;
+      height: 250px;
+      bottom: -4%;
+      left: -130px;
+      background: linear-gradient(140deg, rgba(194, 148, 56, 0.48) 0%, rgba(36, 24, 15, 0.14) 58%, transparent 100%);
+      animation: smokeBillowLeftB 11.5s ease-in-out infinite alternate;
+      animation-delay: -7s;
+    }
+
+    .services-smoke-right .wisp-1 {
+      width: 480px;
+      height: 210px;
+      top: -2%;
+      right: -120px;
+      background: linear-gradient(235deg, rgba(194, 148, 56, 0.44) 0%, rgba(214, 175, 92, 0.24) 52%, transparent 100%);
+      animation: smokeBillowRightA 8.5s ease-in-out infinite alternate;
+      animation-delay: -1s;
+    }
+
+    .services-smoke-right .wisp-2 {
+      width: 540px;
+      height: 235px;
+      top: 25%;
+      right: -140px;
+      background: linear-gradient(230deg, rgba(173, 128, 39, 0.46) 0%, rgba(194, 148, 56, 0.26) 54%, transparent 100%);
+      animation: smokeBillowRightB 10.5s ease-in-out infinite alternate;
+      animation-delay: -3.8s;
+    }
+
+    .services-smoke-right .wisp-3 {
+      width: 500px;
+      height: 240px;
+      top: 52%;
+      right: -115px;
+      background: linear-gradient(225deg, rgba(194, 148, 56, 0.42) 0%, rgba(145, 100, 32, 0.22) 56%, transparent 100%);
+      animation: smokeBillowRightA 9.5s ease-in-out infinite alternate;
+      animation-delay: -6.2s;
+    }
+
+    .services-smoke-right .wisp-4 {
+      width: 520px;
+      height: 250px;
+      bottom: -4%;
+      right: -130px;
+      background: linear-gradient(220deg, rgba(194, 148, 56, 0.48) 0%, rgba(36, 24, 15, 0.14) 58%, transparent 100%);
+      animation: smokeBillowRightB 11.5s ease-in-out infinite alternate;
+      animation-delay: -8.5s;
+    }
+
+    @keyframes smokeBillowLeftA {
+      0% {
+        transform: translate3d(-18px, 14px, 0) rotate(22deg) scale(0.95);
+        opacity: 0.78;
+      }
+      50% {
+        transform: translate3d(42px, -16px, 0) rotate(28deg) scale(1.08);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(16px, -38px, 0) rotate(19deg) scale(1.02);
+        opacity: 0.86;
+      }
+    }
+
+    @keyframes smokeBillowLeftB {
+      0% {
+        transform: translate3d(8px, -22px, 0) rotate(30deg) scale(1.04);
+        opacity: 0.88;
+      }
+      50% {
+        transform: translate3d(56px, 10px, 0) rotate(24deg) scale(1.12);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(-12px, 28px, 0) rotate(33deg) scale(0.96);
+        opacity: 0.76;
+      }
+    }
+
+    @keyframes smokeBillowRightA {
+      0% {
+        transform: translate3d(18px, 14px, 0) rotate(-22deg) scale(0.95);
+        opacity: 0.78;
+      }
+      50% {
+        transform: translate3d(-42px, -16px, 0) rotate(-28deg) scale(1.08);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(-16px, -38px, 0) rotate(-19deg) scale(1.02);
+        opacity: 0.86;
+      }
+    }
+
+    @keyframes smokeBillowRightB {
+      0% {
+        transform: translate3d(-8px, -22px, 0) rotate(-30deg) scale(1.04);
+        opacity: 0.88;
+      }
+      50% {
+        transform: translate3d(-56px, 10px, 0) rotate(-24deg) scale(1.12);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(12px, 28px, 0) rotate(-33deg) scale(0.96);
+        opacity: 0.76;
+      }
+    }
+
+    .services-orbit-stage {
+      --orbit-radius: 315px;
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      height: 660px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .services-orbit-guide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.78;
+    }
+
+    .services-orbit-center {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: none;
+      padding: 0;
+      background: transparent;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .services-astronaut-wrap {
+      position: absolute;
+      left: -145px;
+      bottom: 58%;
+      width: clamp(280px, 30vw, 400px);
+      z-index: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 18px 26px rgba(36, 24, 15, 0.12));
+      will-change: transform, opacity, filter;
+      animation: servicesAstroFloat 5.5s ease-in-out infinite;
+    }
+
+    .services-astronaut-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes servicesAstroFloat {
+      0%, 100% {
+        transform: translate3d(0, 0px, 0) rotate(-1deg);
+      }
+      50% {
+        transform: translate3d(0, -10px, 0) rotate(1.5deg);
+      }
+    }
+
+    .services-orbit-headline {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(24px, 2.5vw, 34px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      color: #11141a;
+      margin: 0;
+      max-width: none;
+      text-align: center;
+    }
+
+    .services-headline-line {
+      display: block;
+      white-space: nowrap;
+    }
+
+    .services-word {
+      display: inline-block;
       will-change: transform, opacity, filter;
     }
 
-    .services-zoom-headline span {
-      color: #dfb96d;
-    }
-
-    /* Stage 2: Editorial Numbered Services List */
-    .services-list-stage {
-      position: relative;
+    .services-orbit-ring {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
       z-index: 4;
-      margin-top: -12vh;
-      background: #fbfaf6;
-      padding: 40px 0 108px;
     }
 
-    .services-editorial-list {
+    .service-orbit-slot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform, opacity;
+      z-index: 4;
+    }
+
+    .service-card-upright {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-card {
+      pointer-events: auto;
+      width: 158px;
+      background: linear-gradient(145deg, #fffdf8 0%, #f8efe0 56%, #efe0c2 100%);
+      border-radius: 22px;
+      padding: 18px 14px 16px;
       display: flex;
       flex-direction: column;
-      border-bottom: 1px solid #e6dfd3;
-    }
-
-    .service-row {
-      display: grid;
-      grid-template-columns: 96px minmax(260px, 1.35fr) minmax(260px, 1fr);
       align-items: center;
-      gap: 32px;
-      padding: 38px 12px;
-      border-top: 1px solid #e6dfd3;
-      opacity: 0;
-      filter: blur(8px);
-      transform: translate3d(0, 22px, 0);
-      will-change: opacity, filter, transform;
-      transition: background-color 0.3s ease;
+      text-align: center;
+      box-shadow:
+        0 6px 0 #dfc28a,
+        0 14px 28px rgba(36, 24, 15, 0.14),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 5px rgba(194, 148, 56, 0.18);
+      border: 1.5px solid rgba(212, 174, 102, 0.48);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
     }
 
-    .service-row:hover {
-      background-color: rgba(194, 148, 56, 0.045);
+    .service-card:hover,
+    .service-card.is-highlighted {
+      transform: translateY(-4px) scale(1.06);
+      box-shadow:
+        0 7px 0 #d4b06a,
+        0 18px 34px rgba(194, 148, 56, 0.24),
+        0 6px 14px rgba(36, 24, 15, 0.10),
+        inset 0 2px 3px rgba(255, 255, 255, 0.98);
+      border-color: rgba(194, 148, 56, 0.72);
     }
 
-    .service-row-num {
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: #8c7b68;
-      font-variant-numeric: tabular-nums;
-      transition: color 0.3s ease;
+    .services-orbit-stage.has-selection .service-card:not(.is-highlighted) {
+      opacity: 0.48;
     }
 
-    .service-row:hover .service-row-num {
-      color: #c29438;
-    }
-
-    .service-row-main {
+    .service-icon-box {
+      width: 78px;
+      height: 78px;
       display: flex;
       align-items: center;
-      gap: 22px;
-    }
-
-    .service-row-icon {
-      width: 58px;
-      height: 58px;
-      flex-shrink: 0;
-      border-radius: 14px;
+      justify-content: center;
+      margin-bottom: 10px;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 4px 14px rgba(36, 24, 15, 0.08), inset 0 0 0 1px rgba(36, 24, 15, 0.06);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+      background: transparent;
+      box-shadow: none;
     }
 
-    .service-row:hover .service-row-icon {
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 10px 22px rgba(194, 148, 56, 0.18), inset 0 0 0 1px rgba(194, 148, 56, 0.3);
-    }
-
-    .service-row-icon img {
+    .service-icon-box img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 2px 3px rgba(140, 98, 22, 0.18));
     }
 
-    .service-row-title {
-      font-size: clamp(24px, 3vw, 40px);
+    .service-title {
+      font-size: 14.5px;
       font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      color: #181410;
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
+      line-height: 1.26;
+      color: #2c2218;
+      letter-spacing: -0.01em;
     }
 
-    .service-row:hover .service-row-title {
-      transform: translateX(6px);
-      color: #24180f;
+    @keyframes servicesOrbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
 
-    .service-row-desc {
-      font-size: 15px;
-      line-height: 1.65;
-      color: #5e5245;
-      max-width: 440px;
-      margin: 0;
+    @keyframes servicesOrbitCounterSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
     }
 
     @media (max-width: 900px) {
-      .services-intro-track {
-        height: 295vh;
+      .services-orbit-stage {
+        --orbit-radius: 230px;
+        height: 540px;
       }
-      .services-list-stage {
-        margin-top: -10vh;
-        padding: 32px 0 84px;
+      .services-orbit-center {
+        max-width: none;
       }
-      .service-row {
-        grid-template-columns: 64px 1fr;
-        gap: 14px 20px;
-        padding: 30px 6px;
+      .services-astronaut-wrap {
+        width: 220px;
+        left: -95px;
+        bottom: 58%;
       }
-      .service-row-desc {
-        grid-column: 2;
-        max-width: 100%;
+      .services-orbit-headline {
+        font-size: 21px;
+        margin: 0;
       }
-      .service-row-icon {
-        width: 48px;
-        height: 48px;
+      .service-card {
+        width: 132px;
+        padding: 14px 10px 12px;
+      }
+      .service-icon-box {
+        width: 62px;
+        height: 62px;
+        margin-bottom: 9px;
         border-radius: 12px;
       }
-    }
-
-    @media (max-width: 768px) {
-      .services-section {
-        margin-top: -170vh;
-      }
-      .services-intro-track {
-        height: 265vh;
+      .service-title {
+        font-size: 13px;
       }
     }
 
     @media (max-width: 580px) {
-      .services-intro-sticky {
-        min-height: 480px;
+      .services-section {
+        height: 240vh;
       }
-      .services-list-stage {
-        margin-top: -8vh;
-        padding: 24px 0 64px;
+      .services-sticky-viewport {
+        min-height: 520px;
+        padding: 16px 0;
       }
-      .service-row {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        padding: 26px 4px;
+      .services-orbit-stage {
+        --orbit-radius: 156px;
+        height: 430px;
+        margin-bottom: 0;
       }
-      .service-row-desc {
-        grid-column: 1;
-        font-size: 14px;
+      .services-astronaut-wrap {
+        width: 145px;
+        left: -55px;
+        bottom: 62%;
       }
-      .service-row-main {
-        gap: 14px;
+      .services-smoke-side {
+        width: 240px;
       }
-      .service-row-icon {
-        width: 42px;
-        height: 42px;
-        border-radius: 10px;
+      .smoke-wisp {
+        filter: blur(36px);
+      }
+      .services-orbit-center {
+        max-width: none;
+        padding: 0;
+      }
+      .services-orbit-headline {
+        font-size: 15px;
+        line-height: 1.2;
+        margin: 0;
+      }
+      .service-card {
+        width: 102px;
+        padding: 11px 8px 10px;
+        border-radius: 12px;
+      }
+      .service-icon-box {
+        width: 46px;
+        height: 46px;
+        margin-bottom: 7px;
+        border-radius: 9px;
+      }
+      .service-title {
+        font-size: 11px;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .service-row {
-        opacity: 1;
-        transform: none;
-        transition: none;
+      .services-orbit-ring,
+      .service-card-upright,
+      .smoke-wisp {
+        animation: none !important;
       }
     }
 
@@ -2259,7 +2478,7 @@
 
     .portfolio-card {
       flex: 0 0 auto;
-      width: clamp(320px, 36vw, 520px);
+      width: clamp(380px, 46vw, 660px);
       display: flex;
       flex-direction: column;
       text-decoration: none;
@@ -2287,10 +2506,10 @@
 
     .portfolio-card-media {
       width: 100%;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 2.09 / 1;
       border-radius: 12px;
       overflow: hidden;
-      background: #f0ede4;
+      background: #f7f4ec;
       border: 1px solid rgba(17, 20, 26, 0.08);
       box-shadow: 0 14px 34px rgba(17, 20, 26, 0.08);
       margin-bottom: 16px;
@@ -2966,254 +3185,200 @@
     }
 
     /* -------------------------------------------
-       SECTION 7: OUR WEBSITE DEVELOPMENT PROCESS (EDITORIAL INTRO + KINETIC REEL)
+       SECTION 7: OUR WEBSITE DEVELOPMENT PROCESS (SEQUENTIAL JOURNEY LINE)
        ------------------------------------------- */
     .process-section {
       position: relative;
       width: 100%;
-      height: 440vh;
-      padding: 0;
-      background: #fbfaf6;
+      padding: clamp(72px, 10vh, 120px) 0;
+      background:
+        radial-gradient(ellipse 62% 52% at 62% 24%, rgba(232, 206, 152, 0.18) 0%, transparent 66%),
+        radial-gradient(ellipse 70% 60% at 30% 78%, rgba(214, 198, 170, 0.14) 0%, transparent 70%),
+        #fbfaf6;
       overflow: clip;
       z-index: 2;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    .process-sticky-viewport {
-      position: sticky;
-      top: 0;
-      width: 100%;
-      height: 100vh;
-      min-height: 640px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse 62% 52% at 62% 48%, rgba(232, 206, 152, 0.24) 0%, transparent 66%),
-        radial-gradient(ellipse 70% 60% at 30% 60%, rgba(214, 198, 170, 0.16) 0%, transparent 70%),
-        #fbfaf6;
-      will-change: opacity, filter;
-    }
-
-    /* Ambient floating background icons (subtle depth like video) */
-    .process-bg-floaters {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .process-bg-floater {
-      position: absolute;
-      width: 72px;
-      height: 72px;
-      opacity: 0.08;
-      filter: grayscale(100%);
-      will-change: transform;
-    }
-
-    .process-bg-floater img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    /* Part 1: Split Editorial Intro (matches 2nd reference image) */
-    .process-intro-panel {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 clamp(28px, 6vw, 96px);
-      gap: 40px;
-      z-index: 3;
-      pointer-events: none;
-      will-change: opacity, transform, filter;
-    }
-
-    .process-intro-heading {
-      font-size: clamp(40px, 5.4vw, 78px);
-      font-weight: 500;
-      line-height: 1.02;
-      letter-spacing: -0.025em;
-      text-transform: uppercase;
-      color: #11141a;
-      margin: 0;
-      max-width: 760px;
-    }
-
-    .process-intro-heading span {
-      color: #c29438;
-      font-weight: 700;
-    }
-
-    .process-intro-copy {
-      font-size: clamp(14px, 1.15vw, 16.5px);
-      font-weight: 500;
-      line-height: 1.58;
-      color: #4b5563;
-      max-width: 340px;
-      margin: 0;
-      flex-shrink: 0;
-    }
-
-    /* Part 2: Vertical 3D-Tilted Kinetic Step Reel (matches video) */
-    .process-reel-stage {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      perspective: 1100px;
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    .process-reel-item {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: min(1160px, 94vw);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      will-change: transform, opacity;
-    }
-
-    .process-reel-title {
-      font-size: clamp(36px, 6.2vw, 92px);
-      font-weight: 500;
-      line-height: 1;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      color: #11141a;
+    .process-journey-header {
       text-align: center;
-      white-space: nowrap;
-      margin: 0;
-      user-select: none;
+      max-width: 680px;
+      margin: 0 auto clamp(48px, 7vh, 76px);
     }
 
-    .process-reel-step-num {
+    .process-journey-sub {
+      font-size: clamp(14.5px, 1.2vw, 16.5px);
+      font-weight: 500;
+      line-height: 1.6;
+      color: #5e5245;
+      margin: 10px auto 0;
+      max-width: 540px;
+    }
+
+    .process-journey-wrap {
+      position: relative;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px 0 8px;
+    }
+
+    .process-journey-track {
       position: absolute;
-      top: -28px;
+      top: 0;
+      bottom: 0;
       left: 50%;
+      width: 2.5px;
       transform: translateX(-50%);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      color: #c29438;
+      background: rgba(194, 148, 56, 0.18);
+      border-radius: 999px;
+      z-index: 1;
     }
 
-    .process-reel-logo {
+    .process-journey-fill {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: clamp(92px, 10vw, 138px);
-      height: clamp(92px, 10vw, 138px);
-      margin-top: calc(clamp(92px, 10vw, 138px) / -2);
-      margin-left: calc(clamp(92px, 10vw, 138px) / -2);
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f5efe2 74%, #e9d9b8 100%);
-      border: 1.5px solid rgba(194, 148, 56, 0.36);
-      box-shadow: 0 22px 48px rgba(17, 20, 26, 0.18), inset 0 2px 6px rgba(255, 255, 255, 0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 2;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: top center;
+      transform: scaleY(0);
+      background: linear-gradient(180deg, #c29438 0%, #dfc076 65%, #a87a24 100%);
+      box-shadow: 0 0 14px rgba(194, 148, 56, 0.38);
+      border-radius: 999px;
       will-change: transform;
     }
 
-    .process-reel-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
+    .process-journey-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 84px 1fr;
+      align-items: center;
+      margin-bottom: clamp(42px, 6.5vh, 68px);
+    }
+
+    .process-journey-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .process-journey-node {
+      grid-column: 2;
+      grid-row: 1;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: #fbfaf6;
+      border: 2px solid rgba(194, 148, 56, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #8c7b68;
+      position: relative;
+      z-index: 2;
+      transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    }
+
+    .process-journey-step.is-active .process-journey-node {
+      background: linear-gradient(135deg, #c29438 0%, #dfc076 100%);
+      border-color: #c29438;
+      color: #11141a;
+      transform: scale(1.08);
+      box-shadow: 0 0 0 6px rgba(194, 148, 56, 0.14), 0 8px 22px rgba(194, 148, 56, 0.25);
+    }
+
+    .process-journey-card {
+      grid-row: 1;
+      background: #ffffff;
+      border: 1px solid rgba(17, 20, 26, 0.08);
+      border-radius: 18px;
+      padding: 24px 28px;
+      box-shadow: 0 10px 28px rgba(17, 20, 26, 0.04);
+      opacity: 0.22;
+      transform: translateY(22px);
+      filter: blur(4px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.55s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .process-journey-step:nth-child(odd) .process-journey-card {
+      grid-column: 1;
+      text-align: right;
+    }
+
+    .process-journey-step:nth-child(even) .process-journey-card {
+      grid-column: 3;
+      text-align: left;
+    }
+
+    .process-journey-step.is-active .process-journey-card {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+      border-color: rgba(194, 148, 56, 0.36);
+      box-shadow: 0 16px 36px rgba(194, 148, 56, 0.10), 0 4px 12px rgba(17, 20, 26, 0.04);
+    }
+
+    .process-journey-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #c29438;
+      margin-bottom: 6px;
+    }
+
+    .process-journey-title {
+      font-size: clamp(19px, 1.8vw, 23px);
+      font-weight: 700;
+      color: #11141a;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+
+    .process-journey-desc {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #5e5245;
+      line-height: 1.6;
+      margin: 0;
     }
 
     @media (max-width: 820px) {
       .process-section {
-        height: auto;
-        overflow: visible;
+        padding: 56px 0;
       }
-      .process-sticky-viewport {
-        position: relative;
-        height: auto;
-        min-height: 0;
-        flex-direction: column;
-        padding: 48px 20px;
-        gap: 28px;
+      .process-journey-header {
+        margin-bottom: 36px;
       }
-      .process-bg-floaters {
-        display: none;
-      }
-      .process-intro-panel {
-        position: relative;
-        inset: auto;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 0;
-        gap: 14px;
-        opacity: 1 !important;
-        transform: none !important;
-        filter: none !important;
-      }
-      .process-intro-heading {
-        font-size: 30px;
-      }
-      .process-intro-copy {
-        max-width: 100%;
-        font-size: 14px;
-      }
-      .process-reel-stage {
-        height: auto;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-        width: 100%;
-      }
-      .process-reel-item {
-        position: relative;
-        top: auto;
-        left: auto;
-        width: 100%;
-        flex-direction: column;
-        background: rgba(255, 255, 255, 0.72);
-        border: 1px solid rgba(194, 148, 56, 0.22);
-        border-radius: 16px;
-        padding: 18px 12px;
-        gap: 10px;
-        opacity: 1 !important;
-        transform: none !important;
-      }
-      .process-reel-step-num {
-        position: relative;
-        top: auto;
-        left: auto;
+      .process-journey-track {
+        left: 20px;
         transform: none;
-        order: 2;
       }
-      .process-reel-logo {
-        position: relative;
-        top: auto;
-        left: auto;
-        margin: 0;
-        width: 64px;
-        height: 64px;
-        padding: 10px;
-        order: 1;
-        transform: none !important;
+      .process-journey-step {
+        grid-template-columns: 42px 1fr;
+        gap: 14px;
+        margin-bottom: 24px;
       }
-      .process-reel-title {
-        font-size: 13.5px;
-        font-weight: 700;
-        white-space: normal;
-        order: 3;
+      .process-journey-node {
+        grid-column: 1;
+        width: 40px;
+        height: 40px;
+        font-size: 12px;
+      }
+      .process-journey-step:nth-child(odd) .process-journey-card,
+      .process-journey-step:nth-child(even) .process-journey-card {
+        grid-column: 2;
+        text-align: left;
+        padding: 18px 20px;
+      }
+      .process-journey-card {
+        opacity: 1;
+        transform: none;
+        filter: none;
       }
     }
 
@@ -3332,6 +3497,11 @@
       width: 34px;
       height: 34px;
       flex-shrink: 0;
+    }
+
+    .tech-item svg.tech-react-logo {
+      width: 44px;
+      height: 40px;
     }
 
     .tech-item:hover {
@@ -6730,9 +6900,9 @@
       }
       .hero-arch-card {
         top: 56% !important;
-        width: 94px !important;
-        margin-left: -47px !important;
-        margin-top: -29px !important;
+        width: 118px !important;
+        margin-left: -59px !important;
+        margin-top: -28px !important;
         border-radius: 8px !important;
       }
       .hero-bg-astronaut img {
@@ -7139,6 +7309,12 @@
         height: 19px !important;
         max-width: 22px !important;
         max-height: 22px !important;
+      }
+      .tech-item svg.tech-react-logo {
+        width: 26px !important;
+        height: 24px !important;
+        max-width: 28px !important;
+        max-height: 28px !important;
       }
       .tech-item:nth-child(3) svg {
         width: 42px !important;
@@ -7640,8 +7816,8 @@
       #impactSection { z-index: 5; margin-top: -100vh; background: transparent; }
       #expertise { z-index: 6; margin-top: -100vh; background: transparent; }
       #industries { z-index: 7; margin-top: -100vh; background: transparent; }
-      #process { z-index: 8; margin-top: -100vh; background: transparent; }
-      #work { z-index: 9; margin-top: -100vh; background: transparent; }
+      #process { z-index: 8; margin-top: 0; padding-top: clamp(100px, 14vh, 160px); padding-bottom: clamp(100px, 14vh, 160px); background: #fbfaf6; }
+      #work { z-index: 9; margin-top: 0; background: transparent; }
       #about { z-index: 10; margin-top: -100vh; background: transparent; }
       #partners { z-index: 12; margin-top: -100vh; background: transparent; }
       #reviews { z-index: 13; margin-top: -100vh; background: #fbfaf6; }
@@ -7755,113 +7931,149 @@
        SECTION 4: EXPLORE THE DIGITAL SERVICES WE OFFER
        ------------------------------------------- -->
   <section class="services-section" id="services">
-    <!-- Stage 1: Sticky Zoom-Through Intro -->
-    <div class="services-intro-track" id="servicesIntroTrack">
-      <div class="services-intro-sticky" id="servicesIntroSticky">
-        <div class="services-bg-blur-layer" aria-hidden="true">
-          <div class="services-bg-orb orb-gold" id="servicesOrbGold"></div>
-          <div class="services-bg-orb orb-bronze" id="servicesOrbBronze"></div>
-          <div class="services-bg-orb orb-espresso" id="servicesOrbEspresso"></div>
+    <div class="services-sticky-viewport">
+      <!-- Movable Theme Smoke Background (Left & Right Edges) -->
+      <div class="services-smoke-bg" aria-hidden="true">
+        <div class="services-ambient-wash wash-1" id="servicesWash1"></div>
+        <div class="services-ambient-wash wash-2" id="servicesWash2"></div>
+        <div class="services-ambient-wash wash-3" id="servicesWash3"></div>
+        <div class="services-ambient-wash wash-4" id="servicesWash4"></div>
+        <svg class="services-bg-arcs" viewBox="0 0 1440 800" preserveAspectRatio="none" fill="none">
+          <path d="M-80 20 Q 720 210 1520 20" stroke="rgba(36, 24, 15, 0.045)" stroke-width="1.2"/>
+          <path d="M-80 780 Q 720 490 1520 780" stroke="rgba(36, 24, 15, 0.045)" stroke-width="1.2"/>
+        </svg>
+        <div class="services-smoke-side services-smoke-left" id="servicesSmokeLeft">
+          <span class="smoke-wisp wisp-1"></span>
+          <span class="smoke-wisp wisp-2"></span>
+          <span class="smoke-wisp wisp-3"></span>
+          <span class="smoke-wisp wisp-4"></span>
         </div>
-        <div class="services-intro-curtain" id="servicesIntroCurtain" aria-hidden="true"></div>
-        <h2 class="services-zoom-headline" id="servicesZoomHeadline">
-          <span class="services-zoom-line">What services</span>
-          <span class="services-zoom-line"><span>we provide you</span></span>
-          <span class="services-zoom-line">actually</span>
-        </h2>
+        <div class="services-smoke-side services-smoke-right" id="servicesSmokeRight">
+          <span class="smoke-wisp wisp-1"></span>
+          <span class="smoke-wisp wisp-2"></span>
+          <span class="smoke-wisp wisp-3"></span>
+          <span class="smoke-wisp wisp-4"></span>
+        </div>
       </div>
-    </div>
 
-    <!-- Stage 2: Editorial Numbered Services Showcase -->
-    <div class="services-list-stage" id="servicesListStage">
       <div class="container">
-        <div class="services-editorial-list">
 
-          <!-- 001. Business Website -->
-          <div class="service-row" data-service="business">
-            <div class="service-row-num">001</div>
-            <div class="service-row-main">
-              <div class="service-row-icon">
-                <img src="./assets/services/business-website.webp" alt="Business Website" loading="lazy">
-              </div>
-              <h3 class="service-row-title">Business Website</h3>
+        <!-- Orbital Showcase Stage -->
+        <div class="services-orbit-stage" id="servicesOrbitStage">
+
+          <!-- Subtle Golden Orbital Ring Guide -->
+          <svg class="services-orbit-guide" viewBox="0 0 920 600" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="orbitGoldGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(194, 148, 56, 0.08)"/>
+                <stop offset="50%" stop-color="rgba(194, 148, 56, 0.42)"/>
+                <stop offset="100%" stop-color="rgba(194, 148, 56, 0.08)"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="460" cy="306" rx="340" ry="205" transform="rotate(-7 460 306)" stroke="url(#orbitGoldGrad1)" stroke-width="1.4"/>
+            <ellipse cx="460" cy="306" rx="310" ry="185" transform="rotate(9 460 306)" stroke="rgba(194, 148, 56, 0.22)" stroke-width="1"/>
+            <circle cx="132" cy="348" r="4.5" fill="#c29438" opacity="0.65"/>
+            <circle cx="786" cy="248" r="4" fill="#d9b15f" opacity="0.65"/>
+            <circle cx="628" cy="494" r="5" fill="#c29438" opacity="0.55"/>
+          </svg>
+
+          <!-- Centered Astronaut + Headline -->
+          <div class="services-orbit-center">
+            <div class="services-astronaut-wrap" id="servicesAstronaut">
+              <img src="./assets/services-astronaut.png" alt="" />
             </div>
-            <p class="service-row-desc">
-              Custom corporate and brand websites engineered for authority, fast performance, and consistent lead generation.
-            </p>
+            <h2 class="services-orbit-headline" id="servicesHeadline">
+              <span class="services-headline-line">
+                <span class="services-word">Explore</span>
+                <span class="services-word">the</span>
+                <span class="services-word">Digital</span>
+              </span>
+              <span class="services-headline-line">
+                <span class="services-word">Services</span>
+                <span class="services-word">We</span>
+                <span class="services-word">Offer</span>
+              </span>
+            </h2>
           </div>
 
-          <!-- 002. E-commerce Website -->
-          <div class="service-row" data-service="ecommerce">
-            <div class="service-row-num">002</div>
-            <div class="service-row-main">
-              <div class="service-row-icon">
-                <img src="./assets/services/ecommerce-website.webp" alt="E-commerce Website" loading="lazy">
-              </div>
-              <h3 class="service-row-title">E-commerce Website</h3>
-            </div>
-            <p class="service-row-desc">
-              High-converting Shopify and custom online storefronts with seamless product discovery, cart flows, and checkout.
-            </p>
-          </div>
+          <!-- Scroll-Driven Orbit Ring with Upright Cards -->
+          <div class="services-orbit-ring">
 
-          <!-- 003. Landing Page -->
-          <div class="service-row" data-service="landing">
-            <div class="service-row-num">003</div>
-            <div class="service-row-main">
-              <div class="service-row-icon">
-                <img src="./assets/services/landing-page.webp" alt="Landing Page" loading="lazy">
+            <!-- 1. Business Website -->
+            <div class="service-orbit-slot" data-base-angle="-90">
+              <div class="service-card-upright">
+                <div class="service-card" data-service="business">
+                  <div class="service-icon-box">
+                    <img src="./assets/services/business-website.webp" alt="Business Website" loading="lazy">
+                  </div>
+                  <div class="service-title">Business<br>Website</div>
+                </div>
               </div>
-              <h3 class="service-row-title">Landing Page</h3>
             </div>
-            <p class="service-row-desc">
-              Focused campaign and product launch pages crafted to turn paid ads and organic traffic into qualified inquiries.
-            </p>
-          </div>
 
-          <!-- 004. UI/UX Design -->
-          <div class="service-row" data-service="uiux">
-            <div class="service-row-num">004</div>
-            <div class="service-row-main">
-              <div class="service-row-icon">
-                <img src="./assets/services/ui-ux-design.webp" alt="UI/UX Design" loading="lazy">
+            <!-- 2. E-commerce Website -->
+            <div class="service-orbit-slot" data-base-angle="-30">
+              <div class="service-card-upright">
+                <div class="service-card" data-service="ecommerce">
+                  <div class="service-icon-box">
+                    <img src="./assets/services/ecommerce-website.webp" alt="E-commerce Website" loading="lazy">
+                  </div>
+                  <div class="service-title">E-commerce<br>Website</div>
+                </div>
               </div>
-              <h3 class="service-row-title">UI/UX Design</h3>
             </div>
-            <p class="service-row-desc">
-              Human-centered interfaces, scalable design systems, and interactive prototypes built for clarity and delight.
-            </p>
-          </div>
 
-          <!-- 005. Website Redesign -->
-          <div class="service-row" data-service="redesign">
-            <div class="service-row-num">005</div>
-            <div class="service-row-main">
-              <div class="service-row-icon">
-                <img src="./assets/services/website-redesign.webp" alt="Website Redesign" loading="lazy">
+            <!-- 3. Landing Page -->
+            <div class="service-orbit-slot" data-base-angle="30">
+              <div class="service-card-upright">
+                <div class="service-card" data-service="landing">
+                  <div class="service-icon-box">
+                    <img src="./assets/services/landing-page.webp" alt="Landing Page" loading="lazy">
+                  </div>
+                  <div class="service-title">Landing<br>Page</div>
+                </div>
               </div>
-              <h3 class="service-row-title">Website Redesign</h3>
             </div>
-            <p class="service-row-desc">
-              Transforming outdated websites with elevated visual direction, responsive layouts, and modern web performance.
-            </p>
-          </div>
 
-          <!-- 006. SEO & Ranking -->
-          <div class="service-row" data-service="seo">
-            <div class="service-row-num">006</div>
-            <div class="service-row-main">
-              <div class="service-row-icon">
-                <img src="./assets/services/seo-ranking.webp" alt="SEO &amp; Ranking" loading="lazy">
+            <!-- 4. UI/UX Design -->
+            <div class="service-orbit-slot" data-base-angle="90">
+              <div class="service-card-upright">
+                <div class="service-card" data-service="uiux">
+                  <div class="service-icon-box">
+                    <img src="./assets/services/ui-ux-design.webp" alt="UI/UX Design" loading="lazy">
+                  </div>
+                  <div class="service-title">UI/UX<br>Design</div>
+                </div>
               </div>
-              <h3 class="service-row-title">SEO &amp; Ranking</h3>
             </div>
-            <p class="service-row-desc">
-              Technical SEO, Core Web Vitals optimization, and clean semantic architecture designed to help your brand rank higher.
-            </p>
-          </div>
 
+            <!-- 5. Website Redesign -->
+            <div class="service-orbit-slot" data-base-angle="150">
+              <div class="service-card-upright">
+                <div class="service-card" data-service="redesign">
+                  <div class="service-icon-box">
+                    <img src="./assets/services/website-redesign.webp" alt="Website Redesign" loading="lazy">
+                  </div>
+                  <div class="service-title">Website<br>Redesign</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. SEO & Ranking -->
+            <div class="service-orbit-slot" data-base-angle="210">
+              <div class="service-card-upright">
+                <div class="service-card" data-service="seo">
+                  <div class="service-icon-box">
+                    <img src="./assets/services/seo-ranking.webp" alt="SEO &amp; Ranking" loading="lazy">
+                  </div>
+                  <div class="service-title">SEO &amp;<br>Ranking</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
+
       </div>
     </div>
   </section>
@@ -7928,7 +8140,7 @@
 
           <!-- 5. React (official blue atom logo) -->
           <div class="tech-item">
-            <svg width="30" height="28" viewBox="0 0 841.9 595.3" xmlns="http://www.w3.org/2000/svg">
+            <svg class="tech-react-logo" width="44" height="40" viewBox="0 0 841.9 595.3" xmlns="http://www.w3.org/2000/svg">
               <g fill="#61DAFB">
                 <path d="M666.3 296.5c0-32.5-40.7-63.3-103.1-82.4 14.4-63.6 8-114.2-20.2-130.4-6.5-3.8-14.1-5.6-22.4-5.6v22.3c4.6 0 8.3.9 11.4 2.6 13.6 7.8 19.5 37.5 14.9 75.7-1.1 9.4-2.9 19.3-5.1 29.4-19.6-4.8-41-8.5-63.5-10.9-13.5-18.5-27.5-35.3-41.6-50 32.6-30.3 63.2-46.9 84-46.9V78c-27.5 0-63.5 19.6-99.9 53.6-36.4-33.8-72.4-53.2-99.9-53.2v22.3c20.7 0 51.4 16.5 84 46.6-14 14.7-28 31.4-41.3 49.9-22.6 2.4-44 6.1-63.6 11-2.3-10-4-19.7-5.2-29-4.7-38.2 1.1-67.9 14.6-75.8 3-1.8 6.9-2.6 11.5-2.6V78.5c-8.4 0-16 1.8-22.6 5.6-28.1 16.2-34.4 66.7-19.9 130.1-62.2 19.2-102.7 49.9-102.7 82.3 0 32.5 40.7 63.3 103.1 82.4-14.4 63.6-8 114.2 20.2 130.4 6.5 3.8 14.1 5.6 22.5 5.6 27.5 0 63.5-19.6 99.9-53.6 36.4 33.8 72.4 53.2 99.9 53.2 8.4 0 16-1.8 22.6-5.6 28.1-16.2 34.4-66.7 19.9-130.1 62-19.1 102.5-49.9 102.5-82.3zm-130.2-66.7c-3.7 12.9-8.3 26.2-13.5 39.5-4.1-8-8.4-16-13.1-24-4.6-8-9.5-15.8-14.4-23.4 14.2 2.1 27.9 4.7 41 7.9zm-45.8 106.5c-7.8 13.5-15.8 26.3-24.1 38.2-14.9 1.3-30 2-45.2 2-15.1 0-30.2-.7-45-1.9-8.3-11.9-16.4-24.6-24.2-38-7.6-13.1-14.5-26.4-20.8-39.8 6.2-13.4 13.2-26.8 20.7-39.9 7.8-13.5 15.8-26.3 24.1-38.2 14.9-1.3 30-2 45.2-2 15.1 0 30.2.7 45 1.9 8.3 11.9 16.4 24.6 24.2 38 7.6 13.1 14.5 26.4 20.8 39.8-6.3 13.4-13.2 26.8-20.7 39.9zm32.3-13c5.4 13.4 10 26.8 13.8 39.8-13.1 3.2-26.9 5.9-41.2 8 4.9-7.7 9.8-15.6 14.4-23.7 4.6-8 8.9-16.1 13-24.1zM421.2 430c-9.3-9.6-18.6-20.3-27.8-32 9 .4 18.2.7 27.5.7 9.4 0 18.7-.2 27.8-.7-9 11.7-18.3 22.4-27.5 32zm-74.4-58.9c-14.2-2.1-27.9-4.7-41-7.9 3.7-12.9 8.3-26.2 13.5-39.5 4.1 8 8.4 16 13.1 24 4.7 8 9.5 15.8 14.4 23.4zM420.7 163c9.3 9.6 18.6 20.3 27.8 32-9-.4-18.2-.7-27.5-.7-9.4 0-18.7.2-27.8.7 9-11.7 18.3-22.4 27.5-32zm-74 58.9c-4.9 7.7-9.8 15.6-14.4 23.7-4.6 8-8.9 16.1-13 24.1-5.4-13.4-10-26.8-13.8-39.8 13.1-3.1 26.9-5.8 41.2-7.9zm-90.5 125.2c-35.4-15.1-58.3-34.9-58.3-50.6 0-15.7 22.9-35.6 58.3-50.6 8.6-3.7 18-7 27.7-10.1 5.7 19.6 13.2 40 22.5 60.9-9.2 20.8-16.6 41.1-22.2 60.6-9.9-3.1-19.3-6.5-28-10.2zM310 490c-13.6-7.8-19.5-37.5-14.9-75.7 1.1-9.4 2.9-19.3 5.1-29.4 19.6 4.8 41 8.5 63.5 10.9 13.5 18.5 27.5 35.3 41.6 50-32.6 30.3-63.2 46.9-84 46.9-4.5-.1-8.3-1-11.3-2.7zm237.2-76.2c4.7 38.2-1.1 67.9-14.6 75.8-3 1.8-6.9 2.6-11.5 2.6-20.7 0-51.4-16.5-84-46.6 14-14.7 28-31.4 41.3-49.9 22.6-2.4 44-6.1 63.6-11 2.3 10.1 4.1 19.8 5.2 29.1zm38.5-66.7c-8.6 3.7-18 7-27.7 10.1-5.7-19.6-13.2-40-22.5-60.9 9.2-20.8 16.6-41.1 22.2-60.6 9.9 3.1 19.3 6.5 28.1 10.2 35.4 15.1 58.3 34.9 58.3 50.6-.1 15.7-23 35.6-58.4 50.6zM320.8 78.4z"/>
                 <circle cx="420.9" cy="296.5" r="45.7"/>
@@ -8138,7 +8350,6 @@
         <div class="impact-header-wrap" id="impactHeaderWrap">
           <h2 class="impact-title">Our Impact<br>in Numbers</h2>
           <p class="impact-sub">Measurable results across industries, platforms, and high-performing digital launches.</p>
-          <div class="impact-header-dots" aria-hidden="true"><span></span><span></span></div>
         </div>
 
         <div class="impact-cards-grid" id="impactCardsGrid">
@@ -8435,51 +8646,74 @@
        SECTION 7: OUR WEBSITE DEVELOPMENT PROCESS
        ------------------------------------------- -->
   <section class="process-section" id="process">
-    <div class="process-sticky-viewport" id="processStickyViewport">
-
-      <!-- Part 1: Split Editorial Intro -->
-      <div class="process-intro-panel" id="processIntroPanel">
-        <h2 class="process-intro-heading">
-          Our Website<br><span>Development</span> Process
-        </h2>
-        <p class="process-intro-copy">
-          Every website should feel effortless. We craft each build through six focused stages—from strategy and wireframes to design, engineering, and launch.
+    <div class="container">
+      <div class="process-journey-header">
+        <div class="section-lined-header" style="margin-bottom: 12px;">
+          <span class="header-title">Our Website Development Process</span>
+        </div>
+        <p class="process-journey-sub">
+          A clear, step-by-step journey—from initial discovery and wireframing to custom design, engineering, and launch.
         </p>
       </div>
 
-      <!-- Part 2: Vertical 3D-Tilted Kinetic Step Reel (Typography Only) -->
-      <div class="process-reel-stage" id="processReelStage">
-
-        <div class="process-reel-item" data-reel-index="0">
-          <span class="process-reel-step-num">01</span>
-          <h3 class="process-reel-title">Discovery &amp; Strategy</h3>
+      <div class="process-journey-wrap" id="processJourneyWrap">
+        <div class="process-journey-track" aria-hidden="true">
+          <div class="process-journey-fill" id="processJourneyFill"></div>
         </div>
 
-        <div class="process-reel-item" data-reel-index="1">
-          <span class="process-reel-step-num">02</span>
-          <h3 class="process-reel-title">Planning &amp; Wireframing</h3>
+        <div class="process-journey-step" data-journey-step>
+          <div class="process-journey-card">
+            <span class="process-journey-kicker">Step 01</span>
+            <h3 class="process-journey-title">Discovery &amp; Strategy</h3>
+            <p class="process-journey-desc">We understand your business goals, target audience, and competitors to map out a clear conversion-focused digital strategy.</p>
+          </div>
+          <div class="process-journey-node">01</div>
         </div>
 
-        <div class="process-reel-item" data-reel-index="2">
-          <span class="process-reel-step-num">03</span>
-          <h3 class="process-reel-title">UI / UX Design</h3>
+        <div class="process-journey-step" data-journey-step>
+          <div class="process-journey-card">
+            <span class="process-journey-kicker">Step 02</span>
+            <h3 class="process-journey-title">Planning &amp; Wireframing</h3>
+            <p class="process-journey-desc">We structure the sitemap, page hierarchy, and user flows so visitors move effortlessly from curiosity to inquiry.</p>
+          </div>
+          <div class="process-journey-node">02</div>
         </div>
 
-        <div class="process-reel-item" data-reel-index="3">
-          <span class="process-reel-step-num">04</span>
-          <h3 class="process-reel-title">Development</h3>
+        <div class="process-journey-step" data-journey-step>
+          <div class="process-journey-card">
+            <span class="process-journey-kicker">Step 03</span>
+            <h3 class="process-journey-title">UI / UX Design</h3>
+            <p class="process-journey-desc">We craft bespoke, high-trust visual interfaces with cohesive typography, brand colors, and interactive polish.</p>
+          </div>
+          <div class="process-journey-node">03</div>
         </div>
 
-        <div class="process-reel-item" data-reel-index="4">
-          <span class="process-reel-step-num">05</span>
-          <h3 class="process-reel-title">Testing &amp; Optimisation</h3>
+        <div class="process-journey-step" data-journey-step>
+          <div class="process-journey-card">
+            <span class="process-journey-kicker">Step 04</span>
+            <h3 class="process-journey-title">Development</h3>
+            <p class="process-journey-desc">We bring the design to life with clean, responsive, fast-loading code across Shopify, WordPress, Wix Studio, Webflow, or React.</p>
+          </div>
+          <div class="process-journey-node">04</div>
         </div>
 
-        <div class="process-reel-item" data-reel-index="5">
-          <span class="process-reel-step-num">06</span>
-          <h3 class="process-reel-title">Launch &amp; Support</h3>
+        <div class="process-journey-step" data-journey-step>
+          <div class="process-journey-card">
+            <span class="process-journey-kicker">Step 05</span>
+            <h3 class="process-journey-title">Testing &amp; Optimisation</h3>
+            <p class="process-journey-desc">Every page goes through cross-device QA, speed tuning, Core Web Vitals checks, and technical SEO verification.</p>
+          </div>
+          <div class="process-journey-node">05</div>
         </div>
 
+        <div class="process-journey-step" data-journey-step>
+          <div class="process-journey-card">
+            <span class="process-journey-kicker">Step 06</span>
+            <h3 class="process-journey-title">Launch &amp; Support</h3>
+            <p class="process-journey-desc">We handle smooth domain deployment and stay by your side with ongoing updates, performance monitoring, and support.</p>
+          </div>
+          <div class="process-journey-node">06</div>
+        </div>
       </div>
     </div>
   </section>
@@ -9617,25 +9851,36 @@
   <!-- Interactive Scripts: FAQ Toggle, Floating Quote Box, Number Counter & Full-Page Animations -->
   <script>
     // -------------------------------------------
-    // 1. FAQ ACCORDION TOGGLE
+    // 1. FAQ ACCORDION TOGGLE (HOVER + CLICK)
     // -------------------------------------------
-    document.querySelectorAll('.faq-header').forEach(header => {
-      header.addEventListener('click', () => {
-        const item = header.parentElement;
-        const isActive = item.classList.contains('active');
-        
-        // Close other items
-        document.querySelectorAll('.faq-item').forEach(other => {
+    const faqItemEls = Array.from(document.querySelectorAll('.faq-item'));
+    faqItemEls.forEach(item => {
+      const header = item.querySelector('.faq-header');
+      const openItem = () => {
+        faqItemEls.forEach(other => {
           if (other !== item) other.classList.remove('active');
         });
+        item.classList.add('active');
+      };
 
-        // Toggle current item
-        if (!isActive) {
-          item.classList.add('active');
-        } else {
-          item.classList.remove('active');
-        }
+      item.addEventListener('mouseenter', openItem);
+      item.addEventListener('mouseleave', () => {
+        item.classList.remove('active');
       });
+
+      if (header) {
+        header.addEventListener('click', () => {
+          const isActive = item.classList.contains('active');
+          faqItemEls.forEach(other => {
+            if (other !== item) other.classList.remove('active');
+          });
+          if (!isActive) {
+            item.classList.add('active');
+          } else {
+            item.classList.remove('active');
+          }
+        });
+      }
     });
 
     // -------------------------------------------
@@ -9974,172 +10219,293 @@ Could you please share pricing and project details? Thank you!`;
     }
 
     // -------------------------------------------
-    // 2B. SERVICES ZOOM-THROUGH INTRO + EDITORIAL NUMBERED LIST
+    // 2B. SERVICES SCROLL-PINNED WORD ZOOM-OUT + EMERGE -> 1 ROUND -> VANISH
     // -------------------------------------------
-    const servicesIntroTrack = document.getElementById('servicesIntroTrack');
-    const servicesIntroSticky = document.getElementById('servicesIntroSticky');
-    const servicesOrbGold = document.getElementById('servicesOrbGold');
-    const servicesOrbBronze = document.getElementById('servicesOrbBronze');
-    const servicesOrbEspresso = document.getElementById('servicesOrbEspresso');
-    const servicesZoomHeadline = document.getElementById('servicesZoomHeadline');
-    const servicesZoomLines = Array.from(document.querySelectorAll('#servicesZoomHeadline .services-zoom-line'));
-    const servicesIntroCurtain = document.getElementById('servicesIntroCurtain');
-    const serviceRows = Array.from(document.querySelectorAll('.services-editorial-list .service-row'));
-    const heroTrackForServices = document.getElementById('heroScrollTrack');
-
-    if (servicesIntroTrack && servicesZoomHeadline) {
+    const servicesSection = document.getElementById('services');
+    const servicesOrbitStage = document.getElementById('servicesOrbitStage');
+    const servicesSmokeLeft = document.getElementById('servicesSmokeLeft');
+    const servicesSmokeRight = document.getElementById('servicesSmokeRight');
+    const servicesHeadlineEl = document.getElementById('servicesHeadline');
+    const servicesAstronautEl = document.getElementById('servicesAstronaut');
+    const servicesWords = Array.from(document.querySelectorAll('#servicesHeadline .services-word'));
+    if (servicesSection && servicesOrbitStage) {
+      const orbitSlots = Array.from(servicesOrbitStage.querySelectorAll('.service-orbit-slot'));
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const clamp01 = (v) => Math.min(1, Math.max(0, v));
+      const EMERGE_END = 0.26;      // Cards emerge out from under heading (0% -> 26%)
+      const ORBIT_END = 0.68;       // 1 full 360deg round completes (26% -> 68%)
+      const COLLECT_END = 0.96;     // All cards tucked back under heading & vanished (68% -> 96%)
 
-      const bgColorStops = [
-        { t: 0.00, r: 251, g: 250, b: 246 }, // #fbfaf6 (Hero Off-White)
-        { t: 0.28, r: 239, g: 224, b: 194 }, // Warm Champagne Cream
-        { t: 0.56, r: 122, g: 84,  b: 46  }, // Warm Amber Bronze
-        { t: 0.86, r: 26,  g: 18,  b: 12  }, // #1a120c (Deep Espresso)
-        { t: 1.00, r: 26,  g: 18,  b: 12  }
-      ];
+      const getOrbitRadius = () => {
+        const raw = getComputedStyle(servicesOrbitStage).getPropertyValue('--orbit-radius');
+        const parsed = parseFloat(raw);
+        return Number.isFinite(parsed) && parsed > 0 ? parsed : 232;
+      };
 
-      const renderServicesIntro = () => {
+      const getScrollState = () => {
+        const rect = servicesSection.getBoundingClientRect();
         const vh = window.innerHeight || 800;
+        const maxScroll = Math.max(1, servicesSection.offsetHeight - vh);
+        const progress = Math.min(1, Math.max(0, -rect.top / maxScroll));
+        const enterRaw = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.85)));
+        const enterEase = 1 - Math.pow(1 - enterRaw, 3);
+        return { progress, enterEase };
+      };
 
-        if (prefersReducedMotion) {
-          if (servicesIntroSticky) servicesIntroSticky.style.backgroundColor = '#1a120c';
-          servicesZoomHeadline.style.transform = 'scale(1)';
-          servicesZoomHeadline.style.opacity = '1';
-          servicesZoomLines.forEach((line) => {
-            line.style.opacity = '1';
-            line.style.filter = 'none';
-            line.style.transform = 'none';
-          });
-          if (servicesIntroCurtain) servicesIntroCurtain.style.opacity = '0';
-          return;
+      const renderOrbit = () => {
+        const radius = getOrbitRadius();
+        const { progress, enterEase } = getScrollState();
+        const p = prefersReducedMotion ? 0.4 : progress;
+        const count = orbitSlots.length;
+
+        // Word-by-word zoom-out into place for the Services headline
+        if (servicesWords.length) {
+          if (prefersReducedMotion) {
+            servicesWords.forEach((word) => {
+              word.style.opacity = '1';
+              word.style.transform = 'none';
+              word.style.filter = 'none';
+            });
+          } else {
+            const wordProgress = Math.min(1, Math.max(0, enterEase * 0.85 + (p / 0.12) * 0.2));
+            servicesWords.forEach((word, idx) => {
+              const start = idx * 0.09;
+              const dur = 0.48;
+              const wt = Math.min(1, Math.max(0, (wordProgress - start) / dur));
+              const wEase = 1 - Math.pow(1 - wt, 3);
+              const wScale = 1.72 - 0.72 * wEase;
+              const wBlur = (1 - wEase) * 8;
+              const wY = (1 - wEase) * -10;
+
+              word.style.opacity = wEase.toFixed(3);
+              word.style.transform = `translate3d(0, ${wY.toFixed(1)}px, 0) scale(${wScale.toFixed(3)})`;
+              word.style.filter = wBlur > 0.15 ? `blur(${wBlur.toFixed(1)}px)` : 'none';
+            });
+          }
         }
 
-        const rect = servicesIntroTrack.getBoundingClientRect();
-        const scrolledFromTop = Math.max(0, -rect.top);
-        const heroTrackH = heroTrackForServices ? heroTrackForServices.offsetHeight : vh * 2.1;
-        const heroMaxScroll = Math.max(1, heroTrackH - vh);
+        if (servicesSmokeLeft && servicesSmokeRight) {
+          if (prefersReducedMotion) {
+            servicesSmokeLeft.style.transform = 'translate3d(0, 0, 0)';
+            servicesSmokeRight.style.transform = 'translate3d(0, 0, 0)';
+            servicesSmokeLeft.style.opacity = '1';
+            servicesSmokeRight.style.opacity = '1';
+          } else {
+            const slideOffset = (1 - enterEase) * 140;
+            const driftX = Math.sin(p * Math.PI) * 22;
+            const driftY = (p - 0.5) * -32;
+            const exitFade = p > 0.88 ? Math.max(0.25, 1 - (p - 0.88) / 0.12) : 1;
+            const smokeOpacity = (enterEase * exitFade).toFixed(3);
+            const leftX = (-slideOffset + driftX).toFixed(1);
+            const rightX = (slideOffset - driftX).toFixed(1);
 
-        // Wait until Hero's ending animation is in its final fade (heroP >= 0.74)
-        const afterHero = Math.max(0, scrolledFromTop - heroMaxScroll * 0.74);
+            servicesSmokeLeft.style.transform = `translate3d(${leftX}px, ${driftY.toFixed(1)}px, 0) scale(${(0.92 + 0.08 * enterEase).toFixed(3)})`;
+            servicesSmokeRight.style.transform = `translate3d(${rightX}px, ${(-driftY).toFixed(1)}px, 0) scale(${(0.92 + 0.08 * enterEase).toFixed(3)})`;
+            servicesSmokeLeft.style.opacity = smokeOpacity;
+            servicesSmokeRight.style.opacity = smokeOpacity;
+          }
+        }
 
-        // 1. Medium-speed brown background blur-in/out transition (0 -> 0.52 * vh after Hero ends)
-        const bgT = clamp01(afterHero / (vh * 0.52));
-
-        if (servicesIntroSticky) {
-          let c0 = bgColorStops[0];
-          let c1 = bgColorStops[bgColorStops.length - 1];
-          for (let i = 0; i < bgColorStops.length - 1; i++) {
-            if (bgT >= bgColorStops[i].t && bgT <= bgColorStops[i + 1].t) {
-              c0 = bgColorStops[i];
-              c1 = bgColorStops[i + 1];
+        // Scroll-driven soft blurred light theme background colors (returns to #fbfaf6 at end)
+        const stickyViewport = servicesSection.querySelector('.services-sticky-viewport');
+        const colorStops = [
+          { t: 0.00, r: 251, g: 250, b: 246 }, // #fbfaf6 (Original)
+          { t: 0.22, r: 247, g: 234, b: 204 }, // Soft Champagne Gold
+          { t: 0.44, r: 243, g: 226, b: 209 }, // Soft Warm Blush-Sand
+          { t: 0.66, r: 236, g: 229, b: 210 }, // Soft Warm Linen
+          { t: 0.82, r: 246, g: 238, b: 214 }, // Soft Sunlit Cream
+          { t: 0.94, r: 251, g: 250, b: 246 }  // #fbfaf6 (Original)
+        ];
+        if (stickyViewport && !prefersReducedMotion) {
+          let c0 = colorStops[0];
+          let c1 = colorStops[colorStops.length - 1];
+          for (let i = 0; i < colorStops.length - 1; i++) {
+            if (p >= colorStops[i].t && p <= colorStops[i + 1].t) {
+              c0 = colorStops[i];
+              c1 = colorStops[i + 1];
               break;
             }
           }
           const span = Math.max(0.001, c1.t - c0.t);
-          const lt = clamp01((bgT - c0.t) / span);
-          const easeLt = lt * lt * (3 - 2 * lt);
-          const r = Math.round(c0.r + (c1.r - c0.r) * easeLt);
-          const g = Math.round(c0.g + (c1.g - c0.g) * easeLt);
-          const b = Math.round(c0.b + (c1.b - c0.b) * easeLt);
-          servicesIntroSticky.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+          const lt = Math.min(1, Math.max(0, (p - c0.t) / span));
+          const r = Math.round(c0.r + (c1.r - c0.r) * lt);
+          const g = Math.round(c0.g + (c1.g - c0.g) * lt);
+          const b = Math.round(c0.b + (c1.b - c0.b) * lt);
+          stickyViewport.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
         }
 
-        // Blurred ambient color washes: blur-in during light->dark, blur-out once dark settles
-        const orbBell = Math.sin(bgT * Math.PI);
-        const orbAfterFade = clamp01(1 - Math.max(0, afterHero - vh * 0.45) / (vh * 0.45));
-        const orbStrength = orbBell * orbAfterFade + (bgT > 0.4 ? Math.sin(clamp01((afterHero - vh * 0.25) / (vh * 0.65)) * Math.PI) * 0.55 : 0);
-
-        if (servicesOrbGold) {
-          const goldOpacity = clamp01(orbStrength * 0.95).toFixed(3);
-          const goldScale = (0.76 + bgT * 0.42).toFixed(3);
-          const goldBlur = (112 - clamp01(orbStrength) * 38 + (1 - orbAfterFade) * 40).toFixed(1);
-          servicesOrbGold.style.opacity = goldOpacity;
-          servicesOrbGold.style.transform = `translate3d(${(bgT * 42).toFixed(1)}px, ${(bgT * 24).toFixed(1)}px, 0) scale(${goldScale})`;
-          servicesOrbGold.style.filter = `blur(${goldBlur}px)`;
-        }
-
-        if (servicesOrbBronze) {
-          const bronzeOpacity = clamp01(orbStrength * 0.9).toFixed(3);
-          const bronzeScale = (0.74 + bgT * 0.45).toFixed(3);
-          const bronzeBlur = (118 - clamp01(orbStrength) * 36 + (1 - orbAfterFade) * 40).toFixed(1);
-          servicesOrbBronze.style.opacity = bronzeOpacity;
-          servicesOrbBronze.style.transform = `translate3d(${(-bgT * 46).toFixed(1)}px, ${(-bgT * 28).toFixed(1)}px, 0) scale(${bronzeScale})`;
-          servicesOrbBronze.style.filter = `blur(${bronzeBlur}px)`;
-        }
-
-        if (servicesOrbEspresso) {
-          const espIn = clamp01((bgT - 0.16) / 0.55);
-          servicesOrbEspresso.style.opacity = (espIn * 0.88 * orbAfterFade).toFixed(3);
-          servicesOrbEspresso.style.transform = `translate(-50%, -50%) scale(${(0.65 + espIn * 0.68).toFixed(3)})`;
-        }
-
-        // 2. Line-by-line heading fade-in + unblur (0.40 * vh -> 0.86 * vh after Hero ends)
-        const headInT = clamp01((afterHero - vh * 0.40) / (vh * 0.46));
-        const lineCount = servicesZoomLines.length || 3;
-        servicesZoomLines.forEach((line, idx) => {
-          const start = (idx / lineCount) * 0.48;
-          const dur = 0.52;
-          const lt = clamp01((headInT - start) / dur);
-          const lEase = 1 - Math.pow(1 - lt, 3);
-          const blurPx = (1 - lEase) * 14;
-          line.style.opacity = lEase.toFixed(3);
-          line.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(1)}px)` : 'none';
-          line.style.transform = `translate3d(0, ${((1 - lEase) * 26).toFixed(1)}px, 0)`;
-        });
-
-        // 3. Right after last heading line finishes, zoom-through into #fbfaf6 & reveal services immediately
-        const zoomT = clamp01((afterHero - vh * 0.90) / (vh * 0.58));
-        const scaleVal = 1 + Math.pow(zoomT, 2.25) * 24;
-        const textOpacity = zoomT < 0.68 ? 1 : Math.max(0, 1 - (zoomT - 0.68) / 0.32);
-
-        servicesZoomHeadline.style.transform = `scale(${scaleVal.toFixed(3)})`;
-        servicesZoomHeadline.style.opacity = textOpacity.toFixed(3);
-
-        if (servicesIntroCurtain) {
-          const curtainT = clamp01((afterHero - vh * 1.12) / (vh * 0.34));
-          const curtainEase = curtainT * curtainT * (3 - 2 * curtainT);
-          servicesIntroCurtain.style.opacity = curtainEase.toFixed(3);
-        }
-
-        // 4. FAQ-style continuous scroll fade-in + unblur for each service row
-        if (serviceRows.length) {
-          const startY = vh * 0.96;
-          const endY = vh * 0.60;
-          const span = Math.max(1, startY - endY);
-          serviceRows.forEach((row) => {
-            const rowRect = row.getBoundingClientRect();
-            const t = clamp01((startY - rowRect.top) / span);
-            const ease = 1 - Math.pow(1 - t, 3);
-            const blurPx = (1 - ease) * 8;
-            row.style.opacity = ease.toFixed(3);
-            row.style.filter = blurPx > 0.15 ? `blur(${blurPx.toFixed(1)}px)` : 'none';
-            row.style.transform = `translate3d(0, ${((1 - ease) * 22).toFixed(1)}px, 0)`;
+        const washes = [
+          document.getElementById('servicesWash1'),
+          document.getElementById('servicesWash2'),
+          document.getElementById('servicesWash3'),
+          document.getElementById('servicesWash4')
+        ];
+        if (!prefersReducedMotion) {
+          const washWindow = Math.min(1, Math.max(0, (p - 0.04) / 0.84));
+          washes.forEach((washEl, idx) => {
+            if (!washEl) return;
+            const start = idx * 0.20;
+            const span = 0.42;
+            const localT = Math.min(1, Math.max(0, (washWindow - start) / span));
+            const bell = localT <= 0 || localT >= 1 ? 0 : Math.sin(localT * Math.PI);
+            const endFade = p > 0.82 ? Math.max(0, 1 - (p - 0.82) / 0.12) : 1;
+            washEl.style.opacity = (bell * endFade).toFixed(3);
           });
         }
+
+        orbitSlots.forEach((slot, idx) => {
+          const baseAngle = parseFloat(slot.getAttribute('data-base-angle')) || (idx * 60 - 90);
+          let angleDeg = baseAngle;
+          let r = radius;
+          let scale = 1;
+          let opacity = 1;
+          let zIdx = 4;
+
+          if (p <= EMERGE_END) {
+            // Phase 1: Emerge outward from under heading (reverse of tuck-in)
+            const emergeT = p / EMERGE_END;
+            const staggerSpan = 0.50;
+            const cardDur = 0.50;
+            const start = count > 1 ? (idx / (count - 1)) * staggerSpan : 0;
+            const localT = Math.min(1, Math.max(0, (emergeT - start) / cardDur));
+            const ease = localT < 0.5
+              ? 2 * localT * localT
+              : 1 - Math.pow(-2 * localT + 2, 2) / 2;
+
+            angleDeg = baseAngle - (1 - ease) * 40 + emergeT * 30;
+            r = radius * ease;
+            scale = 0.35 + 0.65 * ease;
+            opacity = localT <= 0.02 ? 0 : Math.min(1, localT / 0.55);
+            zIdx = localT < 0.25 ? 2 : 4;
+          } else if (p <= ORBIT_END) {
+            // Phase 2: 1 full 360deg round around the heading
+            const orbitT = (p - EMERGE_END) / (ORBIT_END - EMERGE_END);
+            angleDeg = baseAngle + 30 + orbitT * 360;
+          } else {
+            // Phase 3: Tuck back under heading & vanish
+            const collectT = Math.min(1, (p - ORBIT_END) / (COLLECT_END - ORBIT_END));
+            const extraOrbitDeg = collectT * 60;
+            const staggerSpan = 0.55;
+            const cardDur = 0.45;
+            const start = count > 1 ? (idx / (count - 1)) * staggerSpan : 0;
+            const localT = Math.min(1, Math.max(0, (collectT - start) / cardDur));
+
+            if (localT <= 0) {
+              angleDeg = baseAngle + 390 + extraOrbitDeg;
+            } else {
+              const ease = localT < 0.5
+                ? 2 * localT * localT
+                : 1 - Math.pow(-2 * localT + 2, 2) / 2;
+              angleDeg = baseAngle + 390 + extraOrbitDeg + ease * 35;
+              r = radius * (1 - ease);
+              scale = 1 - 0.65 * ease;
+              opacity = localT < 0.2 ? 1 : Math.max(0, 1 - (localT - 0.2) / 0.7);
+              zIdx = localT > 0.15 ? 2 : 4;
+            }
+          }
+
+          const rad = (angleDeg * Math.PI) / 180;
+          const x = Math.cos(rad) * r * 1.24;
+          const y = Math.sin(rad) * r * 0.82;
+          const depthNorm = Math.sin(rad); // -1 (back/top) to +1 (front/bottom)
+          const z = depthNorm * 95;
+          const depthScale = 0.88 + (depthNorm + 1) * 0.08;
+          const tiltY = Math.cos(rad) * -12;
+          const tiltX = depthNorm * 7;
+
+          slot.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) scale(${(scale * depthScale).toFixed(3)})`;
+          const upright = slot.querySelector('.service-card-upright');
+          if (upright) {
+            upright.style.transform = `rotateY(${tiltY.toFixed(2)}deg) rotateX(${tiltX.toFixed(2)}deg)`;
+          }
+          const depthOpacity = opacity * (0.78 + (depthNorm + 1) * 0.11);
+          slot.style.opacity = Math.min(1, depthOpacity).toFixed(3);
+          slot.style.zIndex = String(depthNorm > 0 ? Math.max(zIdx, 12) : Math.min(zIdx, 6));
+          slot.style.pointerEvents = opacity < 0.08 ? 'none' : '';
+        });
+
+        latestScrollProgress = p;
+        latestEnterEase = enterEase;
+
+        // Slow blur-out of Services headline & astronaut at end (0.76 -> 0.94), then seamless cross-fade to Section 3
+        if (servicesHeadlineEl) {
+          if (prefersReducedMotion || p <= 0.76) {
+            servicesHeadlineEl.style.opacity = '';
+            servicesHeadlineEl.style.filter = '';
+            servicesHeadlineEl.style.transform = '';
+            if (servicesAstronautEl) {
+              servicesAstronautEl.style.opacity = enterEase.toFixed(3);
+              servicesAstronautEl.style.filter = '';
+            }
+          } else {
+            const ht = Math.min(1, Math.max(0, (p - 0.76) / 0.18));
+            const hEase = ht * ht * (3 - 2 * ht);
+            servicesHeadlineEl.style.opacity = (1 - hEase).toFixed(3);
+            servicesHeadlineEl.style.filter = `blur(${(hEase * 14).toFixed(1)}px)`;
+            servicesHeadlineEl.style.transform = `scale(${(1 - hEase * 0.06).toFixed(3)})`;
+            if (servicesAstronautEl) {
+              servicesAstronautEl.style.opacity = (1 - hEase).toFixed(3);
+              servicesAstronautEl.style.filter = `blur(${(hEase * 14).toFixed(1)}px)`;
+            }
+          }
+        }
+
+        if (!prefersReducedMotion) {
+          const secFade = p > 0.86 ? Math.max(0, 1 - (p - 0.86) / 0.13) : 1;
+          servicesSection.style.opacity = secFade.toFixed(3);
+          servicesSection.style.pointerEvents = p >= 0.94 ? 'none' : '';
+        }
       };
 
-      let servicesRafPending = false;
-      const scheduleServicesRender = () => {
-        if (servicesRafPending) return;
-        servicesRafPending = true;
+      let latestScrollProgress = 0;
+      let latestEnterEase = 0;
+      let orbitRafPending = false;
+      const scheduleOrbitRender = () => {
+        if (orbitRafPending) return;
+        orbitRafPending = true;
         requestAnimationFrame(() => {
-          servicesRafPending = false;
-          renderServicesIntro();
+          orbitRafPending = false;
+          renderOrbit();
         });
       };
 
-      window.addEventListener('scroll', scheduleServicesRender, { passive: true });
-      window.addEventListener('resize', scheduleServicesRender, { passive: true });
-      renderServicesIntro();
-    }
+      window.addEventListener('scroll', scheduleOrbitRender, { passive: true });
+      window.addEventListener('resize', scheduleOrbitRender, { passive: true });
+      renderOrbit();
 
-    if (serviceRows.length && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      serviceRows.forEach((row) => {
-        row.style.opacity = '1';
-        row.style.filter = 'none';
-        row.style.transform = 'none';
+      const orbitCards = servicesOrbitStage.querySelectorAll('.service-card');
+      let pulseBoost = 0;
+      const selectService = (key) => {
+        const isAll = !key || key === 'all';
+        servicesOrbitStage.classList.toggle('has-selection', !isAll);
+
+        orbitCards.forEach((card) => {
+          card.classList.toggle('is-highlighted', !isAll && card.getAttribute('data-service') === key);
+        });
+        if (!isAll) {
+          pulseBoost = 1;
+        }
+      };
+
+      orbitCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const key = card.getAttribute('data-service');
+          const alreadyActive = card.classList.contains('is-highlighted');
+          selectService(alreadyActive ? 'all' : key);
+        });
+
+        if (!prefersReducedMotion) {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+            card.style.transform = `translateY(-4px) scale(1.06) rotateX(${(-ny * 10).toFixed(1)}deg) rotateY(${(nx * 10).toFixed(1)}deg)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        }
       });
+
     }
 
     // -------------------------------------------
@@ -11343,143 +11709,53 @@ Could you please share pricing and project details? Thank you!`;
     };
 
     // -------------------------------------------
-    // 6C. OUR WEBSITE DEVELOPMENT PROCESS (EDITORIAL INTRO + 3D VERTICAL KINETIC REEL)
+    // 6C. OUR WEBSITE DEVELOPMENT PROCESS (SEQUENTIAL JOURNEY LINE)
     // -------------------------------------------
     const initProcessExplodeSection = () => {
-      const section = document.getElementById('process');
-      const viewport = document.getElementById('processStickyViewport');
-      const introPanel = document.getElementById('processIntroPanel');
-      const reelStage = document.getElementById('processReelStage');
-      if (!section || !viewport || !introPanel || !reelStage) return;
+      const wrap = document.getElementById('processJourneyWrap');
+      const fill = document.getElementById('processJourneyFill');
+      if (!wrap || !fill) return;
 
-      const items = Array.from(reelStage.querySelectorAll('.process-reel-item'));
-      const bgFloaters = Array.from(section.querySelectorAll('.process-bg-floater'));
+      const steps = Array.from(wrap.querySelectorAll('[data-journey-step]'));
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
-      let currentP = 0;
-      let targetP = 0;
-      let rafId = null;
-
-      const renderProcessAt = (p) => {
-        const clampedP = clamp01(p);
-        const isMobile = (window.innerWidth || 1200) <= 820;
-
-        if (prefersReducedMotion || isMobile) {
-          viewport.style.opacity = '1';
-          viewport.style.filter = 'none';
-          introPanel.style.opacity = '1';
-          introPanel.style.transform = 'none';
-          introPanel.style.filter = 'none';
-          items.forEach((item) => {
-            item.style.opacity = '1';
-            item.style.transform = '';
-            const logo = item.querySelector('.process-reel-logo');
-            if (logo) logo.style.transform = '';
-          });
-          return;
-        }
-
-        // Subtle drift on ambient background floaters
-        bgFloaters.forEach((fl, idx) => {
-          const dir = idx % 2 === 0 ? 1 : -1;
-          const dy = (clampedP - 0.5) * 60 * dir;
-          const rot = clampedP * 28 * dir;
-          fl.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
-        });
-
-        // Part 1 (0.00 -> 0.17): Only Heading + Subheading first, then fade out fast on scroll
-        const introIn = clamp01(clampedP / 0.05);
-        const introInEase = 1 - Math.pow(1 - introIn, 3);
-        const introOut = clamp01((clampedP - 0.08) / 0.09);
-        const introOutEase = introOut * introOut;
-
-        const introOpacity = introInEase * (1 - introOutEase);
-        const introYVh = -introOutEase * 42;
-        const introRotX = introOutEase * 14;
-        const introRotZ = -introOutEase * 2.0;
-        const introScale = 1 - introOutEase * 0.12;
-
-        introPanel.style.opacity = introOpacity.toFixed(3);
-        introPanel.style.filter = 'none';
-        introPanel.style.transform = `perspective(1100px) translate3d(0, ${introYVh.toFixed(2)}vh, 0) rotateX(${introRotX.toFixed(1)}deg) rotateZ(${introRotZ.toFixed(2)}deg) scale(${introScale.toFixed(4)})`;
-
-        // Part 2 (0.18 -> 0.96): Discovery & Strategy starts cleanly right after intro fades out
-        const count = items.length || 6;
-        const reelTrack = clamp01((clampedP - 0.20) / 0.74) * (count - 1);
-        const enterLead = clamp01((clampedP - 0.18) / 0.08);
-        const exitTail = clamp01((clampedP - 0.91) / 0.09);
-
-        items.forEach((item, idx) => {
-          // dist = 0 when this step is centered; +1 below, -1 above
-          const dist = idx - reelTrack;
-          const absDist = Math.abs(dist);
-
-          if (absDist > 1.35) {
-            item.style.opacity = '0';
-            return;
-          }
-
-          const yVh = dist * 46;
-          const rotX = Math.max(-18, Math.min(18, -dist * 16));
-          const rotZ = dist < 0 ? dist * 2.4 : 0;
-          const scale = 1 - Math.min(0.18, absDist * 0.14);
-          let opacity = clamp01(1 - Math.max(0, absDist - 0.25) / 0.95);
-          if (idx === 0) opacity *= enterLead;
-          if (idx === count - 1) opacity *= (1 - exitTail);
-
-          item.style.opacity = opacity.toFixed(3);
-          item.style.transform = `translate3d(-50%, calc(-50% + ${yVh.toFixed(2)}vh), 0) rotateX(${rotX.toFixed(1)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-
-          // Floating 3D rotation on each step's logo badge
-          const logo = item.querySelector('.process-reel-logo');
-          if (logo) {
-            const logoRotY = dist * -28;
-            const logoRotZ = -dist * 12;
-            const logoScale = 1 - Math.min(0.15, absDist * 0.12);
-            logo.style.transform = `rotateY(${logoRotY.toFixed(1)}deg) rotateZ(${logoRotZ.toFixed(1)}deg) scale(${logoScale.toFixed(3)})`;
-          }
-        });
-      };
-
-      const computeTarget = () => {
-        const isMobile = (window.innerWidth || 1200) <= 820;
-        if (prefersReducedMotion || isMobile) {
-          targetP = 1;
-          currentP = 1;
-          renderProcessAt(1);
-          return;
-        }
-        const rect = section.getBoundingClientRect();
+      let rafPending = false;
+      const renderJourney = () => {
+        rafPending = false;
         const vh = window.innerHeight || 800;
-        const maxScroll = Math.max(1, section.offsetHeight - vh);
-        const enterAssist = clamp01((vh * 0.45 - rect.top) / (vh * 0.45)) * 0.06;
-        const stickyP = clamp01(-rect.top / maxScroll);
-        targetP = clamp01(Math.max(enterAssist, stickyP));
-      };
 
-      const loop = () => {
-        const diff = targetP - currentP;
-        if (Math.abs(diff) > 0.0007) {
-          currentP += diff * 0.10;
-          renderProcessAt(currentP);
-          rafId = requestAnimationFrame(loop);
-        } else {
-          currentP = targetP;
-          renderProcessAt(currentP);
-          rafId = null;
+        if (prefersReducedMotion) {
+          fill.style.transform = 'scaleY(1)';
+          steps.forEach((step) => step.classList.add('is-active'));
+          return;
         }
+
+        const wrapRect = wrap.getBoundingClientRect();
+        const triggerY = vh * 0.62;
+        const progress = clamp01((triggerY - wrapRect.top) / Math.max(1, wrapRect.height));
+        fill.style.transform = `scaleY(${progress.toFixed(4)})`;
+
+        const stepTriggerY = vh * 0.74;
+        steps.forEach((step) => {
+          const rect = step.getBoundingClientRect();
+          if (rect.top <= stepTriggerY) {
+            step.classList.add('is-active');
+          } else {
+            step.classList.remove('is-active');
+          }
+        });
       };
 
-      const scheduleUpdate = () => {
-        computeTarget();
-        if (!rafId) rafId = requestAnimationFrame(loop);
+      const scheduleRender = () => {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(renderJourney);
       };
 
-      window.addEventListener('scroll', scheduleUpdate, { passive: true });
-      window.addEventListener('resize', scheduleUpdate, { passive: true });
-      computeTarget();
-      renderProcessAt(currentP);
+      window.addEventListener('scroll', scheduleRender, { passive: true });
+      window.addEventListener('resize', scheduleRender, { passive: true });
+      renderJourney();
     };
 
     // -------------------------------------------
@@ -12481,7 +12757,11 @@ Could you please share pricing and project details? Thank you!`;
           // Only start fading in Section N+1 AFTER Section N finishes (rect.top <= 0)
           let enterAlpha = 1;
           if (idx > 0) {
-            enterAlpha = rect.top > 0 ? 0 : clamp01(-rect.top / fadeSpan);
+            if (sec.id === 'process') {
+              enterAlpha = clamp01((vh * 0.92 - rect.top) / (vh * 0.25));
+            } else {
+              enterAlpha = rect.top > 0 ? 0 : clamp01(-rect.top / fadeSpan);
+            }
           }
 
           // Only start fading out Section N AFTER Section N+1 reaches top (nextRect.top <= 0)

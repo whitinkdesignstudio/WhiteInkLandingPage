@@ -94,9 +94,9 @@
     }
 
     .brand-logo-img {
-      height: 52px;
+      height: 66px;
       width: auto;
-      max-height: 56px;
+      max-height: 70px;
       object-fit: contain;
       display: block;
     }
@@ -310,10 +310,10 @@
       position: absolute;
       left: 50%;
       top: 60%;
-      width: clamp(124px, 12.2vw, 172px);
-      aspect-ratio: 16 / 10;
-      margin-left: calc(clamp(124px, 12.2vw, 172px) / -2);
-      margin-top: calc(clamp(124px, 12.2vw, 172px) * 10 / 16 / -2);
+      width: clamp(156px, 15.5vw, 224px);
+      aspect-ratio: 2.09 / 1;
+      margin-left: calc(clamp(156px, 15.5vw, 224px) / -2);
+      margin-top: calc(clamp(156px, 15.5vw, 224px) / 2.09 / -2);
       border-radius: 11px;
       overflow: hidden;
       background: #ffffff;
@@ -964,13 +964,18 @@
     }
 
     .partners-header-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
       text-align: left;
       margin-bottom: clamp(44px, 6.8vh, 74px);
     }
 
     .partners-header-wrap .section-lined-header {
       justify-content: flex-start;
-      margin-bottom: 10px;
+      margin-bottom: 0;
     }
 
     .partners-header-wrap .header-title {
@@ -986,8 +991,9 @@
       font-size: 15.5px;
       font-weight: 500;
       color: #5e5245;
-      max-width: 560px;
-      margin: 0;
+      max-width: 480px;
+      margin: 0 0 0 auto;
+      text-align: right;
       line-height: 1.55;
       opacity: 0;
       transform: translate3d(0, 10px, 0);
@@ -1710,9 +1716,9 @@
     }
 
     .impact-header-wrap {
-      display: grid;
-      grid-template-columns: minmax(220px, 1.1fr) minmax(240px, 1.2fr) auto;
-      align-items: start;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
       gap: 24px;
       margin-bottom: clamp(26px, 3.6vh, 42px);
       opacity: 0;
@@ -1739,23 +1745,9 @@
       font-weight: 500;
       color: #5e5245;
       margin: 4px 0 0;
-      max-width: 360px;
+      max-width: 380px;
       line-height: 1.5;
-    }
-
-    .impact-header-dots {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding-top: 8px;
-    }
-
-    .impact-header-dots span {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #11141a;
-      opacity: 0.75;
+      text-align: right;
     }
 
     .impact-cards-grid {
@@ -1770,7 +1762,7 @@
       background: #f7f4ec;
       border-radius: 20px;
       padding: clamp(22px, 2.6vh, 30px) clamp(20px, 2vw, 28px) clamp(26px, 3vh, 34px);
-      min-height: clamp(380px, 52vh, 480px);
+      min-height: clamp(340px, 46vh, 430px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1791,8 +1783,10 @@
 
     .impact-card-logo {
       width: 100%;
-      height: clamp(170px, 24vh, 230px);
+      aspect-ratio: 16 / 9;
+      height: auto;
       margin-bottom: 18px;
+      padding: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1805,6 +1799,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
       mix-blend-mode: multiply;
     }
@@ -1848,11 +1843,12 @@
 
     @media (max-width: 960px) {
       .impact-header-wrap {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: flex-start;
         gap: 10px;
       }
-      .impact-header-dots {
-        display: none;
+      .impact-sub {
+        text-align: left;
       }
       .impact-cards-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1925,21 +1921,6 @@
     .services-sticky-viewport > .container {
       position: relative;
       z-index: 2;
-    }
-
-    .services-3d-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      opacity: 0;
-      transition: opacity 0.65s ease;
-    }
-
-    .services-3d-canvas.is-ready {
-      opacity: 1;
     }
 
     .services-smoke-bg {
@@ -2147,36 +2128,84 @@
     }
 
     .services-orbit-stage {
-      --orbit-radius: 232px;
+      --orbit-radius: 315px;
       position: relative;
       width: 100%;
-      max-width: 780px;
-      height: 540px;
+      max-width: 1120px;
+      height: 660px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 1200px;
-      transform-style: preserve-3d;
+    }
+
+    .services-orbit-guide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.78;
     }
 
     .services-orbit-center {
       position: relative;
       z-index: 10;
       text-align: center;
-      max-width: 310px;
-      padding: 20px 16px;
+      max-width: none;
+      padding: 0;
       background: transparent;
       pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .services-astronaut-wrap {
+      position: absolute;
+      left: -145px;
+      bottom: 58%;
+      width: clamp(280px, 30vw, 400px);
+      z-index: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 18px 26px rgba(36, 24, 15, 0.12));
+      will-change: transform, opacity, filter;
+      animation: servicesAstroFloat 5.5s ease-in-out infinite;
+    }
+
+    .services-astronaut-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes servicesAstroFloat {
+      0%, 100% {
+        transform: translate3d(0, 0px, 0) rotate(-1deg);
+      }
+      50% {
+        transform: translate3d(0, -10px, 0) rotate(1.5deg);
+      }
     }
 
     .services-orbit-headline {
-      font-size: clamp(21px, 2.4vw, 30px);
-      font-weight: 600;
-      line-height: 1.24;
-      letter-spacing: -0.4px;
+      position: relative;
+      z-index: 2;
+      font-size: clamp(24px, 2.5vw, 34px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
       color: #11141a;
       margin: 0;
+      max-width: none;
+      text-align: center;
+    }
+
+    .services-headline-line {
+      display: block;
+      white-space: nowrap;
     }
 
     .services-word {
@@ -2189,7 +2218,6 @@
       inset: 0;
       pointer-events: none;
       z-index: 4;
-      transform-style: preserve-3d;
     }
 
     .service-orbit-slot {
@@ -2202,7 +2230,6 @@
       align-items: center;
       justify-content: center;
       will-change: transform, opacity;
-      transform-style: preserve-3d;
       z-index: 4;
     }
 
@@ -2210,22 +2237,24 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transform-style: preserve-3d;
     }
 
     .service-card {
       pointer-events: auto;
-      width: 128px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-radius: 14px;
-      padding: 16px 12px 14px;
+      width: 158px;
+      background: linear-gradient(145deg, #fffdf8 0%, #f8efe0 56%, #efe0c2 100%);
+      border-radius: 22px;
+      padding: 18px 14px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      box-shadow: 0 8px 24px rgba(17, 20, 26, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-      border: 1px solid rgba(0, 0, 0, 0.055);
+      box-shadow:
+        0 6px 0 #dfc28a,
+        0 14px 28px rgba(36, 24, 15, 0.14),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 5px rgba(194, 148, 56, 0.18);
+      border: 1.5px solid rgba(212, 174, 102, 0.48);
       transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
       cursor: pointer;
     }
@@ -2233,8 +2262,12 @@
     .service-card:hover,
     .service-card.is-highlighted {
       transform: translateY(-4px) scale(1.06);
-      box-shadow: 0 14px 30px rgba(194, 148, 56, 0.18), 0 4px 12px rgba(36, 24, 15, 0.06);
-      border-color: rgba(194, 148, 56, 0.55);
+      box-shadow:
+        0 7px 0 #d4b06a,
+        0 18px 34px rgba(194, 148, 56, 0.24),
+        0 6px 14px rgba(36, 24, 15, 0.10),
+        inset 0 2px 3px rgba(255, 255, 255, 0.98);
+      border-color: rgba(194, 148, 56, 0.72);
     }
 
     .services-orbit-stage.has-selection .service-card:not(.is-highlighted) {
@@ -2242,29 +2275,33 @@
     }
 
     .service-icon-box {
-      width: 56px;
-      height: 56px;
+      width: 78px;
+      height: 78px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 10px;
       border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(36, 24, 15, 0.08), inset 0 0 0 1px rgba(36, 24, 15, 0.06);
+      background: transparent;
+      box-shadow: none;
     }
 
     .service-icon-box img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 2px 3px rgba(140, 98, 22, 0.18));
     }
 
     .service-title {
-      font-size: 12.5px;
+      font-size: 14.5px;
       font-weight: 700;
-      line-height: 1.3;
-      color: #11141a;
+      line-height: 1.26;
+      color: #2c2218;
+      letter-spacing: -0.01em;
     }
 
     @keyframes servicesOrbitSpin {
@@ -2279,21 +2316,33 @@
 
     @media (max-width: 900px) {
       .services-orbit-stage {
-        --orbit-radius: 185px;
-        height: 460px;
+        --orbit-radius: 230px;
+        height: 540px;
+      }
+      .services-orbit-center {
+        max-width: none;
+      }
+      .services-astronaut-wrap {
+        width: 220px;
+        left: -95px;
+        bottom: 58%;
+      }
+      .services-orbit-headline {
+        font-size: 21px;
+        margin: 0;
       }
       .service-card {
-        width: 112px;
-        padding: 13px 10px 11px;
+        width: 132px;
+        padding: 14px 10px 12px;
       }
       .service-icon-box {
-        width: 46px;
-        height: 46px;
-        margin-bottom: 8px;
-        border-radius: 10px;
+        width: 62px;
+        height: 62px;
+        margin-bottom: 9px;
+        border-radius: 12px;
       }
       .service-title {
-        font-size: 11.5px;
+        font-size: 13px;
       }
     }
 
@@ -2306,9 +2355,14 @@
         padding: 16px 0;
       }
       .services-orbit-stage {
-        --orbit-radius: 132px;
-        height: 360px;
+        --orbit-radius: 156px;
+        height: 430px;
         margin-bottom: 0;
+      }
+      .services-astronaut-wrap {
+        width: 145px;
+        left: -55px;
+        bottom: 62%;
       }
       .services-smoke-side {
         width: 240px;
@@ -2317,26 +2371,27 @@
         filter: blur(36px);
       }
       .services-orbit-center {
-        max-width: 168px;
-        padding: 10px 8px;
+        max-width: none;
+        padding: 0;
       }
       .services-orbit-headline {
-        font-size: 15.5px;
-        line-height: 1.25;
+        font-size: 15px;
+        line-height: 1.2;
+        margin: 0;
       }
       .service-card {
-        width: 88px;
-        padding: 10px 6px 9px;
-        border-radius: 11px;
+        width: 102px;
+        padding: 11px 8px 10px;
+        border-radius: 12px;
       }
       .service-icon-box {
-        width: 36px;
-        height: 36px;
-        margin-bottom: 6px;
-        border-radius: 8px;
+        width: 46px;
+        height: 46px;
+        margin-bottom: 7px;
+        border-radius: 9px;
       }
       .service-title {
-        font-size: 10px;
+        font-size: 11px;
       }
     }
 
@@ -2423,7 +2478,7 @@
 
     .portfolio-card {
       flex: 0 0 auto;
-      width: clamp(320px, 36vw, 520px);
+      width: clamp(380px, 46vw, 660px);
       display: flex;
       flex-direction: column;
       text-decoration: none;
@@ -2451,10 +2506,10 @@
 
     .portfolio-card-media {
       width: 100%;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 2.09 / 1;
       border-radius: 12px;
       overflow: hidden;
-      background: #f0ede4;
+      background: #f7f4ec;
       border: 1px solid rgba(17, 20, 26, 0.08);
       box-shadow: 0 14px 34px rgba(17, 20, 26, 0.08);
       margin-bottom: 16px;
@@ -3130,254 +3185,200 @@
     }
 
     /* -------------------------------------------
-       SECTION 7: OUR WEBSITE DEVELOPMENT PROCESS (EDITORIAL INTRO + KINETIC REEL)
+       SECTION 7: OUR WEBSITE DEVELOPMENT PROCESS (SEQUENTIAL JOURNEY LINE)
        ------------------------------------------- */
     .process-section {
       position: relative;
       width: 100%;
-      height: 440vh;
-      padding: 0;
-      background: #fbfaf6;
+      padding: clamp(72px, 10vh, 120px) 0;
+      background:
+        radial-gradient(ellipse 62% 52% at 62% 24%, rgba(232, 206, 152, 0.18) 0%, transparent 66%),
+        radial-gradient(ellipse 70% 60% at 30% 78%, rgba(214, 198, 170, 0.14) 0%, transparent 70%),
+        #fbfaf6;
       overflow: clip;
       z-index: 2;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    .process-sticky-viewport {
-      position: sticky;
-      top: 0;
-      width: 100%;
-      height: 100vh;
-      min-height: 640px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse 62% 52% at 62% 48%, rgba(232, 206, 152, 0.24) 0%, transparent 66%),
-        radial-gradient(ellipse 70% 60% at 30% 60%, rgba(214, 198, 170, 0.16) 0%, transparent 70%),
-        #fbfaf6;
-      will-change: opacity, filter;
-    }
-
-    /* Ambient floating background icons (subtle depth like video) */
-    .process-bg-floaters {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .process-bg-floater {
-      position: absolute;
-      width: 72px;
-      height: 72px;
-      opacity: 0.08;
-      filter: grayscale(100%);
-      will-change: transform;
-    }
-
-    .process-bg-floater img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    /* Part 1: Split Editorial Intro (matches 2nd reference image) */
-    .process-intro-panel {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 clamp(28px, 6vw, 96px);
-      gap: 40px;
-      z-index: 3;
-      pointer-events: none;
-      will-change: opacity, transform, filter;
-    }
-
-    .process-intro-heading {
-      font-size: clamp(40px, 5.4vw, 78px);
-      font-weight: 500;
-      line-height: 1.02;
-      letter-spacing: -0.025em;
-      text-transform: uppercase;
-      color: #11141a;
-      margin: 0;
-      max-width: 760px;
-    }
-
-    .process-intro-heading span {
-      color: #c29438;
-      font-weight: 700;
-    }
-
-    .process-intro-copy {
-      font-size: clamp(14px, 1.15vw, 16.5px);
-      font-weight: 500;
-      line-height: 1.58;
-      color: #4b5563;
-      max-width: 340px;
-      margin: 0;
-      flex-shrink: 0;
-    }
-
-    /* Part 2: Vertical 3D-Tilted Kinetic Step Reel (matches video) */
-    .process-reel-stage {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      perspective: 1100px;
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    .process-reel-item {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: min(1160px, 94vw);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      will-change: transform, opacity;
-    }
-
-    .process-reel-title {
-      font-size: clamp(36px, 6.2vw, 92px);
-      font-weight: 500;
-      line-height: 1;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      color: #11141a;
+    .process-journey-header {
       text-align: center;
-      white-space: nowrap;
-      margin: 0;
-      user-select: none;
+      max-width: 680px;
+      margin: 0 auto clamp(48px, 7vh, 76px);
     }
 
-    .process-reel-step-num {
+    .process-journey-sub {
+      font-size: clamp(14.5px, 1.2vw, 16.5px);
+      font-weight: 500;
+      line-height: 1.6;
+      color: #5e5245;
+      margin: 10px auto 0;
+      max-width: 540px;
+    }
+
+    .process-journey-wrap {
+      position: relative;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px 0 8px;
+    }
+
+    .process-journey-track {
       position: absolute;
-      top: -28px;
+      top: 0;
+      bottom: 0;
       left: 50%;
+      width: 2.5px;
       transform: translateX(-50%);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      color: #c29438;
+      background: rgba(194, 148, 56, 0.18);
+      border-radius: 999px;
+      z-index: 1;
     }
 
-    .process-reel-logo {
+    .process-journey-fill {
       position: absolute;
-      top: 50%;
-      left: 50%;
-      width: clamp(92px, 10vw, 138px);
-      height: clamp(92px, 10vw, 138px);
-      margin-top: calc(clamp(92px, 10vw, 138px) / -2);
-      margin-left: calc(clamp(92px, 10vw, 138px) / -2);
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f5efe2 74%, #e9d9b8 100%);
-      border: 1.5px solid rgba(194, 148, 56, 0.36);
-      box-shadow: 0 22px 48px rgba(17, 20, 26, 0.18), inset 0 2px 6px rgba(255, 255, 255, 0.9);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 2;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: top center;
+      transform: scaleY(0);
+      background: linear-gradient(180deg, #c29438 0%, #dfc076 65%, #a87a24 100%);
+      box-shadow: 0 0 14px rgba(194, 148, 56, 0.38);
+      border-radius: 999px;
       will-change: transform;
     }
 
-    .process-reel-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
+    .process-journey-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 84px 1fr;
+      align-items: center;
+      margin-bottom: clamp(42px, 6.5vh, 68px);
+    }
+
+    .process-journey-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .process-journey-node {
+      grid-column: 2;
+      grid-row: 1;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: #fbfaf6;
+      border: 2px solid rgba(194, 148, 56, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #8c7b68;
+      position: relative;
+      z-index: 2;
+      transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    }
+
+    .process-journey-step.is-active .process-journey-node {
+      background: linear-gradient(135deg, #c29438 0%, #dfc076 100%);
+      border-color: #c29438;
+      color: #11141a;
+      transform: scale(1.08);
+      box-shadow: 0 0 0 6px rgba(194, 148, 56, 0.14), 0 8px 22px rgba(194, 148, 56, 0.25);
+    }
+
+    .process-journey-card {
+      grid-row: 1;
+      background: #ffffff;
+      border: 1px solid rgba(17, 20, 26, 0.08);
+      border-radius: 18px;
+      padding: 24px 28px;
+      box-shadow: 0 10px 28px rgba(17, 20, 26, 0.04);
+      opacity: 0.22;
+      transform: translateY(22px);
+      filter: blur(4px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.55s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .process-journey-step:nth-child(odd) .process-journey-card {
+      grid-column: 1;
+      text-align: right;
+    }
+
+    .process-journey-step:nth-child(even) .process-journey-card {
+      grid-column: 3;
+      text-align: left;
+    }
+
+    .process-journey-step.is-active .process-journey-card {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+      border-color: rgba(194, 148, 56, 0.36);
+      box-shadow: 0 16px 36px rgba(194, 148, 56, 0.10), 0 4px 12px rgba(17, 20, 26, 0.04);
+    }
+
+    .process-journey-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #c29438;
+      margin-bottom: 6px;
+    }
+
+    .process-journey-title {
+      font-size: clamp(19px, 1.8vw, 23px);
+      font-weight: 700;
+      color: #11141a;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+
+    .process-journey-desc {
+      font-size: 14.5px;
+      font-weight: 500;
+      color: #5e5245;
+      line-height: 1.6;
+      margin: 0;
     }
 
     @media (max-width: 820px) {
       .process-section {
-        height: auto;
-        overflow: visible;
+        padding: 56px 0;
       }
-      .process-sticky-viewport {
-        position: relative;
-        height: auto;
-        min-height: 0;
-        flex-direction: column;
-        padding: 48px 20px;
-        gap: 28px;
+      .process-journey-header {
+        margin-bottom: 36px;
       }
-      .process-bg-floaters {
-        display: none;
-      }
-      .process-intro-panel {
-        position: relative;
-        inset: auto;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 0;
-        gap: 14px;
-        opacity: 1 !important;
-        transform: none !important;
-        filter: none !important;
-      }
-      .process-intro-heading {
-        font-size: 30px;
-      }
-      .process-intro-copy {
-        max-width: 100%;
-        font-size: 14px;
-      }
-      .process-reel-stage {
-        height: auto;
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-        width: 100%;
-      }
-      .process-reel-item {
-        position: relative;
-        top: auto;
-        left: auto;
-        width: 100%;
-        flex-direction: column;
-        background: rgba(255, 255, 255, 0.72);
-        border: 1px solid rgba(194, 148, 56, 0.22);
-        border-radius: 16px;
-        padding: 18px 12px;
-        gap: 10px;
-        opacity: 1 !important;
-        transform: none !important;
-      }
-      .process-reel-step-num {
-        position: relative;
-        top: auto;
-        left: auto;
+      .process-journey-track {
+        left: 20px;
         transform: none;
-        order: 2;
       }
-      .process-reel-logo {
-        position: relative;
-        top: auto;
-        left: auto;
-        margin: 0;
-        width: 64px;
-        height: 64px;
-        padding: 10px;
-        order: 1;
-        transform: none !important;
+      .process-journey-step {
+        grid-template-columns: 42px 1fr;
+        gap: 14px;
+        margin-bottom: 24px;
       }
-      .process-reel-title {
-        font-size: 13.5px;
-        font-weight: 700;
-        white-space: normal;
-        order: 3;
+      .process-journey-node {
+        grid-column: 1;
+        width: 40px;
+        height: 40px;
+        font-size: 12px;
+      }
+      .process-journey-step:nth-child(odd) .process-journey-card,
+      .process-journey-step:nth-child(even) .process-journey-card {
+        grid-column: 2;
+        text-align: left;
+        padding: 18px 20px;
+      }
+      .process-journey-card {
+        opacity: 1;
+        transform: none;
+        filter: none;
       }
     }
 
@@ -3481,8 +3482,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 8px 10px;
+      gap: 10px;
+      padding: 8px 12px;
       background: transparent;
       border: none;
       border-radius: 10px;
@@ -3493,9 +3494,14 @@
     }
 
     .tech-item svg {
-      width: 24px;
-      height: 24px;
+      width: 34px;
+      height: 34px;
       flex-shrink: 0;
+    }
+
+    .tech-item svg.tech-react-logo {
+      width: 44px;
+      height: 40px;
     }
 
     .tech-item:hover {
@@ -3504,7 +3510,7 @@
     }
 
     .tech-name {
-      font-size: 15px;
+      font-size: 16.5px;
       font-weight: 700;
       color: #181410;
       white-space: nowrap;
@@ -3524,12 +3530,12 @@
     }
 
     /* -------------------------------------------
-       SECTION 9: INDUSTRIES WE BUILD FOR
+       SECTION 9: INDUSTRIES WE BUILD FOR (STACKED GROWTH CARDS)
        ------------------------------------------- */
     .industries-section {
       position: relative;
       width: 100%;
-      height: 290vh;
+      height: 460vh;
       padding: 0;
       background: #fbfaf6;
       overflow: clip;
@@ -3545,179 +3551,266 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 36px 0;
+      padding: 28px 0;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 18% 28%, rgba(217, 178, 95, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 82% 72%, rgba(194, 148, 56, 0.18) 0%, transparent 48%),
-        #fbfaf6;
+      background-color: #fbfaf6;
+    }
+
+    .industries-dot-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.42;
+      background-image: radial-gradient(rgba(194, 148, 56, 0.28) 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+      -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 34%, transparent 66%, #000 100%);
+      mask-image: linear-gradient(to right, #000 0%, transparent 34%, transparent 66%, #000 100%);
+    }
+
+    .industries-ambient-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 720px;
+      height: 480px;
+      background: rgba(194, 148, 56, 0.10);
+      border-radius: 50%;
+      filter: blur(140px);
+      pointer-events: none;
     }
 
     .industries-sticky-viewport > .container {
+      position: relative;
+      z-index: 2;
       width: 100%;
-      max-width: 100%;
-      padding: 0 clamp(24px, 4.5vw, 72px);
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 clamp(18px, 3.5vw, 48px);
     }
 
     .industries-header-wrap {
       text-align: center;
-      margin-bottom: clamp(46px, 7vh, 76px);
-    }
-
-    .industries-word {
-      display: inline-block;
-      opacity: 0;
-      clip-path: inset(-12% 100% -12% 0%);
-      filter: blur(10px);
-      will-change: opacity, filter, clip-path;
+      margin-bottom: clamp(18px, 2.8vh, 28px);
     }
 
     .industries-sub {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 15.5px;
+      font-size: 14.5px;
       font-weight: 500;
       color: #5e5245;
       max-width: 580px;
       margin: 0 auto;
       line-height: 1.55;
-      opacity: 0;
-      transform: translate3d(0, 10px, 0);
-      will-change: opacity, transform;
     }
 
-    .industries-glass-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(16px, 1.8vw, 24px);
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      perspective: 1100px;
-    }
-
-    .industry-glass-card {
+    /* Unified Stacked Card Stage */
+    .industries-stack-stage {
       position: relative;
-      border-radius: 20px;
-      padding: clamp(22px, 2.4vh, 30px) clamp(18px, 1.8vw, 26px);
-      min-height: clamp(185px, 23vh, 220px);
+      width: 100%;
+      height: clamp(370px, 54vh, 470px);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid #e6dfd3;
+      box-shadow: 0 22px 64px rgba(194, 148, 56, 0.09), 0 4px 16px rgba(36, 24, 15, 0.04);
+      background: #fbfaf6;
+    }
+
+    .industry-stack-card {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      padding: clamp(20px, 3vh, 34px) clamp(20px, 3.5vw, 44px);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
-      text-align: left;
-      background: rgba(255, 255, 255, 0.56);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      box-shadow:
-        0 12px 32px rgba(17, 20, 26, 0.05),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        inset 0 -1px 0 rgba(194, 148, 56, 0.12);
+      justify-content: space-between;
+      background: linear-gradient(180deg, #fbfaf6 0%, #f8f3ea 52%, #f4ede0 100%);
+      border: 1px solid #e6dfd3;
       overflow: hidden;
-      opacity: 0;
-      transform: scale(0.95);
-      will-change: transform, opacity, filter;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      will-change: transform, opacity;
+      transform-origin: center center;
     }
 
-    .industry-glass-card:hover {
-      border-color: rgba(194, 148, 56, 0.45);
-      box-shadow:
-        0 18px 40px rgba(194, 148, 56, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.98);
-    }
-
-    .liquid-glass-sheen {
+    .industry-stack-card::before {
+      content: '';
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(
-        260px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(255, 255, 255, 0.72) 0%,
-        rgba(217, 178, 95, 0.18) 38%,
-        transparent 72%
-      );
-      transition: opacity 0.3s ease;
+      background: radial-gradient(ellipse 78% 62% at 50% 58%, rgba(194, 148, 56, 0.13) 0%, rgba(244, 237, 224, 0.45) 48%, rgba(251, 250, 246, 0.92) 100%);
+    }
+
+    .industry-card-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .industry-card-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #181410;
+    }
+
+    .industry-card-eyebrow span {
+      color: #c29438;
+    }
+
+    .industry-explore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 5px 5px 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #e6dfd3;
+      color: #181410;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 2px 10px rgba(36, 24, 15, 0.05);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .industry-explore-btn:hover {
+      background: #fbfaf6;
+      border-color: #c29438;
+      transform: translateY(-1px);
+    }
+
+    .industry-explore-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #c29438;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease;
+    }
+
+    .industry-explore-btn:hover .industry-explore-circle {
+      transform: scale(1.06) rotate(8deg);
+    }
+
+    .industry-card-middle {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: auto 0;
+      padding: 8px 0;
+    }
+
+    .industry-card-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      user-select: none;
+      font-size: clamp(46px, 8.2vw, 118px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: rgba(230, 223, 211, 0.58);
+      white-space: nowrap;
       z-index: 0;
     }
 
-    .industry-glass-card:hover .liquid-glass-sheen,
-    .industries-glass-grid.is-pointer-active .liquid-glass-sheen {
-      opacity: 1;
+    .industry-stack-heading {
+      position: relative;
+      z-index: 1;
+      margin: 0 0 16px;
+      font-size: clamp(28px, 4.2vw, 54px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      background: linear-gradient(90deg, #9e7234 0%, #c29438 52%, #b07d2b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
-    .industry-glass-inner {
+    .industry-links-wrap {
       position: relative;
       z-index: 1;
       display: flex;
       flex-direction: column;
-      height: 100%;
-    }
-
-    .industry-card-num {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: #c29438;
-      margin-bottom: 12px;
-    }
-
-    .industry-card-title {
-      font-size: clamp(16px, 1.35vw, 19px);
-      font-weight: 700;
-      color: #11141a;
-      line-height: 1.3;
-      margin-bottom: 8px;
-      letter-spacing: -0.2px;
-    }
-
-    .industry-card-desc {
-      font-size: 13px;
-      font-weight: 500;
-      color: #5e5245;
-      line-height: 1.52;
-      margin: 0;
-    }
-
-    /* 8th Accent CTA Card matching reference layout in WhiteInk Gold */
-    .industry-glass-card--cta {
-      background: linear-gradient(135deg, rgba(194, 148, 56, 0.92) 0%, rgba(152, 110, 28, 0.95) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 16px 38px rgba(194, 148, 56, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      justify-content: space-between;
-    }
-
-    .industry-glass-card--cta .industry-card-title {
-      color: #ffffff;
-      font-size: clamp(18px, 1.5vw, 22px);
-      margin-bottom: 14px;
-    }
-
-    .industry-cta-btn {
-      display: inline-flex;
       align-items: center;
       gap: 8px;
-      align-self: flex-start;
-      padding: 10px 18px;
+      max-width: 780px;
+    }
+
+    .industry-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .industry-site-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: #ffffff;
-      color: #11141a;
-      font-size: 13px;
-      font-weight: 700;
+      border: 1px solid #e6dfd3;
+      color: #181410;
+      font-size: 12.5px;
+      font-weight: 600;
       text-decoration: none;
-      box-shadow: 0 4px 14px rgba(17, 20, 26, 0.14);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 2px 8px rgba(36, 24, 15, 0.04);
+      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
     }
 
-    .industry-cta-btn:hover {
+    .industry-site-pill:hover {
+      background: #fdfaf3;
+      border-color: #c29438;
+      color: #9e7234;
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(17, 20, 26, 0.20);
     }
 
-    @media (max-width: 1024px) {
-      .industries-glass-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .industry-card-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .industry-card-subdesc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #5e5245;
+      max-width: 580px;
+    }
+
+    .industry-bottom-glow-bar {
+      width: 120px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent 0%, #c29438 50%, transparent 100%);
+      box-shadow: 0 0 14px 2px rgba(194, 148, 56, 0.28);
     }
 
     @media (max-width: 820px) {
@@ -3729,31 +3822,33 @@
         position: relative;
         height: auto;
         min-height: 0;
-        padding: 48px 0;
+        padding: 56px 0;
       }
-      .industries-sticky-viewport > .container {
-        padding: 0 20px;
+      .industries-stack-stage {
+        height: auto;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        background: transparent;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        overflow: visible;
       }
-      .industries-word {
-        opacity: 1;
-        clip-path: none;
-        filter: none;
-      }
-      .industries-sub {
-        opacity: 1;
-        transform: none;
-      }
-      .industry-glass-card {
-        opacity: 1 !important;
-        filter: none !important;
+      .industry-stack-card {
+        position: relative;
+        inset: auto;
+        height: auto;
+        min-height: 290px;
         transform: none !important;
-        min-height: 160px;
+        opacity: 1 !important;
+        border-radius: 22px;
       }
-    }
-
-    @media (max-width: 540px) {
-      .industries-glass-grid {
-        grid-template-columns: 1fr;
+      .industry-explore-btn span.explore-text {
+        display: none;
+      }
+      .industry-explore-btn {
+        padding: 4px;
       }
     }
 
@@ -3957,16 +4052,16 @@
 
     .trusted-nav-pill:hover:not(.active) {
       background: #f4efe4;
-      border-color: rgba(21, 50, 37, 0.22);
-      color: #153225;
+      border-color: rgba(194, 148, 56, 0.42);
+      color: #24180f;
       transform: translateX(2px);
     }
 
     .trusted-nav-pill.active {
-      background: #153225 !important;
-      border-color: #153225 !important;
-      color: #ffffff !important;
-      box-shadow: 0 4px 16px rgba(21, 50, 37, 0.2);
+      background: #24180f !important;
+      border-color: #c29438 !important;
+      color: #fbfaf6 !important;
+      box-shadow: 0 4px 16px rgba(36, 24, 15, 0.22);
     }
 
     .trusted-nav-pill-icon {
@@ -5039,11 +5134,12 @@
     .reviews-section {
       position: relative;
       width: 100%;
-      height: 290vh;
+      height: 190vh;
       padding: 0;
       background: #fbfaf6;
       overflow: clip;
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
     }
 
     .reviews-sticky-viewport {
@@ -5051,117 +5147,184 @@
       top: 0;
       width: 100%;
       height: 100vh;
-      min-height: 640px;
+      min-height: 620px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 28px 0;
+      padding: 32px 0;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 20% 25%, rgba(217, 178, 95, 0.20) 0%, transparent 45%),
-        radial-gradient(circle at 80% 78%, rgba(194, 148, 56, 0.16) 0%, transparent 48%),
-        #fbfaf6;
+      background: #fbfaf6;
     }
 
-    .reviews-sticky-viewport > .container {
-      width: 100%;
-      max-width: 100%;
-      padding: 0 clamp(24px, 4.5vw, 72px);
+    .reviews-dot-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.36;
+      background-image: radial-gradient(rgba(194, 148, 56, 0.25) 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+      -webkit-mask-image: linear-gradient(to right, #000 0%, transparent 34%, transparent 66%, #000 100%);
+      mask-image: linear-gradient(to right, #000 0%, transparent 34%, transparent 66%, #000 100%);
     }
 
-    .reviews-header-wrap {
-      text-align: center;
-      margin-bottom: clamp(22px, 3vh, 36px);
-    }
-
-    .reviews-word {
-      display: inline-block;
-      opacity: 0;
-      clip-path: inset(-12% 100% -12% 0%);
-      filter: blur(10px);
-      will-change: opacity, filter, clip-path;
-    }
-
-    .reviews-badge-wrap {
-      display: flex;
-      justify-content: center;
-      margin-top: 12px;
-      opacity: 0;
-      transform: translate3d(0, 10px, 0);
-      will-change: opacity, transform;
-    }
-
-    .reviews-masonry-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: clamp(14px, 1.5vw, 22px);
-      width: 100%;
-      max-width: 1380px;
-      margin: 0 auto;
-      perspective: 1100px;
-      align-items: start;
-    }
-
-    .reviews-col {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(14px, 1.5vw, 22px);
-    }
-
-    .review-glass-card {
+    .reviews-top-container {
       position: relative;
-      border-radius: 20px;
-      padding: clamp(18px, 2.2vh, 24px);
-      background: rgba(255, 255, 255, 0.58);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      box-shadow:
-        0 12px 32px rgba(17, 20, 26, 0.05),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        inset 0 -1px 0 rgba(194, 148, 56, 0.12);
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto 52px;
+      padding: 0 clamp(20px, 4vw, 48px);
+    }
+
+    .reviews-split-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 36px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid #e6dfd3;
+    }
+
+    .reviews-main-heading {
+      margin: 0;
+      font-size: clamp(32px, 4.2vw, 54px);
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: #181410;
+    }
+
+    .reviews-main-heading span {
+      color: #181410;
+    }
+
+    .reviews-header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .reviews-header-copy {
+      margin: 0;
+      max-width: 360px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #5e5245;
+    }
+
+    .reviews-google-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid #e6dfd3;
+      box-shadow: 0 4px 16px rgba(36, 24, 15, 0.05);
+    }
+
+    .reviews-google-pill-score {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #181410;
+      line-height: 1.1;
+    }
+
+    .reviews-google-pill-stars {
+      color: #c29438;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .reviews-google-pill-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #77716a;
+      margin-top: 2px;
+    }
+
+    /* 3D Perspective Horizontal Carousel Stage */
+    .reviews-carousel-stage {
+      position: relative;
+      width: 100%;
+      padding: 24px 0 28px;
       overflow: hidden;
-      opacity: 0;
-      transform: scale(0.95);
-      will-change: transform, opacity, filter;
+      perspective: 1200px;
+    }
+
+    .reviews-edge-fade {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: clamp(48px, 8vw, 140px);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .reviews-edge-fade.left {
+      left: 0;
+      background: linear-gradient(to right, #fbfaf6 0%, transparent 100%);
+    }
+
+    .reviews-edge-fade.right {
+      right: 0;
+      background: linear-gradient(to left, #fbfaf6 0%, transparent 100%);
+    }
+
+    .reviews-marquee-track {
+      display: flex;
+      align-items: stretch;
+      gap: 28px;
+      width: max-content;
+      will-change: transform;
+      transform-style: preserve-3d;
+    }
+
+    .review-3d-card {
+      width: clamp(295px, 27vw, 370px);
+      min-height: 245px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 26px;
+      border: 1px solid #e6dfd3;
+      box-shadow: 0 10px 35px rgba(194, 148, 56, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .review-glass-card:hover {
-      border-color: rgba(194, 148, 56, 0.45);
-      box-shadow:
-        0 18px 40px rgba(194, 148, 56, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.98);
-    }
-
-    .review-glass-card:hover .liquid-glass-sheen,
-    .reviews-masonry-grid.is-pointer-active .liquid-glass-sheen {
-      opacity: 1;
-    }
-
-    .review-glass-inner {
-      position: relative;
-      z-index: 1;
+    .review-3d-card:hover {
+      border-color: rgba(194, 148, 56, 0.6);
+      box-shadow: 0 16px 44px rgba(194, 148, 56, 0.13);
     }
 
     .review-card-top {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .review-card-user {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
       min-width: 0;
     }
 
     .review-card-avatar {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: linear-gradient(135deg, #c29438 0%, #8c6216 100%);
       color: #ffffff;
@@ -5171,85 +5334,129 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(194, 148, 56, 0.22);
+    }
+
+    .review-card-avatar.dark {
+      background: #181410;
+      color: #fbfaf6;
     }
 
     .review-card-name {
       font-size: 14.5px;
       font-weight: 700;
-      color: #11141a;
+      color: #181410;
       line-height: 1.25;
+      transition: color 0.25s ease;
+    }
+
+    .review-3d-card:hover .review-card-name {
+      color: #c29438;
     }
 
     .review-card-role {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
-      color: #6b7280;
+      color: #77716a;
       line-height: 1.3;
+      margin-top: 2px;
     }
 
     .review-card-source {
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: #ffffff;
-      border: 1px solid rgba(17, 20, 26, 0.08);
+      background: #fbfaf6;
+      border: 1px solid #e6dfd3;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(17, 20, 26, 0.05);
     }
 
-    .review-card-quote {
-      font-size: 13px;
-      font-weight: 500;
-      color: #374151;
-      line-height: 1.52;
-      margin: 0 0 10px;
+    .review-card-rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
     .review-card-stars {
-      font-size: 13px;
+      font-size: 14px;
       color: #c29438;
       letter-spacing: 2px;
+      line-height: 1;
     }
 
-    @media (max-width: 1024px) {
-      .reviews-masonry-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .review-card-score {
+      font-size: 11px;
+      font-weight: 700;
+      color: #c29438;
+      letter-spacing: 0.05em;
+    }
+
+    .review-card-quote {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: #5e5245;
+      line-height: 1.6;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .review-card-footer {
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid #efe9de;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #77716a;
+    }
+
+    .review-verified-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      color: #181410;
+    }
+
+    .review-verified-badge svg {
+      color: #16a34a;
+    }
+
+    .review-source-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8c7b68;
     }
 
     @media (max-width: 820px) {
       .reviews-section {
         height: auto;
+        padding: 56px 0 64px;
         overflow: visible;
       }
       .reviews-sticky-viewport {
         position: relative;
         height: auto;
         min-height: 0;
-        padding: 48px 0;
+        padding: 0;
       }
-      .reviews-sticky-viewport > .container {
-        padding: 0 20px;
+      .reviews-marquee-track {
+        gap: 18px;
       }
-      .reviews-word {
-        opacity: 1;
-        clip-path: none;
-        filter: none;
-      }
-      .reviews-badge-wrap {
-        opacity: 1;
-        transform: none;
-      }
-      .reviews-masonry-grid {
-        grid-template-columns: 1fr;
-      }
-      .review-glass-card {
-        opacity: 1 !important;
-        filter: none !important;
-        transform: none !important;
+      .review-3d-card {
+        width: 285px;
+        min-height: 225px;
+        padding: 20px;
       }
     }
 
@@ -6693,9 +6900,9 @@
       }
       .hero-arch-card {
         top: 56% !important;
-        width: 94px !important;
-        margin-left: -47px !important;
-        margin-top: -29px !important;
+        width: 118px !important;
+        margin-left: -59px !important;
+        margin-top: -28px !important;
         border-radius: 8px !important;
       }
       .hero-bg-astronaut img {
@@ -7102,6 +7309,12 @@
         height: 19px !important;
         max-width: 22px !important;
         max-height: 22px !important;
+      }
+      .tech-item svg.tech-react-logo {
+        width: 26px !important;
+        height: 24px !important;
+        max-width: 28px !important;
+        max-height: 28px !important;
       }
       .tech-item:nth-child(3) svg {
         width: 42px !important;
@@ -7603,11 +7816,11 @@
       #impactSection { z-index: 5; margin-top: -100vh; background: transparent; }
       #expertise { z-index: 6; margin-top: -100vh; background: transparent; }
       #industries { z-index: 7; margin-top: -100vh; background: transparent; }
-      #process { z-index: 8; margin-top: -100vh; background: transparent; }
-      #work { z-index: 9; margin-top: -100vh; background: transparent; }
+      #process { z-index: 8; margin-top: 0; padding-top: clamp(100px, 14vh, 160px); padding-bottom: clamp(100px, 14vh, 160px); background: #fbfaf6; }
+      #work { z-index: 9; margin-top: 0; background: transparent; }
       #about { z-index: 10; margin-top: -100vh; background: transparent; }
       #partners { z-index: 12; margin-top: -100vh; background: transparent; }
-      #reviews { z-index: 13; margin-top: -100vh; background: transparent; }
+      #reviews { z-index: 13; margin-top: -100vh; background: #fbfaf6; }
       #team { position: relative; z-index: 14; margin-top: -100vh; background: transparent; }
       #faq { position: relative; z-index: 15; margin-top: -100vh; background: transparent; }
 
@@ -7743,23 +7956,43 @@
         </div>
       </div>
 
-      <!-- Three.js 3D WebGL Stage -->
-      <canvas class="services-3d-canvas" id="services3dCanvas" aria-hidden="true"></canvas>
-
       <div class="container">
 
         <!-- Orbital Showcase Stage -->
         <div class="services-orbit-stage" id="servicesOrbitStage">
 
-          <!-- Centered Headline -->
+          <!-- Subtle Golden Orbital Ring Guide -->
+          <svg class="services-orbit-guide" viewBox="0 0 920 600" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="orbitGoldGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="rgba(194, 148, 56, 0.08)"/>
+                <stop offset="50%" stop-color="rgba(194, 148, 56, 0.42)"/>
+                <stop offset="100%" stop-color="rgba(194, 148, 56, 0.08)"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="460" cy="306" rx="340" ry="205" transform="rotate(-7 460 306)" stroke="url(#orbitGoldGrad1)" stroke-width="1.4"/>
+            <ellipse cx="460" cy="306" rx="310" ry="185" transform="rotate(9 460 306)" stroke="rgba(194, 148, 56, 0.22)" stroke-width="1"/>
+            <circle cx="132" cy="348" r="4.5" fill="#c29438" opacity="0.65"/>
+            <circle cx="786" cy="248" r="4" fill="#d9b15f" opacity="0.65"/>
+            <circle cx="628" cy="494" r="5" fill="#c29438" opacity="0.55"/>
+          </svg>
+
+          <!-- Centered Astronaut + Headline -->
           <div class="services-orbit-center">
+            <div class="services-astronaut-wrap" id="servicesAstronaut">
+              <img src="./assets/services-astronaut.png" alt="" />
+            </div>
             <h2 class="services-orbit-headline" id="servicesHeadline">
-              <span class="services-word">Explore</span>
-              <span class="services-word">the</span>
-              <span class="services-word">Digital</span>
-              <span class="services-word">Services</span>
-              <span class="services-word">We</span>
-              <span class="services-word">Offer</span>
+              <span class="services-headline-line">
+                <span class="services-word">Explore</span>
+                <span class="services-word">the</span>
+                <span class="services-word">Digital</span>
+              </span>
+              <span class="services-headline-line">
+                <span class="services-word">Services</span>
+                <span class="services-word">We</span>
+                <span class="services-word">Offer</span>
+              </span>
             </h2>
           </div>
 
@@ -7907,7 +8140,7 @@
 
           <!-- 5. React (official blue atom logo) -->
           <div class="tech-item">
-            <svg width="30" height="28" viewBox="0 0 841.9 595.3" xmlns="http://www.w3.org/2000/svg">
+            <svg class="tech-react-logo" width="44" height="40" viewBox="0 0 841.9 595.3" xmlns="http://www.w3.org/2000/svg">
               <g fill="#61DAFB">
                 <path d="M666.3 296.5c0-32.5-40.7-63.3-103.1-82.4 14.4-63.6 8-114.2-20.2-130.4-6.5-3.8-14.1-5.6-22.4-5.6v22.3c4.6 0 8.3.9 11.4 2.6 13.6 7.8 19.5 37.5 14.9 75.7-1.1 9.4-2.9 19.3-5.1 29.4-19.6-4.8-41-8.5-63.5-10.9-13.5-18.5-27.5-35.3-41.6-50 32.6-30.3 63.2-46.9 84-46.9V78c-27.5 0-63.5 19.6-99.9 53.6-36.4-33.8-72.4-53.2-99.9-53.2v22.3c20.7 0 51.4 16.5 84 46.6-14 14.7-28 31.4-41.3 49.9-22.6 2.4-44 6.1-63.6 11-2.3-10-4-19.7-5.2-29-4.7-38.2 1.1-67.9 14.6-75.8 3-1.8 6.9-2.6 11.5-2.6V78.5c-8.4 0-16 1.8-22.6 5.6-28.1 16.2-34.4 66.7-19.9 130.1-62.2 19.2-102.7 49.9-102.7 82.3 0 32.5 40.7 63.3 103.1 82.4-14.4 63.6-8 114.2 20.2 130.4 6.5 3.8 14.1 5.6 22.5 5.6 27.5 0 63.5-19.6 99.9-53.6 36.4 33.8 72.4 53.2 99.9 53.2 8.4 0 16-1.8 22.6-5.6 28.1-16.2 34.4-66.7 19.9-130.1 62-19.1 102.5-49.9 102.5-82.3zm-130.2-66.7c-3.7 12.9-8.3 26.2-13.5 39.5-4.1-8-8.4-16-13.1-24-4.6-8-9.5-15.8-14.4-23.4 14.2 2.1 27.9 4.7 41 7.9zm-45.8 106.5c-7.8 13.5-15.8 26.3-24.1 38.2-14.9 1.3-30 2-45.2 2-15.1 0-30.2-.7-45-1.9-8.3-11.9-16.4-24.6-24.2-38-7.6-13.1-14.5-26.4-20.8-39.8 6.2-13.4 13.2-26.8 20.7-39.9 7.8-13.5 15.8-26.3 24.1-38.2 14.9-1.3 30-2 45.2-2 15.1 0 30.2.7 45 1.9 8.3 11.9 16.4 24.6 24.2 38 7.6 13.1 14.5 26.4 20.8 39.8-6.3 13.4-13.2 26.8-20.7 39.9zm32.3-13c5.4 13.4 10 26.8 13.8 39.8-13.1 3.2-26.9 5.9-41.2 8 4.9-7.7 9.8-15.6 14.4-23.7 4.6-8 8.9-16.1 13-24.1zM421.2 430c-9.3-9.6-18.6-20.3-27.8-32 9 .4 18.2.7 27.5.7 9.4 0 18.7-.2 27.8-.7-9 11.7-18.3 22.4-27.5 32zm-74.4-58.9c-14.2-2.1-27.9-4.7-41-7.9 3.7-12.9 8.3-26.2 13.5-39.5 4.1 8 8.4 16 13.1 24 4.7 8 9.5 15.8 14.4 23.4zM420.7 163c9.3 9.6 18.6 20.3 27.8 32-9-.4-18.2-.7-27.5-.7-9.4 0-18.7.2-27.8.7 9-11.7 18.3-22.4 27.5-32zm-74 58.9c-4.9 7.7-9.8 15.6-14.4 23.7-4.6 8-8.9 16.1-13 24.1-5.4-13.4-10-26.8-13.8-39.8 13.1-3.1 26.9-5.8 41.2-7.9zm-90.5 125.2c-35.4-15.1-58.3-34.9-58.3-50.6 0-15.7 22.9-35.6 58.3-50.6 8.6-3.7 18-7 27.7-10.1 5.7 19.6 13.2 40 22.5 60.9-9.2 20.8-16.6 41.1-22.2 60.6-9.9-3.1-19.3-6.5-28-10.2zM310 490c-13.6-7.8-19.5-37.5-14.9-75.7 1.1-9.4 2.9-19.3 5.1-29.4 19.6 4.8 41 8.5 63.5 10.9 13.5 18.5 27.5 35.3 41.6 50-32.6 30.3-63.2 46.9-84 46.9-4.5-.1-8.3-1-11.3-2.7zm237.2-76.2c4.7 38.2-1.1 67.9-14.6 75.8-3 1.8-6.9 2.6-11.5 2.6-20.7 0-51.4-16.5-84-46.6 14-14.7 28-31.4 41.3-49.9 22.6-2.4 44-6.1 63.6-11 2.3 10.1 4.1 19.8 5.2 29.1zm38.5-66.7c-8.6 3.7-18 7-27.7 10.1-5.7-19.6-13.2-40-22.5-60.9 9.2-20.8 16.6-41.1 22.2-60.6 9.9 3.1 19.3 6.5 28.1 10.2 35.4 15.1 58.3 34.9 58.3 50.6-.1 15.7-23 35.6-58.4 50.6zM320.8 78.4z"/>
                 <circle cx="420.9" cy="296.5" r="45.7"/>
@@ -8117,7 +8350,6 @@
         <div class="impact-header-wrap" id="impactHeaderWrap">
           <h2 class="impact-title">Our Impact<br>in Numbers</h2>
           <p class="impact-sub">Measurable results across industries, platforms, and high-performing digital launches.</p>
-          <div class="impact-header-dots" aria-hidden="true"><span></span><span></span></div>
         </div>
 
         <div class="impact-cards-grid" id="impactCardsGrid">
@@ -8245,81 +8477,162 @@
        ------------------------------------------- -->
   <section class="industries-section" id="industries">
     <div class="industries-sticky-viewport">
-      <div class="container">
+      <div class="industries-dot-bg" aria-hidden="true"></div>
+      <div class="industries-ambient-glow" aria-hidden="true"></div>
 
+      <div class="container">
         <!-- Centered Header & Subheading -->
         <div class="industries-header-wrap">
-          <div class="section-lined-header" style="margin-bottom: 12px;">
-            <span class="header-title" id="industriesHeadingTitle">
-              <span class="industries-word">Industries</span>
-              <span class="industries-word">We</span>
-              <span class="industries-word">Build</span>
-              <span class="industries-word">For</span>
-            </span>
+          <div class="section-lined-header" style="margin-bottom: 10px;">
+            <span class="header-title" id="industriesHeadingTitle">Industries We Build For</span>
           </div>
           <p class="industries-sub" id="industriesSubText">Tailored digital experiences engineered for high-trust, fast-growing sectors.</p>
         </div>
 
-        <!-- 3x2 Liquid Glass Cards Grid (6 Core Industries) -->
-        <div class="industries-glass-grid" id="industriesGlassGrid">
+        <!-- Unified Stacked Cards Stage -->
+        <div class="industries-stack-stage" id="industriesStackStage">
 
           <!-- 01. Healthcare & Homeopathy -->
-          <div class="industry-glass-card">
-            <span class="liquid-glass-sheen" aria-hidden="true"></span>
-            <div class="industry-glass-inner">
-              <span class="industry-card-num">01</span>
-              <h3 class="industry-card-title">Healthcare &amp; Homeopathy</h3>
-              <p class="industry-card-desc">Patient-first clinic portals, appointment flows, and trusted medical &amp; homeopathy brands built for clarity.</p>
+          <div class="industry-stack-card" data-stack-index="0" style="z-index: 10;">
+            <div class="industry-card-top">
+              <div class="industry-card-eyebrow"><span>01</span></div>
+            </div>
+            <div class="industry-card-middle">
+              <div class="industry-card-watermark" aria-hidden="true">Healthcare</div>
+              <h3 class="industry-stack-heading">Healthcare &amp; Homeopathy</h3>
+              <div class="industry-links-wrap">
+                <div class="industry-links-row">
+                  <a href="https://www.reckeweg-india.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Dr. Reckeweg</a>
+                  <a href="https://zydushospitals.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Zydus Hospitals</a>
+                  <a href="https://specialityhomeopathy.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Speciality Homeopathy</a>
+                  <a href="https://drharshilshah.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Dr. Harshil Shah</a>
+                </div>
+                <div class="industry-links-row">
+                  <a href="https://hevertindia.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Hevert India</a>
+                  <a href="https://felkeremedies.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Felke Remedies</a>
+                  <a href="https://www.dishantayurvedic.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Dishant Ayurvedic</a>
+                  <a href="https://www.setucdc.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Setu CDC</a>
+                </div>
+              </div>
+            </div>
+            <div class="industry-card-bottom">
+              <p class="industry-card-subdesc">Patient-first clinic portals, appointment flows, and trusted medical &amp; homeopathy brands built for clarity.</p>
+              <div class="industry-bottom-glow-bar" aria-hidden="true"></div>
             </div>
           </div>
 
           <!-- 02. D2C, Food & E-commerce -->
-          <div class="industry-glass-card">
-            <span class="liquid-glass-sheen" aria-hidden="true"></span>
-            <div class="industry-glass-inner">
-              <span class="industry-card-num">02</span>
-              <h3 class="industry-card-title">D2C, Food &amp; E-commerce</h3>
-              <p class="industry-card-desc">Lightning-fast storefronts, frictionless checkouts, and retention-focused online retail experiences.</p>
+          <div class="industry-stack-card" data-stack-index="1" style="z-index: 11;">
+            <div class="industry-card-top">
+              <div class="industry-card-eyebrow"><span>02</span></div>
+            </div>
+            <div class="industry-card-middle">
+              <div class="industry-card-watermark" aria-hidden="true">E-commerce</div>
+              <h3 class="industry-stack-heading">D2C, Food &amp; E-commerce</h3>
+              <div class="industry-links-wrap">
+                <div class="industry-links-row">
+                  <a href="https://wandfragrance.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Wand Fragrance</a>
+                  <a href="https://devikrupakidswear.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Devikrupa Kidswear</a>
+                  <a href="https://wellscience.co.uk" target="_blank" rel="noopener noreferrer" class="industry-site-pill">WellScience</a>
+                  <a href="https://guttoogood.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Gut Too Good</a>
+                </div>
+                <div class="industry-links-row">
+                  <a href="https://vioniq.in" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Vioniq</a>
+                  <a href="https://mandapethnics.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Mandap Ethnics</a>
+                  <a href="https://www.celvionglobal.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Celvion</a>
+                </div>
+              </div>
+            </div>
+            <div class="industry-card-bottom">
+              <p class="industry-card-subdesc">Lightning-fast storefronts, frictionless checkouts, and retention-focused online retail experiences.</p>
+              <div class="industry-bottom-glow-bar" aria-hidden="true"></div>
             </div>
           </div>
 
           <!-- 03. Jewellery & Luxury -->
-          <div class="industry-glass-card">
-            <span class="liquid-glass-sheen" aria-hidden="true"></span>
-            <div class="industry-glass-inner">
-              <span class="industry-card-num">03</span>
-              <h3 class="industry-card-title">Jewellery &amp; Luxury</h3>
-              <p class="industry-card-desc">Editorial lookbooks, refined product galleries, and bespoke digital flagships that elevate craft.</p>
+          <div class="industry-stack-card" data-stack-index="2" style="z-index: 12;">
+            <div class="industry-card-top">
+              <div class="industry-card-eyebrow"><span>03</span></div>
+            </div>
+            <div class="industry-card-middle">
+              <div class="industry-card-watermark" aria-hidden="true">Jewellery</div>
+              <h3 class="industry-stack-heading">Jewellery &amp; Luxury</h3>
+              <div class="industry-links-wrap">
+                <div class="industry-links-row">
+                  <a href="https://houseofpushpam.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Pushpam Jewels</a>
+                  <a href="https://pmaurajewels.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">PM Aura Jewels</a>
+                  <a href="https://misajewels.in/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Misa Jewels</a>
+                </div>
+              </div>
+            </div>
+            <div class="industry-card-bottom">
+              <p class="industry-card-subdesc">Editorial lookbooks, refined product galleries, and bespoke digital flagships that elevate craft.</p>
+              <div class="industry-bottom-glow-bar" aria-hidden="true"></div>
             </div>
           </div>
 
           <!-- 04. Education & Services -->
-          <div class="industry-glass-card">
-            <span class="liquid-glass-sheen" aria-hidden="true"></span>
-            <div class="industry-glass-inner">
-              <span class="industry-card-num">04</span>
-              <h3 class="industry-card-title">Education &amp; Services</h3>
-              <p class="industry-card-desc">Authority-driven academy platforms, course funnels, and service portals built to convert leads.</p>
+          <div class="industry-stack-card" data-stack-index="3" style="z-index: 13;">
+            <div class="industry-card-top">
+              <div class="industry-card-eyebrow"><span>04</span></div>
+            </div>
+            <div class="industry-card-middle">
+              <div class="industry-card-watermark" aria-hidden="true">Education</div>
+              <h3 class="industry-stack-heading">Education &amp; Services</h3>
+              <div class="industry-links-wrap">
+                <div class="industry-links-row">
+                  <a href="https://mysterymentor.in" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Mystery Mentor</a>
+                  <a href="https://www.learnandturnvsp.org/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Learn and Turn</a>
+                  <a href="https://koreeximacademy.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Kore Exim Academy</a>
+                </div>
+              </div>
+            </div>
+            <div class="industry-card-bottom">
+              <p class="industry-card-subdesc">Authority-driven academy platforms, course funnels, and service portals built to convert leads.</p>
+              <div class="industry-bottom-glow-bar" aria-hidden="true"></div>
             </div>
           </div>
 
           <!-- 05. Industrial & Corporate -->
-          <div class="industry-glass-card">
-            <span class="liquid-glass-sheen" aria-hidden="true"></span>
-            <div class="industry-glass-inner">
-              <span class="industry-card-num">05</span>
-              <h3 class="industry-card-title">Industrial &amp; Corporate</h3>
-              <p class="industry-card-desc">Enterprise-grade B2B websites engineered for credibility, scale, and global partner inquiries.</p>
+          <div class="industry-stack-card" data-stack-index="4" style="z-index: 14;">
+            <div class="industry-card-top">
+              <div class="industry-card-eyebrow"><span>05</span></div>
+            </div>
+            <div class="industry-card-middle">
+              <div class="industry-card-watermark" aria-hidden="true">Corporate</div>
+              <h3 class="industry-stack-heading">Industrial &amp; Corporate</h3>
+              <div class="industry-links-wrap">
+                <div class="industry-links-row">
+                  <a href="https://airvionengineers.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Airvion Engineers</a>
+                  <a href="https://sealwellpackaging.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">Sealwell Packaging</a>
+                  <a href="https://sngecoindia.com" target="_blank" rel="noopener noreferrer" class="industry-site-pill">SNG Eco India</a>
+                </div>
+              </div>
+            </div>
+            <div class="industry-card-bottom">
+              <p class="industry-card-subdesc">Enterprise-grade B2B websites engineered for credibility, scale, and global partner inquiries.</p>
+              <div class="industry-bottom-glow-bar" aria-hidden="true"></div>
             </div>
           </div>
 
           <!-- 06. Events & Entertainment -->
-          <div class="industry-glass-card">
-            <span class="liquid-glass-sheen" aria-hidden="true"></span>
-            <div class="industry-glass-inner">
-              <span class="industry-card-num">06</span>
-              <h3 class="industry-card-title">Events &amp; Entertainment</h3>
-              <p class="industry-card-desc">High-energy event showcases, seamless ticketing flows, and memorable digital brand experiences.</p>
+          <div class="industry-stack-card" data-stack-index="5" style="z-index: 15;">
+            <div class="industry-card-top">
+              <div class="industry-card-eyebrow"><span>06</span></div>
+            </div>
+            <div class="industry-card-middle">
+              <div class="industry-card-watermark" aria-hidden="true">Events</div>
+              <h3 class="industry-stack-heading">Events &amp; Entertainment</h3>
+              <div class="industry-links-wrap">
+                <div class="industry-links-row">
+                  <a href="https://genzatri.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">GENZATRI</a>
+                  <a href="https://www.gplusevents.com/" target="_blank" rel="noopener noreferrer" class="industry-site-pill">G Plus (OTT)</a>
+                </div>
+              </div>
+            </div>
+            <div class="industry-card-bottom">
+              <p class="industry-card-subdesc">High-energy event showcases, seamless ticketing flows, and memorable digital brand experiences.</p>
+              <div class="industry-bottom-glow-bar" aria-hidden="true"></div>
             </div>
           </div>
 
@@ -8333,51 +8646,74 @@
        SECTION 7: OUR WEBSITE DEVELOPMENT PROCESS
        ------------------------------------------- -->
   <section class="process-section" id="process">
-    <div class="process-sticky-viewport" id="processStickyViewport">
-
-      <!-- Part 1: Split Editorial Intro -->
-      <div class="process-intro-panel" id="processIntroPanel">
-        <h2 class="process-intro-heading">
-          Our Website<br><span>Development</span> Process
-        </h2>
-        <p class="process-intro-copy">
-          Every website should feel effortless. We craft each build through six focused stages—from strategy and wireframes to design, engineering, and launch.
+    <div class="container">
+      <div class="process-journey-header">
+        <div class="section-lined-header" style="margin-bottom: 12px;">
+          <span class="header-title">Our Website Development Process</span>
+        </div>
+        <p class="process-journey-sub">
+          A clear, step-by-step journey—from initial discovery and wireframing to custom design, engineering, and launch.
         </p>
       </div>
 
-      <!-- Part 2: Vertical 3D-Tilted Kinetic Step Reel (Typography Only) -->
-      <div class="process-reel-stage" id="processReelStage">
-
-        <div class="process-reel-item" data-reel-index="0">
-          <span class="process-reel-step-num">01</span>
-          <h3 class="process-reel-title">Discovery &amp; Strategy</h3>
+      <div class="process-journey-wrap" id="processJourneyWrap">
+        <div class="process-journey-track" aria-hidden="true">
+          <div class="process-journey-fill" id="processJourneyFill"></div>
         </div>
 
-        <div class="process-reel-item" data-reel-index="1">
-          <span class="process-reel-step-num">02</span>
-          <h3 class="process-reel-title">Planning &amp; Wireframing</h3>
+        <div class="process-journey-step" data-journey-step>
+          <div class="process-journey-card">
+            <span class="process-journey-kicker">Step 01</span>
+            <h3 class="process-journey-title">Discovery &amp; Strategy</h3>
+            <p class="process-journey-desc">We understand your business goals, target audience, and competitors to map out a clear conversion-focused digital strategy.</p>
+          </div>
+          <div class="process-journey-node">01</div>
         </div>
 
-        <div class="process-reel-item" data-reel-index="2">
-          <span class="process-reel-step-num">03</span>
-          <h3 class="process-reel-title">UI / UX Design</h3>
+        <div class="process-journey-step" data-journey-step>
+          <div class="process-journey-card">
+            <span class="process-journey-kicker">Step 02</span>
+            <h3 class="process-journey-title">Planning &amp; Wireframing</h3>
+            <p class="process-journey-desc">We structure the sitemap, page hierarchy, and user flows so visitors move effortlessly from curiosity to inquiry.</p>
+          </div>
+          <div class="process-journey-node">02</div>
         </div>
 
-        <div class="process-reel-item" data-reel-index="3">
-          <span class="process-reel-step-num">04</span>
-          <h3 class="process-reel-title">Development</h3>
+        <div class="process-journey-step" data-journey-step>
+          <div class="process-journey-card">
+            <span class="process-journey-kicker">Step 03</span>
+            <h3 class="process-journey-title">UI / UX Design</h3>
+            <p class="process-journey-desc">We craft bespoke, high-trust visual interfaces with cohesive typography, brand colors, and interactive polish.</p>
+          </div>
+          <div class="process-journey-node">03</div>
         </div>
 
-        <div class="process-reel-item" data-reel-index="4">
-          <span class="process-reel-step-num">05</span>
-          <h3 class="process-reel-title">Testing &amp; Optimisation</h3>
+        <div class="process-journey-step" data-journey-step>
+          <div class="process-journey-card">
+            <span class="process-journey-kicker">Step 04</span>
+            <h3 class="process-journey-title">Development</h3>
+            <p class="process-journey-desc">We bring the design to life with clean, responsive, fast-loading code across Shopify, WordPress, Wix Studio, Webflow, or React.</p>
+          </div>
+          <div class="process-journey-node">04</div>
         </div>
 
-        <div class="process-reel-item" data-reel-index="5">
-          <span class="process-reel-step-num">06</span>
-          <h3 class="process-reel-title">Launch &amp; Support</h3>
+        <div class="process-journey-step" data-journey-step>
+          <div class="process-journey-card">
+            <span class="process-journey-kicker">Step 05</span>
+            <h3 class="process-journey-title">Testing &amp; Optimisation</h3>
+            <p class="process-journey-desc">Every page goes through cross-device QA, speed tuning, Core Web Vitals checks, and technical SEO verification.</p>
+          </div>
+          <div class="process-journey-node">05</div>
         </div>
 
+        <div class="process-journey-step" data-journey-step>
+          <div class="process-journey-card">
+            <span class="process-journey-kicker">Step 06</span>
+            <h3 class="process-journey-title">Launch &amp; Support</h3>
+            <p class="process-journey-desc">We handle smooth domain deployment and stay by your side with ongoing updates, performance monitoring, and support.</p>
+          </div>
+          <div class="process-journey-node">06</div>
+        </div>
       </div>
     </div>
   </section>
@@ -8809,164 +9145,44 @@
        ------------------------------------------- -->
   <section class="reviews-section" id="reviews">
     <div class="reviews-sticky-viewport">
-      <div class="container">
+      <div class="reviews-dot-bg" aria-hidden="true"></div>
 
-        <!-- Header & Rating Pill -->
-        <div class="reviews-header-wrap">
-          <div class="section-lined-header" style="margin-bottom: 10px;">
-            <span class="header-title" id="reviewsHeadingTitle">
-              <span class="reviews-word">Client</span>
-              <span class="reviews-word">Reviews</span>
-            </span>
-          </div>
-          <div class="reviews-badge-wrap" id="reviewsSubWrap">
-            <div class="google-rating-summary">
-              <div class="google-g">
-                <svg width="18" height="18" viewBox="0 0 24 24">
-                  <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
-                  <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/>
-                  <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
-                  <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
-                </svg>
+      <!-- Editorial Split Header + Google Rating Pill -->
+      <div class="reviews-top-container">
+        <div class="reviews-split-header">
+          <h2 class="reviews-main-heading" id="reviewsHeadingTitle">
+            Client<br><span>Reviews</span>
+          </h2>
+
+          <div class="reviews-header-right">
+            <p class="reviews-header-copy">
+              Real experiences and genuine feedback from founders, clinics, and D2C brands we've partnered with.
+            </p>
+            <div class="reviews-google-pill">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/>
+                <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+                <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+              </svg>
+              <div>
+                <div class="reviews-google-pill-score">
+                  <span>5.0</span>
+                  <span class="reviews-google-pill-stars">★★★★★</span>
+                </div>
+                <div class="reviews-google-pill-sub">5.0 Rating on Google Reviews</div>
               </div>
-              <div class="rating-stars">★ ★ ★ ★ ★</div>
-              <div class="rating-info">5.0 Rating on Google Reviews</div>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- 3-Column Masonry Liquid Glass Grid -->
-        <div class="reviews-masonry-grid" id="reviewsMasonryGrid">
-
-          <!-- Column 1 -->
-          <div class="reviews-col">
-            <div class="review-glass-card">
-              <span class="liquid-glass-sheen" aria-hidden="true"></span>
-              <div class="review-glass-inner">
-                <div class="review-card-top">
-                  <div class="review-card-user">
-                    <div class="review-card-avatar">HM</div>
-                    <div>
-                      <div class="review-card-name">Hiral Master</div>
-                      <div class="review-card-role">Dishant Ayurvedic</div>
-                    </div>
-                  </div>
-                  <div class="review-card-source" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-                  </div>
-                </div>
-                <p class="review-card-quote">Working with White Ink was transformative for Dishant Ayurvedic. They evolved our brand from a B2B manufacturer into a vibrant B2C e-commerce store with seamless checkout. Their dedication is exceptional!</p>
-                <div class="review-card-stars">★★★★★</div>
-              </div>
-            </div>
-
-            <div class="review-glass-card">
-              <span class="liquid-glass-sheen" aria-hidden="true"></span>
-              <div class="review-glass-inner">
-                <div class="review-card-top">
-                  <div class="review-card-user">
-                    <div class="review-card-avatar">DK</div>
-                    <div>
-                      <div class="review-card-name">Devikrupa Kidswear</div>
-                      <div class="review-card-role">Kidswear Brand</div>
-                    </div>
-                  </div>
-                  <div class="review-card-source" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-                  </div>
-                </div>
-                <p class="review-card-quote">Delivered a vibrant, super-fast e-commerce store with zero hassle and great mobile UX.</p>
-                <div class="review-card-stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Column 2 -->
-          <div class="reviews-col">
-            <div class="review-glass-card">
-              <span class="liquid-glass-sheen" aria-hidden="true"></span>
-              <div class="review-glass-inner">
-                <div class="review-card-top">
-                  <div class="review-card-user">
-                    <div class="review-card-avatar">KG</div>
-                    <div>
-                      <div class="review-card-name">Karan Goswami</div>
-                      <div class="review-card-role">Web Developer</div>
-                    </div>
-                  </div>
-                  <div class="review-card-source" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-                  </div>
-                </div>
-                <p class="review-card-quote">Creative strategy, clean frontend aesthetics, and sharp attention to detail. Consistently produces fast-loading websites.</p>
-                <div class="review-card-stars">★★★★★</div>
-              </div>
-            </div>
-
-            <div class="review-glass-card">
-              <span class="liquid-glass-sheen" aria-hidden="true"></span>
-              <div class="review-glass-inner">
-                <div class="review-card-top">
-                  <div class="review-card-user">
-                    <div class="review-card-avatar">HS</div>
-                    <div>
-                      <div class="review-card-name">Dr. Harshil Shah</div>
-                      <div class="review-card-role">Orthopaedic Surgeon</div>
-                    </div>
-                  </div>
-                  <div class="review-card-source" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-                  </div>
-                </div>
-                <p class="review-card-quote">Clean, patient-friendly interface and flawless appointment booking integration. Delivered on schedule with great care.</p>
-                <div class="review-card-stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Column 3 -->
-          <div class="reviews-col">
-            <div class="review-glass-card">
-              <span class="liquid-glass-sheen" aria-hidden="true"></span>
-              <div class="review-glass-inner">
-                <div class="review-card-top">
-                  <div class="review-card-user">
-                    <div class="review-card-avatar">HP</div>
-                    <div>
-                      <div class="review-card-name">House of Pushpam</div>
-                      <div class="review-card-role">Luxury Jewellery Store</div>
-                    </div>
-                  </div>
-                  <div class="review-card-source" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-                  </div>
-                </div>
-                <p class="review-card-quote">Built our luxury e-commerce website with sheer elegance, fast load times, and custom collection filtering.</p>
-                <div class="review-card-stars">★★★★★</div>
-              </div>
-            </div>
-
-            <div class="review-glass-card">
-              <span class="liquid-glass-sheen" aria-hidden="true"></span>
-              <div class="review-glass-inner">
-                <div class="review-card-top">
-                  <div class="review-card-user">
-                    <div class="review-card-avatar">VQ</div>
-                    <div>
-                      <div class="review-card-name">Vioniq Skincare</div>
-                      <div class="review-card-role">D2C Beauty Brand</div>
-                    </div>
-                  </div>
-                  <div class="review-card-source" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
-                  </div>
-                </div>
-                <p class="review-card-quote">From mobile design to a frictionless cart and checkout flow, our conversion rate jumped right after launch. Top-tier work!</p>
-                <div class="review-card-stars">★★★★★</div>
-              </div>
-            </div>
-          </div>
-
+      <!-- 3D Perspective Infinite Carousel Stage -->
+      <div class="reviews-carousel-stage" id="reviewsCarouselStage">
+        <div class="reviews-edge-fade left" aria-hidden="true"></div>
+        <div class="reviews-edge-fade right" aria-hidden="true"></div>
+        <div class="reviews-marquee-track" id="reviewsMarqueeTrack">
+          <!-- Populated seamlessly by JS using our real client reviews -->
         </div>
       </div>
     </div>
@@ -9632,31 +9848,39 @@
 
   </div>
 
-  <!-- Three.js for Section 4 3D WebGL Experience -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-
   <!-- Interactive Scripts: FAQ Toggle, Floating Quote Box, Number Counter & Full-Page Animations -->
   <script>
     // -------------------------------------------
-    // 1. FAQ ACCORDION TOGGLE
+    // 1. FAQ ACCORDION TOGGLE (HOVER + CLICK)
     // -------------------------------------------
-    document.querySelectorAll('.faq-header').forEach(header => {
-      header.addEventListener('click', () => {
-        const item = header.parentElement;
-        const isActive = item.classList.contains('active');
-        
-        // Close other items
-        document.querySelectorAll('.faq-item').forEach(other => {
+    const faqItemEls = Array.from(document.querySelectorAll('.faq-item'));
+    faqItemEls.forEach(item => {
+      const header = item.querySelector('.faq-header');
+      const openItem = () => {
+        faqItemEls.forEach(other => {
           if (other !== item) other.classList.remove('active');
         });
+        item.classList.add('active');
+      };
 
-        // Toggle current item
-        if (!isActive) {
-          item.classList.add('active');
-        } else {
-          item.classList.remove('active');
-        }
+      item.addEventListener('mouseenter', openItem);
+      item.addEventListener('mouseleave', () => {
+        item.classList.remove('active');
       });
+
+      if (header) {
+        header.addEventListener('click', () => {
+          const isActive = item.classList.contains('active');
+          faqItemEls.forEach(other => {
+            if (other !== item) other.classList.remove('active');
+          });
+          if (!isActive) {
+            item.classList.add('active');
+          } else {
+            item.classList.remove('active');
+          }
+        });
+      }
     });
 
     // -------------------------------------------
@@ -10002,6 +10226,7 @@ Could you please share pricing and project details? Thank you!`;
     const servicesSmokeLeft = document.getElementById('servicesSmokeLeft');
     const servicesSmokeRight = document.getElementById('servicesSmokeRight');
     const servicesHeadlineEl = document.getElementById('servicesHeadline');
+    const servicesAstronautEl = document.getElementById('servicesAstronaut');
     const servicesWords = Array.from(document.querySelectorAll('#servicesHeadline .services-word'));
     if (servicesSection && servicesOrbitStage) {
       const orbitSlots = Array.from(servicesOrbitStage.querySelectorAll('.service-orbit-slot'));
@@ -10179,8 +10404,8 @@ Could you please share pricing and project details? Thank you!`;
           }
 
           const rad = (angleDeg * Math.PI) / 180;
-          const x = Math.cos(rad) * r;
-          const y = Math.sin(rad) * r * 0.86;
+          const x = Math.cos(rad) * r * 1.24;
+          const y = Math.sin(rad) * r * 0.82;
           const depthNorm = Math.sin(rad); // -1 (back/top) to +1 (front/bottom)
           const z = depthNorm * 95;
           const depthScale = 0.88 + (depthNorm + 1) * 0.08;
@@ -10201,18 +10426,26 @@ Could you please share pricing and project details? Thank you!`;
         latestScrollProgress = p;
         latestEnterEase = enterEase;
 
-        // Slow blur-out of Services headline at end (0.76 -> 0.94), then seamless cross-fade to Section 3
+        // Slow blur-out of Services headline & astronaut at end (0.76 -> 0.94), then seamless cross-fade to Section 3
         if (servicesHeadlineEl) {
           if (prefersReducedMotion || p <= 0.76) {
             servicesHeadlineEl.style.opacity = '';
             servicesHeadlineEl.style.filter = '';
             servicesHeadlineEl.style.transform = '';
+            if (servicesAstronautEl) {
+              servicesAstronautEl.style.opacity = enterEase.toFixed(3);
+              servicesAstronautEl.style.filter = '';
+            }
           } else {
             const ht = Math.min(1, Math.max(0, (p - 0.76) / 0.18));
             const hEase = ht * ht * (3 - 2 * ht);
             servicesHeadlineEl.style.opacity = (1 - hEase).toFixed(3);
             servicesHeadlineEl.style.filter = `blur(${(hEase * 14).toFixed(1)}px)`;
             servicesHeadlineEl.style.transform = `scale(${(1 - hEase * 0.06).toFixed(3)})`;
+            if (servicesAstronautEl) {
+              servicesAstronautEl.style.opacity = (1 - hEase).toFixed(3);
+              servicesAstronautEl.style.filter = `blur(${(hEase * 14).toFixed(1)}px)`;
+            }
           }
         }
 
@@ -10273,317 +10506,6 @@ Could you please share pricing and project details? Thank you!`;
         }
       });
 
-      // -------------------------------------------
-      // 2B-3D. THREE.JS 3D WEBGL GYROSCOPE & PARTICLES
-      // -------------------------------------------
-      const canvas3d = document.getElementById('services3dCanvas');
-      if (canvas3d && typeof THREE !== 'undefined' && !prefersReducedMotion) {
-        let renderer = null;
-        let scene = null;
-        let camera = null;
-        let animFrameId = null;
-        let isSectionVisible = false;
-        let isContextLost = false;
-        const disposables = [];
-
-        const trackDisposable = (obj) => {
-          disposables.push(obj);
-          return obj;
-        };
-
-        const createGlowSpriteTexture = () => {
-          const texCanvas = document.createElement('canvas');
-          texCanvas.width = 64;
-          texCanvas.height = 64;
-          const ctx = texCanvas.getContext('2d');
-          const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-          grad.addColorStop(0, 'rgba(255, 240, 195, 1)');
-          grad.addColorStop(0.35, 'rgba(212, 168, 72, 0.75)');
-          grad.addColorStop(1, 'rgba(194, 148, 56, 0)');
-          ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, 64, 64);
-          const texture = new THREE.CanvasTexture(texCanvas);
-          return trackDisposable(texture);
-        };
-
-        const init3DScene = () => {
-          try {
-            const isMobile = /iPhone|iPad|Android/i.test(navigator.userAgent) || window.innerWidth <= 768;
-            renderer = new THREE.WebGLRenderer({
-              canvas: canvas3d,
-              alpha: true,
-              antialias: !isMobile,
-              powerPreference: 'high-performance'
-            });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 2));
-            renderer.setSize(canvas3d.clientWidth || window.innerWidth, canvas3d.clientHeight || window.innerHeight, false);
-
-            scene = new THREE.Scene();
-            const aspect = (canvas3d.clientWidth || window.innerWidth) / (canvas3d.clientHeight || window.innerHeight);
-            camera = new THREE.PerspectiveCamera(42, aspect, 0.1, 100);
-            camera.position.set(0, 0.25, 7.2);
-
-            // Lighting
-            const ambient = new THREE.AmbientLight(0xfff6e5, 0.75);
-            scene.add(ambient);
-
-            const keyLight = new THREE.DirectionalLight(0xfff2d6, 1.35);
-            keyLight.position.set(5, 6, 6);
-            scene.add(keyLight);
-
-            const rimLight = new THREE.DirectionalLight(0xd9a84e, 0.95);
-            rimLight.position.set(-5, -4, 4);
-            scene.add(rimLight);
-
-            const coreLight = new THREE.PointLight(0xe6be68, 1.4, 8);
-            coreLight.position.set(0, 0, 0.6);
-            scene.add(coreLight);
-
-            // Gyroscope Rig
-            const rig = new THREE.Group();
-            scene.add(rig);
-
-            const goldMat1 = trackDisposable(new THREE.MeshStandardMaterial({
-              color: 0xc99a3e,
-              metalness: 0.85,
-              roughness: 0.24
-            }));
-            const goldMat2 = trackDisposable(new THREE.MeshStandardMaterial({
-              color: 0xe2c170,
-              metalness: 0.88,
-              roughness: 0.2
-            }));
-            const goldMat3 = trackDisposable(new THREE.MeshStandardMaterial({
-              color: 0xa87a24,
-              metalness: 0.82,
-              roughness: 0.28
-            }));
-
-            const ring1 = new THREE.Mesh(
-              trackDisposable(new THREE.TorusGeometry(2.45, 0.024, 16, 110)),
-              goldMat1
-            );
-            ring1.rotation.x = 0.42;
-            ring1.rotation.y = 0.25;
-            rig.add(ring1);
-
-            const ring2 = new THREE.Mesh(
-              trackDisposable(new THREE.TorusGeometry(1.98, 0.018, 16, 96)),
-              goldMat2
-            );
-            ring2.rotation.x = -0.65;
-            ring2.rotation.y = 0.55;
-            rig.add(ring2);
-
-            const ring3 = new THREE.Mesh(
-              trackDisposable(new THREE.TorusGeometry(1.52, 0.014, 14, 84)),
-              goldMat3
-            );
-            ring3.rotation.x = 0.85;
-            ring3.rotation.z = 0.4;
-            rig.add(ring3);
-
-            // Central 3D Wireframe + Core Crystal
-            const wireMat = trackDisposable(new THREE.MeshBasicMaterial({
-              color: 0xc29438,
-              wireframe: true,
-              transparent: true,
-              opacity: 0.24
-            }));
-            const outerCrystal = new THREE.Mesh(
-              trackDisposable(new THREE.IcosahedronGeometry(0.76, 1)),
-              wireMat
-            );
-            rig.add(outerCrystal);
-
-            const coreMat = trackDisposable(new THREE.MeshStandardMaterial({
-              color: 0xf7e3ad,
-              emissive: 0xc29438,
-              emissiveIntensity: 0.32,
-              metalness: 0.65,
-              roughness: 0.18,
-              flatShading: true
-            }));
-            const innerCrystal = new THREE.Mesh(
-              trackDisposable(new THREE.IcosahedronGeometry(0.42, 0)),
-              coreMat
-            );
-            rig.add(innerCrystal);
-
-            // 6 Orbiting 3D Nodes
-            const nodeGeo = trackDisposable(new THREE.SphereGeometry(0.068, 16, 16));
-            const nodesGroup = new THREE.Group();
-            const nodes = [];
-            for (let i = 0; i < 6; i++) {
-              const angle = (i * Math.PI * 2) / 6;
-              const node = new THREE.Mesh(nodeGeo, i % 2 === 0 ? goldMat2 : goldMat1);
-              node.position.set(Math.cos(angle) * 2.45, Math.sin(angle) * 2.45, 0);
-              nodesGroup.add(node);
-              nodes.push(node);
-            }
-            ring1.add(nodesGroup);
-
-            // Volumetric Golden Dust Particles
-            const particleCount = isMobile ? 65 : 130;
-            const particlePositions = new Float32Array(particleCount * 3);
-            for (let i = 0; i < particleCount; i++) {
-              const r = 1.6 + Math.random() * 3.6;
-              const theta = Math.random() * Math.PI * 2;
-              const phi = (Math.random() - 0.5) * Math.PI;
-              particlePositions[i * 3] = Math.cos(theta) * Math.cos(phi) * r;
-              particlePositions[i * 3 + 1] = Math.sin(phi) * r * 0.75;
-              particlePositions[i * 3 + 2] = Math.sin(theta) * Math.cos(phi) * r * 0.65;
-            }
-            const particleGeo = trackDisposable(new THREE.BufferGeometry());
-            particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
-            const particleMat = trackDisposable(new THREE.PointsMaterial({
-              size: isMobile ? 0.12 : 0.1,
-              map: createGlowSpriteTexture(),
-              transparent: true,
-              opacity: 0.65,
-              depthWrite: false,
-              blending: THREE.AdditiveBlending
-            }));
-            const particles = new THREE.Points(particleGeo, particleMat);
-            scene.add(particles);
-
-            // Pointer Parallax
-            let targetMouseX = 0;
-            let targetMouseY = 0;
-            let currentMouseX = 0;
-            let currentMouseY = 0;
-
-            const onPointerMove = (e) => {
-              targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
-              targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
-            };
-            window.addEventListener('pointermove', onPointerMove, { passive: true });
-
-            const onResize = () => {
-              if (!renderer || !camera || isContextLost) return;
-              const w = canvas3d.clientWidth || window.innerWidth;
-              const h = canvas3d.clientHeight || window.innerHeight;
-              camera.aspect = w / Math.max(1, h);
-              camera.updateProjectionMatrix();
-              renderer.setSize(w, h, false);
-            };
-            window.addEventListener('resize', onResize, { passive: true });
-
-            canvas3d.classList.add('is-ready');
-
-            const clock = new THREE.Clock();
-            const animate3D = () => {
-              if (!isSectionVisible || isContextLost) {
-                animFrameId = null;
-                return;
-              }
-              animFrameId = requestAnimationFrame(animate3D);
-
-              const t = clock.getElapsedTime();
-              const p = latestScrollProgress;
-
-              // Smooth mouse parallax
-              currentMouseX += (targetMouseX - currentMouseX) * 0.05;
-              currentMouseY += (targetMouseY - currentMouseY) * 0.05;
-
-              // Scroll-driven scale & fade
-              const emergeScale = p < EMERGE_END
-                ? 0.42 + 0.58 * (p / EMERGE_END)
-                : (p > ORBIT_END ? Math.max(0.28, 1 - (p - ORBIT_END) / (COLLECT_END - ORBIT_END) * 0.72) : 1);
-              const finalScale = emergeScale * (isMobile ? 0.72 : 1);
-              rig.scale.setScalar(finalScale);
-
-              // Scroll-driven + continuous 3D rotation
-              const scrollSpin = p * Math.PI * 3.2;
-              rig.rotation.y = scrollSpin * 0.45 + currentMouseX * 0.32 + t * 0.08;
-              rig.rotation.x = Math.sin(p * Math.PI) * 0.28 - currentMouseY * 0.24;
-
-              ring1.rotation.z = t * 0.16 + scrollSpin * 0.3;
-              ring2.rotation.y = -t * 0.22 - scrollSpin * 0.4;
-              ring3.rotation.x = t * 0.26 + scrollSpin * 0.5;
-
-              outerCrystal.rotation.y = -t * 0.25 - scrollSpin * 0.2;
-              outerCrystal.rotation.x = t * 0.15;
-              innerCrystal.rotation.y = t * 0.45 + scrollSpin * 0.4;
-              innerCrystal.rotation.z = t * 0.3;
-
-              // Pulse boost on service card click
-              if (pulseBoost > 0.005) {
-                pulseBoost *= 0.92;
-                coreMat.emissiveIntensity = 0.32 + pulseBoost * 0.85;
-                innerCrystal.scale.setScalar(1 + pulseBoost * 0.28);
-              } else {
-                coreMat.emissiveIntensity = 0.32 + Math.sin(t * 2) * 0.06;
-                innerCrystal.scale.setScalar(1);
-              }
-
-              // Camera dolly with scroll
-              const camZ = 7.5 - Math.sin(Math.min(1, p / 0.88) * Math.PI) * 1.15;
-              camera.position.z = camZ;
-              camera.position.x = currentMouseX * 0.35;
-              camera.position.y = 0.2 - currentMouseY * 0.25;
-              camera.lookAt(0, 0, 0);
-
-              particles.rotation.y = t * 0.04 + scrollSpin * 0.12;
-              particles.rotation.x = Math.sin(t * 0.2) * 0.06;
-
-              renderer.render(scene, camera);
-            };
-
-            const startLoop = () => {
-              if (!animFrameId && isSectionVisible && !isContextLost) {
-                clock.start();
-                animate3D();
-              }
-            };
-
-            // Pause WebGL loop when section is off-screen
-            if ('IntersectionObserver' in window) {
-              const observer = new IntersectionObserver((entries) => {
-                isSectionVisible = entries.some((entry) => entry.isIntersecting);
-                if (isSectionVisible) {
-                  startLoop();
-                }
-              }, { threshold: 0.02 });
-              observer.observe(servicesSection);
-            } else {
-              isSectionVisible = true;
-              startLoop();
-            }
-
-            // WebGL context loss & restore handling
-            canvas3d.addEventListener('webglcontextlost', (e) => {
-              e.preventDefault();
-              isContextLost = true;
-              canvas3d.classList.remove('is-ready');
-              if (animFrameId) {
-                cancelAnimationFrame(animFrameId);
-                animFrameId = null;
-              }
-            });
-
-            canvas3d.addEventListener('webglcontextrestored', () => {
-              isContextLost = false;
-              canvas3d.classList.add('is-ready');
-              startLoop();
-            });
-
-            // Cleanup on unload
-            window.addEventListener('beforeunload', () => {
-              if (animFrameId) cancelAnimationFrame(animFrameId);
-              disposables.forEach((d) => {
-                if (d && typeof d.dispose === 'function') d.dispose();
-              });
-              if (renderer) renderer.dispose();
-            });
-          } catch (err) {
-            // Graceful fallback to CSS/DOM if WebGL initialization fails
-            canvas3d.style.display = 'none';
-          }
-        };
-
-        init3DScene();
-      }
     }
 
     // -------------------------------------------
@@ -11579,13 +11501,77 @@ Could you please share pricing and project details? Thank you!`;
     };
 
     const initIndustriesSection = () => {
-      initLiquidGlassSection({
-        sectionId: 'industries',
-        gridId: 'industriesGlassGrid',
-        wordSelector: '#industriesHeadingTitle .industries-word',
-        subId: 'industriesSubText',
-        cardSelector: '.industry-glass-card'
-      });
+      const indSection = document.getElementById('industries');
+      const stackStage = document.getElementById('industriesStackStage');
+      if (indSection && stackStage) {
+        const cards = Array.from(stackStage.querySelectorAll('.industry-stack-card'));
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+        const renderIndustriesStack = () => {
+          const isMobile = (window.innerWidth || 1200) <= 820;
+          if (prefersReducedMotion || isMobile) {
+            cards.forEach((card) => {
+              card.style.transform = '';
+              card.style.opacity = '1';
+            });
+            return;
+          }
+
+          const rect = indSection.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          const maxScroll = Math.max(1, indSection.offsetHeight - vh);
+          const p = clamp01(-rect.top / maxScroll);
+
+          const count = cards.length;
+          const transitions = Math.max(1, count - 1);
+          // Leave brief hold at start (0.06) and end (0.94)
+          const usableStart = 0.06;
+          const usableSpan = 0.88;
+          const segLen = usableSpan / transitions;
+
+          cards.forEach((card, idx) => {
+            let yPct = 0;
+            let scale = 1;
+            let opacity = 1;
+
+            // Slide IN over previous card during transition (idx - 1 -> idx)
+            if (idx > 0) {
+              const inStart = usableStart + (idx - 1) * segLen;
+              const inEnd = inStart + segLen * 0.78;
+              const inT = clamp01((p - inStart) / Math.max(0.001, inEnd - inStart));
+              yPct = (1 - inT) * 105;
+            }
+
+            // Scale down & dim as next card (idx + 1) slides over this card
+            if (idx < count - 1) {
+              const outStart = usableStart + idx * segLen;
+              const outEnd = outStart + segLen * 0.78;
+              const outT = clamp01((p - outStart) / Math.max(0.001, outEnd - outStart));
+              scale = 1 - outT * 0.06;
+              opacity = 1 - outT * 0.75;
+            }
+
+            card.style.transform = `translate3d(0, ${yPct.toFixed(2)}%, 0) scale(${scale.toFixed(4)})`;
+            card.style.opacity = opacity.toFixed(3);
+          });
+        };
+
+        let indRafPending = false;
+        const scheduleIndRender = () => {
+          if (indRafPending) return;
+          indRafPending = true;
+          requestAnimationFrame(() => {
+            indRafPending = false;
+            renderIndustriesStack();
+          });
+        };
+
+        window.addEventListener('scroll', scheduleIndRender, { passive: true });
+        window.addEventListener('resize', scheduleIndRender, { passive: true });
+        renderIndustriesStack();
+      }
+
       initLiquidGlassSection({
         sectionId: 'about',
         gridId: 'whyGlassGrid',
@@ -11593,153 +11579,183 @@ Could you please share pricing and project details? Thank you!`;
         subId: 'whySubText',
         cardSelector: '.why-card'
       });
-      initLiquidGlassSection({
-        sectionId: 'reviews',
-        gridId: 'reviewsMasonryGrid',
-        wordSelector: '#reviewsHeadingTitle .reviews-word',
-        subId: 'reviewsSubWrap',
-        cardSelector: '.review-glass-card'
-      });
+
+      // 3D Perspective Infinite Reviews Marquee (using White Ink's own client reviews)
+      const reviewsStage = document.getElementById('reviewsCarouselStage');
+      const reviewsTrack = document.getElementById('reviewsMarqueeTrack');
+      if (reviewsStage && reviewsTrack) {
+        const CLIENT_REVIEWS = [
+          {
+            initials: 'HM',
+            dark: false,
+            name: 'Hiral Master',
+            role: 'Dishant Ayurvedic',
+            quote: 'Working with White Ink was transformative for Dishant Ayurvedic. They evolved our brand from a B2B manufacturer into a vibrant B2C e-commerce store with seamless checkout. Their dedication is exceptional!'
+          },
+          {
+            initials: 'DK',
+            dark: true,
+            name: 'Devikrupa Kidswear',
+            role: 'Kidswear Brand',
+            quote: 'Delivered a vibrant, super-fast e-commerce store with zero hassle and great mobile UX.'
+          },
+          {
+            initials: 'KG',
+            dark: false,
+            name: 'Karan Goswami',
+            role: 'Web Developer',
+            quote: 'Creative strategy, clean frontend aesthetics, and sharp attention to detail. Consistently produces fast-loading websites.'
+          },
+          {
+            initials: 'HS',
+            dark: true,
+            name: 'Dr. Harshil Shah',
+            role: 'Orthopaedic Surgeon',
+            quote: 'Clean, patient-friendly interface and flawless appointment booking integration. Delivered on schedule with great care.'
+          },
+          {
+            initials: 'HP',
+            dark: false,
+            name: 'House of Pushpam',
+            role: 'Luxury Jewellery Store',
+            quote: 'Built our luxury e-commerce website with sheer elegance, fast load times, and custom collection filtering.'
+          },
+          {
+            initials: 'VQ',
+            dark: true,
+            name: 'Vioniq Skincare',
+            role: 'D2C Beauty Brand',
+            quote: 'From mobile design to a frictionless cart and checkout flow, our conversion rate jumped right after launch. Top-tier work!'
+          }
+        ];
+
+        const googleIconSvg = '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.27 21.41 7.34 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.98 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.27 2.59 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>';
+        const checkSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>';
+
+        const tripled = [...CLIENT_REVIEWS, ...CLIENT_REVIEWS, ...CLIENT_REVIEWS];
+        reviewsTrack.innerHTML = tripled.map((rev) => `
+          <article class="review-3d-card">
+            <div>
+              <div class="review-card-top">
+                <div class="review-card-user">
+                  <div class="review-card-avatar${rev.dark ? ' dark' : ''}">${rev.initials}</div>
+                  <div>
+                    <div class="review-card-name">${rev.name}</div>
+                    <div class="review-card-role">${rev.role}</div>
+                  </div>
+                </div>
+                <div class="review-card-source">${googleIconSvg}</div>
+              </div>
+              <div class="review-card-rating-row">
+                <span class="review-card-stars">★★★★★</span>
+                <span class="review-card-score">5.0</span>
+              </div>
+              <p class="review-card-quote">&ldquo;${rev.quote}&rdquo;</p>
+            </div>
+            <div class="review-card-footer">
+              <span class="review-verified-badge">${checkSvg}<span>Verified Client</span></span>
+              <span class="review-source-label">Google Review</span>
+            </div>
+          </article>
+        `).join('');
+
+        let isHovered = false;
+        let currentOffset = 0;
+        const speed = 0.75;
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        reviewsStage.addEventListener('mouseenter', () => { isHovered = true; });
+        reviewsStage.addEventListener('mouseleave', () => { isHovered = false; });
+
+        const cardNodes = Array.from(reviewsTrack.children);
+        const updateReviewsCarousel = () => {
+          const stageRect = reviewsStage.getBoundingClientRect();
+          const centerX = stageRect.left + stageRect.width / 2;
+          const halfTrackW = reviewsTrack.scrollWidth / 3;
+
+          if (!prefersReducedMotion && !isHovered && halfTrackW > 0) {
+            currentOffset += speed;
+            if (currentOffset >= halfTrackW) {
+              currentOffset = currentOffset % halfTrackW;
+            }
+          }
+
+          reviewsTrack.style.transform = `translate3d(-${currentOffset.toFixed(2)}px, 0, 0)`;
+
+          const halfStage = Math.max(1, stageRect.width / 2);
+          cardNodes.forEach((card) => {
+            const cardRect = card.getBoundingClientRect();
+            const cardCenterX = cardRect.left + cardRect.width / 2;
+            const dist = (cardCenterX - centerX) / halfStage;
+            const clampedDist = Math.max(-1.4, Math.min(1.4, dist));
+
+            const rotateY = -clampedDist * 20;
+            const translateZ = -Math.abs(clampedDist) * 45;
+            const scale = Math.max(0.9, 1 - Math.abs(clampedDist) * 0.07);
+            const edgeFade = 1 - Math.max(0, (Math.abs(clampedDist) - 0.85) * 2);
+            const opacity = Math.max(0.22, Math.min(1, edgeFade));
+
+            card.style.transform = `perspective(1100px) rotateY(${rotateY.toFixed(2)}deg) translateZ(${translateZ.toFixed(1)}px) scale(${scale.toFixed(4)})`;
+            card.style.opacity = opacity.toFixed(3);
+          });
+
+          if (!prefersReducedMotion) {
+            requestAnimationFrame(updateReviewsCarousel);
+          }
+        };
+
+        requestAnimationFrame(updateReviewsCarousel);
+      }
     };
 
     // -------------------------------------------
-    // 6C. OUR WEBSITE DEVELOPMENT PROCESS (EDITORIAL INTRO + 3D VERTICAL KINETIC REEL)
+    // 6C. OUR WEBSITE DEVELOPMENT PROCESS (SEQUENTIAL JOURNEY LINE)
     // -------------------------------------------
     const initProcessExplodeSection = () => {
-      const section = document.getElementById('process');
-      const viewport = document.getElementById('processStickyViewport');
-      const introPanel = document.getElementById('processIntroPanel');
-      const reelStage = document.getElementById('processReelStage');
-      if (!section || !viewport || !introPanel || !reelStage) return;
+      const wrap = document.getElementById('processJourneyWrap');
+      const fill = document.getElementById('processJourneyFill');
+      if (!wrap || !fill) return;
 
-      const items = Array.from(reelStage.querySelectorAll('.process-reel-item'));
-      const bgFloaters = Array.from(section.querySelectorAll('.process-bg-floater'));
+      const steps = Array.from(wrap.querySelectorAll('[data-journey-step]'));
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const clamp01 = (v) => Math.min(1, Math.max(0, v));
 
-      let currentP = 0;
-      let targetP = 0;
-      let rafId = null;
-
-      const renderProcessAt = (p) => {
-        const clampedP = clamp01(p);
-        const isMobile = (window.innerWidth || 1200) <= 820;
-
-        if (prefersReducedMotion || isMobile) {
-          viewport.style.opacity = '1';
-          viewport.style.filter = 'none';
-          introPanel.style.opacity = '1';
-          introPanel.style.transform = 'none';
-          introPanel.style.filter = 'none';
-          items.forEach((item) => {
-            item.style.opacity = '1';
-            item.style.transform = '';
-            const logo = item.querySelector('.process-reel-logo');
-            if (logo) logo.style.transform = '';
-          });
-          return;
-        }
-
-        // Subtle drift on ambient background floaters
-        bgFloaters.forEach((fl, idx) => {
-          const dir = idx % 2 === 0 ? 1 : -1;
-          const dy = (clampedP - 0.5) * 60 * dir;
-          const rot = clampedP * 28 * dir;
-          fl.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg)`;
-        });
-
-        // Part 1 (0.00 -> 0.26): Split Editorial Intro fades in, then exits upward with same 3D tilt as reel
-        const introIn = clamp01(clampedP / 0.10);
-        const introInEase = 1 - Math.pow(1 - introIn, 3);
-        const introOut = clamp01((clampedP - 0.16) / 0.10);
-        const introOutEase = introOut * introOut;
-
-        const introOpacity = introInEase * (1 - introOutEase);
-        const introYVh = -introOutEase * 46;
-        const introRotX = introOutEase * 16;
-        const introRotZ = -introOutEase * 2.4;
-        const introScale = 1 - introOutEase * 0.14;
-
-        introPanel.style.opacity = introOpacity.toFixed(3);
-        introPanel.style.filter = 'none';
-        introPanel.style.transform = `perspective(1100px) translate3d(0, ${introYVh.toFixed(2)}vh, 0) rotateX(${introRotX.toFixed(1)}deg) rotateZ(${introRotZ.toFixed(2)}deg) scale(${introScale.toFixed(4)})`;
-
-        // Part 2 (0.22 -> 0.96): Vertical 3D-tilted step reel (bottom -> center -> top)
-        const count = items.length || 6;
-        const reelTrack = clamp01((clampedP - 0.20) / 0.74) * (count - 1);
-        const enterLead = clamp01((clampedP - 0.18) / 0.08);
-        const exitTail = clamp01((clampedP - 0.91) / 0.09);
-
-        items.forEach((item, idx) => {
-          // dist = 0 when this step is centered; +1 below, -1 above
-          const dist = idx - reelTrack;
-          const absDist = Math.abs(dist);
-
-          if (absDist > 1.35) {
-            item.style.opacity = '0';
-            return;
-          }
-
-          const yVh = dist * 46;
-          const rotX = Math.max(-18, Math.min(18, -dist * 16));
-          const rotZ = dist < 0 ? dist * 2.4 : 0;
-          const scale = 1 - Math.min(0.18, absDist * 0.14);
-          let opacity = clamp01(1 - Math.max(0, absDist - 0.25) / 0.95);
-          if (idx === 0) opacity *= enterLead;
-          if (idx === count - 1) opacity *= (1 - exitTail);
-
-          item.style.opacity = opacity.toFixed(3);
-          item.style.transform = `translate3d(-50%, calc(-50% + ${yVh.toFixed(2)}vh), 0) rotateX(${rotX.toFixed(1)}deg) rotateZ(${rotZ.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
-
-          // Floating 3D rotation on each step's logo badge
-          const logo = item.querySelector('.process-reel-logo');
-          if (logo) {
-            const logoRotY = dist * -28;
-            const logoRotZ = -dist * 12;
-            const logoScale = 1 - Math.min(0.15, absDist * 0.12);
-            logo.style.transform = `rotateY(${logoRotY.toFixed(1)}deg) rotateZ(${logoRotZ.toFixed(1)}deg) scale(${logoScale.toFixed(3)})`;
-          }
-        });
-      };
-
-      const computeTarget = () => {
-        const isMobile = (window.innerWidth || 1200) <= 820;
-        if (prefersReducedMotion || isMobile) {
-          targetP = 1;
-          currentP = 1;
-          renderProcessAt(1);
-          return;
-        }
-        const rect = section.getBoundingClientRect();
+      let rafPending = false;
+      const renderJourney = () => {
+        rafPending = false;
         const vh = window.innerHeight || 800;
-        const maxScroll = Math.max(1, section.offsetHeight - vh);
-        const enterAssist = clamp01((vh * 0.45 - rect.top) / (vh * 0.45)) * 0.06;
-        const stickyP = clamp01(-rect.top / maxScroll);
-        targetP = clamp01(Math.max(enterAssist, stickyP));
-      };
 
-      const loop = () => {
-        const diff = targetP - currentP;
-        if (Math.abs(diff) > 0.0007) {
-          currentP += diff * 0.10;
-          renderProcessAt(currentP);
-          rafId = requestAnimationFrame(loop);
-        } else {
-          currentP = targetP;
-          renderProcessAt(currentP);
-          rafId = null;
+        if (prefersReducedMotion) {
+          fill.style.transform = 'scaleY(1)';
+          steps.forEach((step) => step.classList.add('is-active'));
+          return;
         }
+
+        const wrapRect = wrap.getBoundingClientRect();
+        const triggerY = vh * 0.62;
+        const progress = clamp01((triggerY - wrapRect.top) / Math.max(1, wrapRect.height));
+        fill.style.transform = `scaleY(${progress.toFixed(4)})`;
+
+        const stepTriggerY = vh * 0.74;
+        steps.forEach((step) => {
+          const rect = step.getBoundingClientRect();
+          if (rect.top <= stepTriggerY) {
+            step.classList.add('is-active');
+          } else {
+            step.classList.remove('is-active');
+          }
+        });
       };
 
-      const scheduleUpdate = () => {
-        computeTarget();
-        if (!rafId) rafId = requestAnimationFrame(loop);
+      const scheduleRender = () => {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(renderJourney);
       };
 
-      window.addEventListener('scroll', scheduleUpdate, { passive: true });
-      window.addEventListener('resize', scheduleUpdate, { passive: true });
-      computeTarget();
-      renderProcessAt(currentP);
+      window.addEventListener('scroll', scheduleRender, { passive: true });
+      window.addEventListener('resize', scheduleRender, { passive: true });
+      renderJourney();
     };
 
     // -------------------------------------------
@@ -12741,7 +12757,11 @@ Could you please share pricing and project details? Thank you!`;
           // Only start fading in Section N+1 AFTER Section N finishes (rect.top <= 0)
           let enterAlpha = 1;
           if (idx > 0) {
-            enterAlpha = rect.top > 0 ? 0 : clamp01(-rect.top / fadeSpan);
+            if (sec.id === 'process') {
+              enterAlpha = clamp01((vh * 0.92 - rect.top) / (vh * 0.25));
+            } else {
+              enterAlpha = rect.top > 0 ? 0 : clamp01(-rect.top / fadeSpan);
+            }
           }
 
           // Only start fading out Section N AFTER Section N+1 reaches top (nextRect.top <= 0)
